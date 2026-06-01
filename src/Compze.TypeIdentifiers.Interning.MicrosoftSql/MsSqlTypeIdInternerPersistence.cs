@@ -3,12 +3,14 @@ using System.Transactions;
 using Compze.Abstractions.Time.Public;
 using Compze.Internals.Sql.Common;
 using Compze.Internals.Sql.Common.Abstractions;
+using Compze.Internals.Sql.MicrosoftSql;
+using Compze.Internals.Sql.MicrosoftSql.Private;
 using Compze.Internals.SystemCE.TransactionsCE;
 using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
 
-namespace Compze.Internals.Sql.MicrosoftSql.Private.TypeIdInterning;
+namespace Compze.TypeIdentifiers.Interning.MicrosoftSql;
 
 partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool connectionPool, MsSqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
 {

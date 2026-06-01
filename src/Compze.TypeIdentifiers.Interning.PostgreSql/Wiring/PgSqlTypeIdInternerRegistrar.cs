@@ -1,15 +1,14 @@
-using Compze.Internals.Sql.Common;
-using Compze.Internals.Sql.Common.Abstractions;
-using Compze.Internals.Sql.PostgreSql.Private;
-using Compze.Internals.Sql.PostgreSql.Private.TypeIdInterning;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
-using Compze.TypeIdentifiers;
+using Compze.Internals.Sql.PostgreSql;
+using Compze.Internals.Sql.PostgreSql.Private;
 
-namespace Compze.Internals.Sql.PostgreSql.Wiring;
+namespace Compze.TypeIdentifiers.Interning.PostgreSql.Wiring;
 
-static class PgSqlTypeIdInternerRegistrar
+public static class PgSqlTypeIdInternerRegistrar
 {
+   public static string SchemaCreationSql => PgSqlTypeIdInternerPersistence.SchemaCreationSql;
+
    public static IComponentRegistrar PgSqlTypeIdInterner(this IComponentRegistrar registrar)
    {
       if(registrar.IsRegistered<ITypeIdInterner>())
@@ -19,7 +18,6 @@ static class PgSqlTypeIdInternerRegistrar
          Singleton.For<ITypeIdInternerPersistence>()
                   .CreatedBy((IPgSqlConnectionPool connectionPool, PgSqlSqlLayerSchemaManager schemaManager) => new PgSqlTypeIdInternerPersistence(connectionPool, schemaManager)),
          Singleton.For<ITypeIdInterner>()
-                  .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)))
-               .PgSqlSqlLayerSchemaManager();
+                  .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
    }
 }

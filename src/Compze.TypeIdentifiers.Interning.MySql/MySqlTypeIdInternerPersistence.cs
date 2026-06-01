@@ -3,12 +3,14 @@ using System.Transactions;
 using Compze.Abstractions.Time.Public;
 using Compze.Internals.Sql.Common;
 using Compze.Internals.Sql.Common.Abstractions;
+using Compze.Internals.Sql.MySql;
+using Compze.Internals.Sql.MySql.Private;
 using Compze.Internals.SystemCE.TransactionsCE;
 using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
 
-namespace Compze.Internals.Sql.MySql.Private.TypeIdInterning;
+namespace Compze.TypeIdentifiers.Interning.MySql;
 
 partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool, MySqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
 {

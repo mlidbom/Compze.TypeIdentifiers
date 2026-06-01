@@ -2,7 +2,7 @@ using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
 
-namespace Compze.Internals.Sql.MicrosoftSql.Private.TypeIdInterning;
+namespace Compze.TypeIdentifiers.Interning.MicrosoftSql;
 
 partial class MsSqlTypeIdInternerPersistence
 {
