@@ -7,9 +7,9 @@ using Compze.Internals.SystemCE.TransactionsCE;
 using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
-using Compze.Internals.Sql.MicrosoftSql.Internal;
+using Compze.Internals.Sql.MicrosoftSql._internal;
 
-namespace Compze.TypeIdentifiers.Interning.MicrosoftSql.Private;
+namespace Compze.TypeIdentifiers.Interning.MicrosoftSql._private;
 
 partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool connectionPool, MsSqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
 {

@@ -2,19 +2,19 @@ using System.Globalization;
 using System.Transactions;
 using Compze.Abstractions.Time.Public;
 using Compze.Internals.Sql.Common;
-using Compze.Internals.Sql.MySql;
+using Compze.Internals.Sql.PostgreSql;
 using Compze.Internals.SystemCE.TransactionsCE;
 using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
-using Compze.Internals.Sql.MySql.Internal;
+using Compze.Internals.Sql.PostgreSql._internal;
 
-namespace Compze.TypeIdentifiers.Interning.MySql.Private;
+namespace Compze.TypeIdentifiers.Interning.PostgreSql._private;
 
-partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool, MySqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
+partial class PgSqlTypeIdInternerPersistence(IPgSqlConnectionPool connectionPool, PgSqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
 {
-   readonly IMySqlConnectionPool _connectionPool = connectionPool;
-   readonly MySqlSqlLayerSchemaManager _schemaManager = schemaManager;
+   readonly IPgSqlConnectionPool _connectionPool = connectionPool;
+   readonly PgSqlSqlLayerSchemaManager _schemaManager = schemaManager;
 
    const string LockResource = "Compze.TypeIdInterner.Write";
 
@@ -46,8 +46,8 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool
       _connectionPool.UseConnection(connection =>
       {
          connection.UseCommand(command =>
-            command.SetCommandText("SELECT GET_LOCK(@resource, -1)")
-                   .AddVarcharParameter("resource", 64, LockResource)
+            command.SetCommandText("SELECT pg_advisory_lock(hashtext(@resource)::bigint)")
+                   .AddMediumTextParameter("resource", LockResource)
                    .ExecuteNonQuery());
          try
          {
@@ -56,15 +56,15 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool
          finally
          {
             connection.UseCommand(command =>
-               command.SetCommandText("SELECT RELEASE_LOCK(@resource)")
-                      .AddVarcharParameter("resource", 64, LockResource)
+               command.SetCommandText("SELECT pg_advisory_unlock(hashtext(@resource)::bigint)")
+                      .AddMediumTextParameter("resource", LockResource)
                       .ExecuteNonQuery());
          }
       }), TransactionScopeOption.Suppress);
 
-   sealed class WriteSession(ICompzeMySqlConnection connection) : IInternerWriteSession
+   sealed class WriteSession(ICompzeNpgsqlConnection connection) : IInternerWriteSession
    {
-      readonly ICompzeMySqlConnection _connection = connection;
+      readonly ICompzeNpgsqlConnection _connection = connection;
 
       public int? FindBySpelling(string spelling) => _connection.UseCommand(command =>
          NullableInt(command.SetCommandText($"SELECT {Strings.TypeId} FROM {Strings.TableName} WHERE {Strings.TypeString} = @{Strings.TypeString} LIMIT 1")
@@ -79,26 +79,23 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool
       public int InsertType(string fullyQualifiedName, string spelling)
       {
          var now = UtcTimeSource.UtcNow;
-         _connection.UseCommand(command =>
-            command.SetCommandText($"INSERT INTO {Types.TableName} ({Types.CurrentName}) VALUES (@{Types.CurrentName})")
-                   .AddMediumTextParameter(Types.CurrentName, fullyQualifiedName)
-                   .ExecuteNonQuery());
-
          var id = _connection.UseCommand(command =>
-            NonNullInt(command.SetCommandText("SELECT LAST_INSERT_ID()").ExecuteScalar()));
+            NonNullInt(command.SetCommandText($"INSERT INTO {Types.TableName} ({Types.CurrentName}) VALUES (@{Types.CurrentName}) RETURNING {Types.Id}")
+                              .AddMediumTextParameter(Types.CurrentName, fullyQualifiedName)
+                              .ExecuteScalar()));
 
          _connection.UseCommand(command =>
             command.SetCommandText($"INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, @{Strings.TypeId}, @{Strings.FirstSeenUtc})")
                    .AddMediumTextParameter(Strings.TypeString, spelling)
                    .AddParameter(Strings.TypeId, id)
-                   .AddDateTime2Parameter(Strings.FirstSeenUtc, now)
+                   .AddTimestampWithTimeZone(Strings.FirstSeenUtc, now)
                    .ExecuteNonQuery());
 
          _connection.UseCommand(command =>
             command.SetCommandText($"INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) VALUES (@{Names.TypeId}, 1, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc})")
                    .AddParameter(Names.TypeId, id)
                    .AddMediumTextParameter(Names.FullyQualifiedName, fullyQualifiedName)
-                   .AddDateTime2Parameter(Names.FirstSeenUtc, now)
+                   .AddTimestampWithTimeZone(Names.FirstSeenUtc, now)
                    .ExecuteNonQuery());
 
          return id;
@@ -108,7 +105,7 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool
          command.SetCommandText($"INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, @{Strings.TypeId}, @{Strings.FirstSeenUtc})")
                 .AddMediumTextParameter(Strings.TypeString, spelling)
                 .AddParameter(Strings.TypeId, typeId)
-                .AddDateTime2Parameter(Strings.FirstSeenUtc, UtcTimeSource.UtcNow)
+                .AddTimestampWithTimeZone(Strings.FirstSeenUtc, UtcTimeSource.UtcNow)
                 .ExecuteNonQuery());
 
       public void RecordName(int typeId, string fullyQualifiedName)
@@ -118,7 +115,7 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool
             command.SetCommandText($"INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) SELECT @{Names.TypeId}, COALESCE(MAX({Names.Seq}), 0) + 1, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc} FROM {Names.TableName} WHERE {Names.TypeId} = @{Names.TypeId}")
                    .AddParameter(Names.TypeId, typeId)
                    .AddMediumTextParameter(Names.FullyQualifiedName, fullyQualifiedName)
-                   .AddDateTime2Parameter(Names.FirstSeenUtc, now)
+                   .AddTimestampWithTimeZone(Names.FirstSeenUtc, now)
                    .ExecuteNonQuery());
 
          _connection.UseCommand(command =>

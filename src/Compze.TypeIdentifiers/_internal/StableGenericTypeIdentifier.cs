@@ -1,6 +1,6 @@
-using Compze.TypeIdentifiers.Private;
+using Compze.TypeIdentifiers._private;
 
-namespace Compze.TypeIdentifiers.Internal;
+namespace Compze.TypeIdentifiers._internal;
 
 /// <summary>A stable generic type: <c>TypeName[[ arg1 ],[ arg2 ]], AssemblyName</c>.</summary>
 sealed class StableGenericTypeIdentifier(string typeName, string assemblyName, TypeIdentifier[] typeArguments) : TypeIdentifier

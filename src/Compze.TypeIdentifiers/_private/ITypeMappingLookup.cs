@@ -1,6 +1,6 @@
-using Compze.TypeIdentifiers.Internal;
+using Compze.TypeIdentifiers._internal;
 
-namespace Compze.TypeIdentifiers.Private;
+namespace Compze.TypeIdentifiers._private;
 
 /// <summary>
 /// Provides the lookup operations that <see cref="TypeIdentifier"/> subtypes need to resolve themselves

@@ -1,8 +1,8 @@
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
-using Compze.TypeIdentifiers.Internal;
+using Compze.TypeIdentifiers._internal;
 
-namespace Compze.TypeIdentifiers.Private;
+namespace Compze.TypeIdentifiers._private;
 
 /// <summary>
 /// The finished, immutable <see cref="ITypeMap"/> — built once by <see cref="TypeMapBuilder"/> from the complete set of

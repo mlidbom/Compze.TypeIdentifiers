@@ -1,4 +1,4 @@
-namespace Compze.TypeIdentifiers.DependencyInjection.Private;
+namespace Compze.TypeIdentifiers.DependencyInjection._private;
 
 /// <summary>
 /// One component's declaration that it needs a particular assembly's types to have identity in the container's
