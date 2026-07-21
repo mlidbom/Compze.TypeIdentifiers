@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace Compze.TypeIdentifiers;
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>
 /// Collects type mappings from an <see cref="IAssemblyTypeMapper"/> and validates

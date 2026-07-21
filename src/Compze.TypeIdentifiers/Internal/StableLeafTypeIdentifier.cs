@@ -1,4 +1,6 @@
-namespace Compze.TypeIdentifiers;
+using Compze.TypeIdentifiers.Private;
+
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>A stable non-generic type: <c>TypeName, AssemblyName</c>.</summary>
 sealed class StableLeafTypeIdentifier(string typeName, string assemblyName) : TypeIdentifier

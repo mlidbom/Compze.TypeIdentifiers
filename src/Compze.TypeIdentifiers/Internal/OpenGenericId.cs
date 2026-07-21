@@ -1,4 +1,4 @@
-namespace Compze.TypeIdentifiers;
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>
 /// GUID-backed identity for an open generic definition (e.g. <c>List&lt;&gt;</c>, <c>Dictionary&lt;,&gt;</c>).

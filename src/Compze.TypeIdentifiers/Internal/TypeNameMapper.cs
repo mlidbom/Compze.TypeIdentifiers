@@ -1,7 +1,8 @@
 using Compze.Internals.SystemCE.ReflectionCE;
 using System.Collections.Concurrent;
+using Compze.TypeIdentifiers.Private;
 
-namespace Compze.TypeIdentifiers;
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>
 /// Transforms between .NET <see cref="Type"/> objects and <see cref="TypeIdentifier"/> values, against a fixed set of

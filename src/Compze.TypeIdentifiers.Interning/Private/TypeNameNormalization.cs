@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Compze.TypeIdentifiers.Interning;
+namespace Compze.TypeIdentifiers.Interning.Private;
 
 /// <summary>
 /// Produces the stable, human-readable fully-qualified name recorded in the type-name history. It is the

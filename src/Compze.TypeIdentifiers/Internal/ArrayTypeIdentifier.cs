@@ -1,4 +1,6 @@
-namespace Compze.TypeIdentifiers;
+using Compze.TypeIdentifiers.Private;
+
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>An array type wrapping an element type identifier: <c>Element[], AssemblyName</c> or <c>Element[,], AssemblyName</c>.</summary>
 sealed class ArrayTypeIdentifier(TypeIdentifier element, int rank) : TypeIdentifier

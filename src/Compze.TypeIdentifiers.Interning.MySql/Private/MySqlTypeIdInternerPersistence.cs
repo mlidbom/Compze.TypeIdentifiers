@@ -9,7 +9,7 @@ using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
 
-namespace Compze.TypeIdentifiers.Interning.MySql;
+namespace Compze.TypeIdentifiers.Interning.MySql.Private;
 
 partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool connectionPool, MySqlSqlLayerSchemaManager schemaManager) : ITypeIdInternerPersistence
 {

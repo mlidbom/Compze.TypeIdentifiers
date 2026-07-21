@@ -1,4 +1,6 @@
-namespace Compze.TypeIdentifiers;
+using Compze.TypeIdentifiers.Private;
+
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>
 /// Internal parse tree for an <c>AssemblyQualifiedName</c>-format string. Each subtype represents a

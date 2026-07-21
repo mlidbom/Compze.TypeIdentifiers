@@ -1,4 +1,4 @@
-namespace Compze.TypeIdentifiers;
+namespace Compze.TypeIdentifiers.Private;
 
 /// <summary>
 /// Provides the lookup operations that <see cref="TypeIdentifier"/> subtypes need to resolve themselves

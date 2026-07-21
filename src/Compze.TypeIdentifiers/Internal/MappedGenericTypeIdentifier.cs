@@ -1,4 +1,6 @@
-namespace Compze.TypeIdentifiers;
+using Compze.TypeIdentifiers.Private;
+
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>A mapped generic type identified by GUID: <c>Guid[[ arg1 ],[ arg2 ]], 0</c>.</summary>
 sealed class MappedGenericTypeIdentifier(Guid guidValue, TypeIdentifier[] typeArguments) : TypeIdentifier

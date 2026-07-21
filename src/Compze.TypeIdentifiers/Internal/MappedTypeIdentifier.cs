@@ -1,4 +1,6 @@
-namespace Compze.TypeIdentifiers;
+using Compze.TypeIdentifiers.Private;
+
+namespace Compze.TypeIdentifiers.Internal;
 
 /// <summary>
 /// A leaf type with an explicitly assigned GUID: <c>Guid, 0</c>. Internal parse-tree node;

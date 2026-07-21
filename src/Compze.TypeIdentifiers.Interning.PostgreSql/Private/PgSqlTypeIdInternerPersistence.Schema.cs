@@ -2,7 +2,7 @@ using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
 
-namespace Compze.TypeIdentifiers.Interning.PostgreSql;
+namespace Compze.TypeIdentifiers.Interning.PostgreSql.Private;
 
 partial class PgSqlTypeIdInternerPersistence
 {
