@@ -11,7 +11,7 @@ namespace Compze.TypeIdentifiers._private;
 /// <see cref="AssemblyTypeMapperAttribute"/>: it is released from another repository, Compze.Utilities, and depends on nothing of<br/>
 /// Compze's, Compze.TypeIdentifiers, which declares the mapper's interface, included. So<br/>
 /// <see cref="TypeMapBuilder"/> maps its types, as declared here, in every builder it makes.</remarks>
-sealed class SystemCEAssemblyTypeMapper : IAssemblyTypeMapper
+sealed class SystemBXAssemblyTypeMapper : IAssemblyTypeMapper
 {
    internal static Assembly Assembly => typeof(ImmutableValueEqualityList<>).Assembly;
 
