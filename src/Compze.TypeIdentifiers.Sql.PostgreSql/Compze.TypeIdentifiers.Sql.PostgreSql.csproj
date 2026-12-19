@@ -11,11 +11,7 @@
    <ItemGroup>
       <PackageReference Include="Npgsql" Version="9.0.4" />
    </ItemGroup>
-   <!-- Compze.TypeIdentifiers.Sql.Common — flex reference -->
-   <ItemGroup Condition="'$(UsePackageReference_Compze_TypeIdentifiers_Sql_Common)' == 'true'">
-      <PackageReference Include="Compze.TypeIdentifiers.Sql.Common" Version="*-*" />
-   </ItemGroup>
-   <ItemGroup Condition="'$(UsePackageReference_Compze_TypeIdentifiers_Sql_Common)' != 'true'">
-      <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.Common\Compze.TypeIdentifiers.Sql.Common.csproj" />
-   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.Common\Compze.TypeIdentifiers.Sql.Common.csproj" />
+  </ItemGroup>
 </Project>
