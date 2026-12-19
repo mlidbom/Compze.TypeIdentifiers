@@ -28,7 +28,7 @@ public sealed class TypeIdAnalyzer : DiagnosticAnalyzer
    internal const string TheTypeProperty = "TheType";
 
    const string Category = "Design";
-   const string ThePageOnTypeIds = "https://compze.net/Compze/TypeIdentifiers/_docs/type-ids.html";
+   const string ThePageOnTypeIds = "https://compze.net/docs/type-ids.html";
 
    static readonly DiagnosticDescriptor HasNoTypeId = Warning(
       HasNoTypeIdId,
