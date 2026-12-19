@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+      <Version>0.71.0-alpha</Version>
+      <Nullable>enable</Nullable>
+      <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
+      <NoWarn>CS1591</NoWarn>
+      <Description>For building Compze's components, such as its stores: keeps the type-id interner of Compze.Internals.TypeIdentifiers.Interning in the container's SQL Server domain database, which Compze.Sql.MicrosoftSql's MsSqlDomainDatabase(...) declares.</Description>
+      <PackageTags>type-identity;interning;persistence;sqlserver</PackageTags>
+   </PropertyGroup>
+   <ItemGroup>
+      <PackageReference Include="Compze.Internals.Sql.MicrosoftSql" Version="$(CompzeInternalsSqlVersion)" />
+   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Compze.Internals.TypeIdentifiers.Interning\Compze.Internals.TypeIdentifiers.Interning.csproj" />
+  </ItemGroup>
+</Project>

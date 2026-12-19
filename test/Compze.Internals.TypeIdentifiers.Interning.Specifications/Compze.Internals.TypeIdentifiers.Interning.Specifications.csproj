@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+   <PropertyGroup>
+      <Nullable>enable</Nullable>
+      <IsPackable>false</IsPackable>
+   </PropertyGroup>
+   <!-- The combinations the specifications run on, which EachDatabaseTheoryAttribute reads in the output folder: TestUsingDatabasesAndContainers,
+        beside this file. Git ignores it, so that each checkout chooses its own, as CI does; a build makes it from its example when it is
+        missing, before PrepareForBuild, since the copy to the output folder runs in CoreBuild. A Content item of its own rather than the
+        default None item, which a file missing as the project is evaluated wouldn't have. -->
+   <Target Name="MakeTheCombinationsFileFromItsExample" BeforeTargets="PrepareForBuild" Condition="!Exists('$(MSBuildProjectDirectory)/TestUsingDatabasesAndContainers')">
+      <Copy SourceFiles="$(MSBuildProjectDirectory)/TestUsingDatabasesAndContainers.example" DestinationFiles="$(MSBuildProjectDirectory)/TestUsingDatabasesAndContainers" />
+   </Target>
+   <ItemGroup>
+      <None Remove="TestUsingDatabasesAndContainers" />
+      <Content Include="TestUsingDatabasesAndContainers" CopyToOutputDirectory="PreserveNewest" />
+   </ItemGroup>
+   <ItemGroup>
+      <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+      <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+         <PrivateAssets>all</PrivateAssets>
+         <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
+      <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.0.1" />
+   </ItemGroup>
+   <ItemGroup>
+      <PackageReference Include="Compze.xUnitBDD" Version="$(CompzeXUnitVersion)" />
+      <PackageReference Include="Compze.xUnitMatrix" Version="$(CompzeXUnitVersion)" />
+      <PackageReference Include="Compze.Must" Version="$(CompzeMustVersion)" />
+   </ItemGroup>
+   <ItemGroup>
+      <PackageReference Include="Compze.DbPool" Version="$(CompzeDbPoolVersion)" />
+      <PackageReference Include="Compze.DbPool.MicrosoftSql" Version="$(CompzeDbPoolVersion)" />
+      <PackageReference Include="Compze.DbPool.MySql" Version="$(CompzeDbPoolVersion)" />
+      <PackageReference Include="Compze.DbPool.PostgreSql" Version="$(CompzeDbPoolVersion)" />
+   </ItemGroup>
+   <!-- The domain databases the interner is registered on, and the test databases a DbPool lends them. -->
+   <ItemGroup>
+      <PackageReference Include="Compze.Sql.MicrosoftSql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MicrosoftSql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MySql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MySql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.PostgreSql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.PostgreSql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+   </ItemGroup>
+   <ItemGroup>
+      <PackageReference Include="Compze.DependencyInjection" Version="$(CompzeDependencyInjectionVersion)" />
+      <PackageReference Include="Compze.DependencyInjection.Autofac" Version="$(CompzeDependencyInjectionVersion)" />
+      <PackageReference Include="Compze.DependencyInjection.Microsoft" Version="$(CompzeDependencyInjectionVersion)" />
+   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql\Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.MySql\Compze.Internals.TypeIdentifiers.Interning.MySql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.PostgreSql\Compze.Internals.TypeIdentifiers.Interning.PostgreSql.csproj" />
+  </ItemGroup>
+</Project>

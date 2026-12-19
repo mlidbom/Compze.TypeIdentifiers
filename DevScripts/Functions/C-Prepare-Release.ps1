@@ -12,7 +12,7 @@ function C-Prepare-Release {
     - Gives its CHANGELOG.md a heading for the new version, "## <version>", above its newest section. What changed for a
       consumer is yours to write under it: the release takes the section as the package's release notes, and refuses an
       empty one.
-    - Prepares each package that uses its internals the same way, as Compze.TypeIdentifiers.Interning uses Compze.TypeIdentifiers',
+    - Prepares each package that uses its internals the same way, as Compze.Internals.TypeIdentifiers.Interning uses Compze.TypeIdentifiers',
       unless that one's version is above main's already. Such a package requires the exact version it was built against, so
       the two are released together. -Version is for the package named; the others are raised as -Patch says.
 
@@ -38,7 +38,7 @@ function C-Prepare-Release {
     C-Prepare-Release -Package Compze.TypeIdentifiers
 
     .EXAMPLE
-    C-Prepare-Release -Package Compze.TypeIdentifiers.Interning.MySql -Patch
+    C-Prepare-Release -Package Compze.Internals.TypeIdentifiers.Interning.MySql -Patch
     #>
     [CmdletBinding()]
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]

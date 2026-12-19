@@ -7,7 +7,7 @@
       <PackageTags>type-identity;type-mapping;serialization;persistence;refactoring-safe</PackageTags>
    </PropertyGroup>
    <ItemGroup>
-      <InternalsVisibleTo Include="Compze.TypeIdentifiers.Interning" />
+      <InternalsVisibleTo Include="Compze.Internals.TypeIdentifiers.Interning" />
       <InternalsVisibleTo Include="Compze.TypeIdentifiers.InternalSpecifications" />
    </ItemGroup>
    <!-- What the package gives its consumers' compilers and IDEs: the analyzer that warns of a type that can be a value and has no type

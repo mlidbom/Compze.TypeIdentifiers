@@ -27,13 +27,13 @@
     <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Analyzers\Compze.TypeIdentifiers.Analyzers.csproj" />
     <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.CodeFixes\Compze.TypeIdentifiers.CodeFixes.csproj" />
     <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.DependencyInjection\Compze.TypeIdentifiers.DependencyInjection.csproj" />
-    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning\Compze.TypeIdentifiers.Interning.csproj" />
-    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.MicrosoftSql\Compze.TypeIdentifiers.Interning.MicrosoftSql.csproj" />
-    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.MySql\Compze.TypeIdentifiers.Interning.MySql.csproj" />
-    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.PostgreSql\Compze.TypeIdentifiers.Interning.PostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning\Compze.Internals.TypeIdentifiers.Interning.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql\Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.MySql\Compze.Internals.TypeIdentifiers.Interning.MySql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.Internals.TypeIdentifiers.Interning.PostgreSql\Compze.Internals.TypeIdentifiers.Interning.PostgreSql.csproj" />
     <ProjectReference Include="..\Compze.Tests.Infrastructure.ConsumerProjects\Compze.Tests.Infrastructure.ConsumerProjects.csproj" />
     <ProjectReference Include="..\Compze.TypeIdentifiers.InternalSpecifications\Compze.TypeIdentifiers.InternalSpecifications.csproj" />
-    <ProjectReference Include="..\Compze.TypeIdentifiers.Interning.Specifications\Compze.TypeIdentifiers.Interning.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.Internals.TypeIdentifiers.Interning.Specifications\Compze.Internals.TypeIdentifiers.Interning.Specifications.csproj" />
     <ProjectReference Include="..\Compze.TypeIdentifiers.Specifications\Compze.TypeIdentifiers.Specifications.csproj" />
   </ItemGroup>
 </Project>

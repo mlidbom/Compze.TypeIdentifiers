@@ -14,7 +14,7 @@ nCrunchTemp*
 *.orig
 /artifacts/
 # The combinations the interning specifications run on, each checkout's own, which the first build makes from the example beside it.
-/test/Compze.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
+/test/Compze.Internals.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
 
 # The shared Claude config: a git worktree of the machine's one clone of it, ~/.claude/.claude-shared, which the
 # SessionStart hook makes and keeps up to date.

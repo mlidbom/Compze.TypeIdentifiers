@@ -94,7 +94,7 @@ jobs:
       - name: Choose the interning specifications' databases and containers
         run: |
           'MsSql:Microsoft', 'MySql:Microsoft', 'PgSql:Microsoft', 'MsSql:Autofac', 'MySql:Autofac', 'PgSql:Autofac' |
-            Set-Content test/Compze.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
+            Set-Content test/Compze.Internals.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
 
       - name: Build
         run: |
@@ -148,7 +148,7 @@ jobs:
       - name: Choose the interning specifications' databases and containers
         run: |
           'MsSql:Microsoft', 'PgSql:Microsoft', 'MsSql:Autofac', 'PgSql:Autofac' |
-            Set-Content test/Compze.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
+            Set-Content test/Compze.Internals.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers
 
       - name: Build
         run: |

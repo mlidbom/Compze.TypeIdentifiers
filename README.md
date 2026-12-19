@@ -7,10 +7,10 @@ survive renames and moves, and interned per database as small integers.
 |---|---|
 | Compze.TypeIdentifiers | The type map and type ids, with the analyzer of a type that has no type id and its code fix. |
 | Compze.TypeIdentifiers.DependencyInjection | One type map composed from what each component of a Compze.DependencyInjection container requires. |
-| Compze.TypeIdentifiers.Interning | A type id interned per database as a small integer. Uses Compze.TypeIdentifiers' internals and requires the exact version it was built against. |
-| Compze.TypeIdentifiers.Interning.MicrosoftSql | The interner on a container's Compze SQL Server domain database. |
-| Compze.TypeIdentifiers.Interning.MySql | The interner on a container's Compze MySQL domain database. |
-| Compze.TypeIdentifiers.Interning.PostgreSql | The interner on a container's Compze PostgreSQL domain database. |
+| Compze.Internals.TypeIdentifiers.Interning | A type id interned per database as a small integer. Uses Compze.TypeIdentifiers' internals and requires the exact version it was built against. |
+| Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql | The interner on a container's Compze SQL Server domain database. |
+| Compze.Internals.TypeIdentifiers.Interning.MySql | The interner on a container's Compze MySQL domain database. |
+| Compze.Internals.TypeIdentifiers.Interning.PostgreSql | The interner on a container's Compze PostgreSQL domain database. |
 
 Each package's own README.md, in `src/<package>`, says how to use it, and its CHANGELOG.md what changed in each version.
 
@@ -36,7 +36,7 @@ They are in `DevScripts/`. The .NET SDK that `global.json` names is required.
 
 The interning specifications run on SQL Server, MySQL and PostgreSQL databases that a
 [DbPool](https://github.com/mlidbom/Compze.DbPool) service lends, at 127.0.0.1:7531 unless the build sets
-`CompzeDbPoolService`. Which servers and containers they run on, `test/Compze.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers`
+`CompzeDbPoolService`. Which servers and containers they run on, `test/Compze.Internals.TypeIdentifiers.Interning.Specifications/TestUsingDatabasesAndContainers`
 says, which the first build makes from the example beside it.
 
 ## License
