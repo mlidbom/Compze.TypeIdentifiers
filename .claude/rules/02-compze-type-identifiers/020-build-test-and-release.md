@@ -36,3 +36,34 @@ where it is read, so rebuild after changing it.
 The databases come from a DbPool service, through Compze.DbPool's packages. Magnus's machines each run one at
 127.0.0.1:7531, over their own three servers, which a build that sets no `CompzeDbPoolService` uses. To use threadripper's,
 build with `-p:CompzeDbPoolService=192.168.0.11:7531`.
+
+## Releasing
+
+A release publishes each package whose version, the `<Version>` in its project file, no release has published yet:
+each whose tag, `<package>/v<version>`, GitHub doesn't have. `ti-head` decides each release, and tells Compze's and the
+consumers' heads before it and once the shared feed serves it.
+
+1. **Prepare on the work branch,** after its last merge of main: `C-Prepare-Release -Package <package>` raises the
+   package's version, minor by default, `-Patch` for fixes alone, and gives its CHANGELOG.md a heading `## <version>`.
+   It does the same for each package that uses its internals, and for those that use theirs:
+   - Compze.TypeIdentifiers.Interning with Compze.TypeIdentifiers;
+   - the three Sql copies and the three backends with Compze.TypeIdentifiers.Sql.Common;
+   - each backend with its server's Sql copy, such as Compze.TypeIdentifiers.Interning.MySql with
+     Compze.TypeIdentifiers.Sql.MySql.
+
+   A change to the analyzer or the code fix is a change to Compze.TypeIdentifiers' package, which carries them. Under each
+   heading, write what changed for a consumer of that package. Commit.
+2. **Check it as publishing will:** `C-SimulateRelease` packs every package and runs
+   `.github/scripts/check_the_release.py` on them. It shows which packages the release publishes, and their notes.
+3. **Verify:** push the branch, then `C-Verify-ReleaseCommit`, which runs CI on the pushed commit and requires it to pass
+   with no warnings.
+4. **The go:** send `ti-head` the SHA, each package and version, and the evidence. On its go, ti-head fast-forwards main to
+   the SHA and pushes it, and the release runs with `C-Release -Commit <SHA>`. It runs `.github/workflows/publish.yml` on
+   main, which requires main at the SHA and a passed CI run of it, packs and checks the release, and publishes it to the
+   shared feed with this repository's deploy key, the Actions secret `NUGET_FEED_DEPLOY_KEY`. Once the shared feed serves
+   the release, it creates each package's GitHub release and tag.
+5. **Follow it:** `C-Release` returns once the shared feed serves the release; then tell `ti-head`. When following
+   is interrupted, `C-Wait-ForReleaseToFinishPublishing` takes it up again. Nothing waits for nuget.org: it has locked
+   Magnus's account since 2026-12-10, so the `nuget-org` job is paused (Magnus, 2026-12-19), and a run doesn't try it.
+
+`C-Pack` packs every package at a trial version, for a consumer to try a build before its release.
