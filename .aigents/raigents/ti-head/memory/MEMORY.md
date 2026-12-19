@@ -1,5 +1,5 @@
 # ti-head's memory
-- [Release order and notice from upstream](release-order-and-notice-from-upstream.md) — DI/Threading/Utilities and Internals.Sql, then TI, then Compze; who warns me; internals-head is downstream too
+- [Release order and notice from upstream](release-order-and-notice-from-upstream.md) — DI/Threading/Utilities and Internals.Sql, then TI, then Compze; who warns me; infra-head (Compze.Infrastructure) is downstream too
 - [What Compze needs around a release](what-compze-needs-around-a-release.md) — notice before, breaking waits for its move, no InternalsVisibleTo, SqlClient hack
 - [What the consumer heads need in a release notice](what-the-consumer-heads-need-in-a-release-notice.md) — each break with its way past, run-time changes apart, what is written above all
 - [Keep main still while a release starts](keep-main-still-while-a-release-starts.md) — no push to main between the go and publish.yml's approved-commit check

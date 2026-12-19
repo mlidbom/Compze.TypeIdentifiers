@@ -25,14 +25,15 @@ moved out of Compze at 0.70.0-alpha.
   - Utilities' Contracts, SystemBX and Underscore;
   - Threading's Compze.Threading;
   - DI's Compze.DependencyInjection;
-  - Compze.Internals' Sql line, under the interning backends;
+  - Compze.Infrastructure's Compze.Internals.Sql line, under the interning backends;
   - in its specifications: Utilities' Must, xUnitBDD and xUnitMatrix, Threading.Testing, DI's two containers, and
     DbPool's three databases.
 
-  utilities-head, threading-head, di-head, internals-head and dbpool-head tell you before a breaking release of those.
-- **Who uses TypeIdentifiers:** Compze (its stores and Tessaging), Compze.Internals (its Serialization), Cloyt,
-  Deskmancer and JAStudio. Before each release, tell compze-head, internals-head, cloyt-head, deskmancer-head and
-  jastudio-head. A breaking release waits until those it breaks have prepared their moves.
+  utilities-head, threading-head, di-head, infra-head and dbpool-head tell you before a breaking release of those.
+- **Who uses TypeIdentifiers:** Compze (its stores and Tessaging), Compze.Infrastructure (its
+  Compze.Internals.Serialization), Cloyt, Deskmancer and JAStudio. Before each release, tell compze-head, infra-head,
+  cloyt-head, deskmancer-head and jastudio-head. A breaking release waits until those it breaks have prepared their
+  moves.
 - **When the shared feed serves a release,** tell only the owners whose fproj uses a released package.
 
 ## With haigents

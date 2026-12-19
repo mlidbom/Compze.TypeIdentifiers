@@ -18,10 +18,12 @@ Release order: DI (and Threading, Utilities) first, then TypeIdentifiers, then C
 - **dbpool-head:** the same for the DbPool packages, which only the interning specs use. It also tells me of each
   release that changes `Compze.DbPool.Service`, so that I can raise CI's pin of the tool.
 
-**Compze.Internals (internals-head), both sides of TypeIdentifiers, from 2026-12-19:**
+**Compze.Infrastructure (infra-head), both sides of TypeIdentifiers, from 2026-12-19:** named Compze.Internals, with
+internals-head, until that night.
 - **Upstream:** the interning backends, Compze.Internals.TypeIdentifiers.Interning.*, build on Compze.Internals.Sql.<server>.
-  So the order for those is Compze.Internals' Sql line, then TypeIdentifiers, then Compze. compze-head coordinates it.
-- **Downstream:** Compze.Internals.Serialization depends on Compze.TypeIdentifiers' type map. Tell internals-head
+  So the order for those is Compze.Infrastructure's Compze.Internals.Sql line, then TypeIdentifiers, then Compze.
+  compze-head coordinates it.
+- **Downstream:** Compze.Internals.Serialization depends on Compze.TypeIdentifiers' type map. Tell infra-head
   before a breaking release of Compze.TypeIdentifiers, as I tell the consumer heads.
 - So the two fprojs depend on each other both ways, at the fproj level but never between packages (Magnus accepted it
   on [TypeIdentifiers becomes Internals.TypeIdentifiers](cloyt:topic?id=a3422b06106248fba32a77b20346d69d)).

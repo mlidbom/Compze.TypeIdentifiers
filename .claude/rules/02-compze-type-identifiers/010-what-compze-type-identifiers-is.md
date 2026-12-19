@@ -25,8 +25,9 @@ raised, under the tag `<package>/v<version>`.
 - **Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql**, **.MySql** and **.PostgreSql:** the interner on a container's
   Compze domain database, in each database server: its tables, created with the database's schema, and its own
   connections and write lock. They build on the public API of Compze.Internals.Sql.MicrosoftSql, .MySql and
-  .PostgreSql, of mlidbom/Compze.Internals, whose Compze.Sql.MicrosoftSql, .MySql and .PostgreSql declare the domain
-  database. Compze.Internals.Sql knows nothing of the type identifiers: it deals in SQL alone (Magnus, 2026-12-19).
+  .PostgreSql, of mlidbom/Compze.Infrastructure, whose Compze.Sql.MicrosoftSql, .MySql and .PostgreSql declare the
+  domain database. Compze.Internals.Sql knows nothing of the type identifiers: it deals in SQL alone (Magnus,
+  2026-12-19).
 
 The four interning packages are named Compze.Internals.* since 0.71.0-alpha, Compze.TypeIdentifiers.Interning* before:
 they are for building Compze's components, such as its stores, which register the interner themselves. The core and
@@ -48,9 +49,10 @@ their ids (Magnus, 2026-12-19, on topic
   decisions on it.
 - No FlexRef: projects reference each other as projects, and the other Compze fprojs' packages as packages at the
   versions `Directory.Build.props` names: Compze.Contracts, Compze.Underscore and Compze.SystemBX of Compze.Utilities,
-  Compze.Threading, Compze.DependencyInjection and Compze.Internals' Sql line, in the libraries; Compze.Must,
-  Compze.xUnitBDD, Compze.xUnitMatrix, Compze.Threading.Testing, Compze.DependencyInjection's containers, Compze.DbPool's,
-  and Compze.Sql.MicrosoftSql, .MySql and .PostgreSql with their .Testing packages, in the specifications.
+  Compze.Threading, Compze.DependencyInjection and Compze.Infrastructure's Compze.Internals.Sql line, in the
+  libraries; Compze.Must, Compze.xUnitBDD, Compze.xUnitMatrix, Compze.Threading.Testing, Compze.DependencyInjection's
+  containers, Compze.DbPool's, and Compze.Sql.MicrosoftSql, .MySql and .PostgreSql with their .Testing packages, in the
+  specifications.
 
 ## Who owns it
 
