@@ -6,10 +6,9 @@ using Compze.xUnitBDD;
 
 namespace Compze.TypeIdentifiers.Tests.CodePolicies;
 
-///<summary>Holds this repository's libraries to executing a query's reader in one place: the reading operation of the connections of<br/>
-/// Compze.TypeIdentifiers.Sql.Common, the interner's copy of Compze.Sql.Common, <c>ICompzeDbConnection.UseReader</c> and<br/>
-/// <c>UseReaderAsync</c>, which the pools and every other read go through. A statement runs through <c>UseCommand</c>, and reads nothing.<br/>
-/// Compze's code policies held the copies to it while they lived there, as they hold Compze.Sql.</summary>
+///<summary>Holds this repository's libraries to executing a query's reader in one place: the reading operation of Compze.Internals.Sql's<br/>
+/// connections, <c>ICompzeDbConnection.UseReader</c> and <c>UseReaderAsync</c>, which its pools and every other read, such as<br/>
+/// <c>ReadRows</c>, go through. So no library here executes a reader itself. A statement runs through <c>UseCommand</c>, and reads nothing.</summary>
 ///<remarks>Why: the reading operation is where a query is timed until its result begins to arrive, apart from however long its caller<br/>
 /// takes to read it, such as a memory image reloading every row; a statement is timed whole. A reader executed inside <c>UseCommand</c><br/>
 /// would be timed through its whole read.</remarks>
@@ -17,22 +16,12 @@ namespace Compze.TypeIdentifiers.Tests.CodePolicies;
 /// executes a reader, naming the member it was written in.</remarks>
 public static class ReadersExecuteOnlyInTheReadingOperationPolicy
 {
-   [XF] public static void No_library_executes_a_reader_outside_the_reading_operation()
+   [XF] public static void No_library_executes_a_reader()
    {
       AssemblyLoader.EnsureTheAssembliesOfThisRepositoryAreLoaded();
       ExecutionsOfAReaderIn(AppDomain.CurrentDomain.AllLibraryTypesOfThisRepository())
-        .Where(execution => !WhereAReaderMayExecute.Contains(execution.WrittenIn))
         .Select(execution => execution.ToString())
         .Must().SequenceEqual([]);
-   }
-
-   ///<summary>Each member <see cref="WhereAReaderMayExecute"/> names still executes a reader: one renamed or removed leaves no exception<br/>
-   /// behind for another member of its name.</summary>
-   [XF] public static void Each_member_where_a_reader_may_execute_executes_one()
-   {
-      AssemblyLoader.EnsureTheAssembliesOfThisRepositoryAreLoaded();
-      var whereReadersExecute = ExecutionsOfAReaderIn(AppDomain.CurrentDomain.AllLibraryTypesOfThisRepository()).Select(execution => execution.WrittenIn).ToHashSet(StringComparer.Ordinal);
-      WhereAReaderMayExecute.Where(member => !whereReadersExecute.Contains(member)).Must().SequenceEqual([]);
    }
 
    ///<summary>What the policy reaches: each way to execute a reader, wherever the compiler puts the code that calls it. Without this, a<br/>
@@ -49,17 +38,6 @@ public static class ReadersExecuteOnlyInTheReadingOperationPolicy
             $"{member}.{nameof(CodeThatExecutesEachKindOfReader.ExecutesAReaderOfADriversCommand)} calls SqlCommand.ExecuteReader()"
          ]);
    }
-
-   ///<summary>The members a reader may execute in, as <see cref="MethodBaseBX"/> names the member a body was written in.</summary>
-   static readonly IReadOnlySet<string> WhereAReaderMayExecute = new HashSet<string>(StringComparer.Ordinal)
-   {
-      //The reading operation itself.
-      "Compze.TypeIdentifiers.Sql.Common._internal.Abstractions.ICompzeDbConnection`2.UseReader",
-      "Compze.TypeIdentifiers.Sql.Common._internal.Abstractions.ICompzeDbConnection`2.UseReaderAsync",
-      //Compze.TypeIdentifiers.Sql.PostgreSql's command, whose override of how Npgsql executes a reader checks the command, then executes it as
-      //Npgsql does.
-      "Compze.TypeIdentifiers.Sql.PostgreSql._private.CompzeNpgsqlCommand.ExecuteDbDataReader"
-   };
 
    ///<summary>The names of a command's methods that execute a reader: <see cref="DbCommand"/>'s, and those a driver's command declares of its<br/>
    /// own, such as SqlClient's <c>BeginExecuteReader</c>.</summary>
@@ -86,7 +64,7 @@ public static class ReadersExecuteOnlyInTheReadingOperationPolicy
    ///<summary>A call that executes a reader, <see cref="Execution"/>, in the member <see cref="WrittenIn"/>.</summary>
    sealed class ExecutionOfAReader(string writtenIn, string execution)
    {
-      internal string WrittenIn { get; } = writtenIn;
+      string WrittenIn { get; } = writtenIn;
       string Execution { get; } = execution;
       public override string ToString() => $"{WrittenIn} calls {Execution}";
    }

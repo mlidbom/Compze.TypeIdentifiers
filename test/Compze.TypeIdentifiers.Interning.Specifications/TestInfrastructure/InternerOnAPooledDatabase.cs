@@ -6,20 +6,21 @@ using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Autofac;
 using Compze.DependencyInjection.Microsoft;
-using Compze.TypeIdentifiers.Interning.MicrosoftSql;
+using Compze.Sql.MicrosoftSql.Testing;
+using Compze.Sql.MicrosoftSql.Wiring;
+using Compze.Sql.MySql.Testing;
+using Compze.Sql.MySql.Wiring;
+using Compze.Sql.PostgreSql.Testing;
+using Compze.Sql.PostgreSql.Wiring;
 using Compze.TypeIdentifiers.Interning.MicrosoftSql.Wiring;
-using Compze.TypeIdentifiers.Interning.MySql;
 using Compze.TypeIdentifiers.Interning.MySql.Wiring;
-using Compze.TypeIdentifiers.Interning.PostgreSql;
 using Compze.TypeIdentifiers.Interning.PostgreSql.Wiring;
-using Microsoft.Data.SqlClient;
-using MySqlConnector;
-using Npgsql;
 
 namespace Compze.TypeIdentifiers.Interning.Specifications.TestInfrastructure;
 
 ///<summary>The type-id interner of the running fact's combination, <see cref="EachDatabaseTheoryAttribute"/>: registered in a container of<br/>
-/// the combination's, over a database of the combination's server, which a DbPool of its own lends it for <c>reservationName</c>.</summary>
+/// the combination's, on the container's domain database, a database of the combination's server, which a DbPool of its own lends it<br/>
+/// for <c>reservationName</c>, and shares with the container's test databases, so that a fact can work on the database itself too.</summary>
 sealed class InternerOnAPooledDatabase : IDisposable
 {
    readonly IDbPool _pool;
@@ -38,21 +39,21 @@ sealed class InternerOnAPooledDatabase : IDisposable
             _pool = msSql;
             var msSqlDatabase = msSql.DatabaseFor(reservationName);
             Database = msSqlDatabase;
-            builder.Registrar.Register(Singleton.For<IMsSqlTypeIdInternerDatabase>().Instance(new PooledMsSqlDatabase(msSqlDatabase))).MsSqlTypeIdInterner();
+            builder.Registrar.MsSqlTestDatabaseSharedByAnotherProcess(reservationName, msSqlDatabase.SharedWithAnotherProcess()).MsSqlDomainDatabase(reservationName).MsSqlTypeIdInterner();
             break;
          case TestInfrastructure.Database.MySql:
             var mySql = IDbPool.MySql();
             _pool = mySql;
             var mySqlDatabase = mySql.DatabaseFor(reservationName);
             Database = mySqlDatabase;
-            builder.Registrar.Register(Singleton.For<IMySqlTypeIdInternerDatabase>().Instance(new PooledMySqlDatabase(mySqlDatabase))).MySqlTypeIdInterner();
+            builder.Registrar.MySqlTestDatabaseSharedByAnotherProcess(reservationName, mySqlDatabase.SharedWithAnotherProcess()).MySqlDomainDatabase(reservationName).MySqlTypeIdInterner();
             break;
          case TestInfrastructure.Database.PgSql:
             var pgSql = IDbPool.PgSql();
             _pool = pgSql;
             var pgSqlDatabase = pgSql.DatabaseFor(reservationName);
             Database = pgSqlDatabase;
-            builder.Registrar.Register(Singleton.For<IPgSqlTypeIdInternerDatabase>().Instance(new PooledPgSqlDatabase(pgSqlDatabase))).PgSqlTypeIdInterner();
+            builder.Registrar.PgSqlTestDatabaseSharedByAnotherProcess(reservationName, pgSqlDatabase.SharedWithAnotherProcess()).PgSqlDomainDatabase(reservationName).PgSqlTypeIdInterner();
             break;
          default:
             throw new InvalidOperationException($"{EachDatabaseTheoryAttribute.Database} is no database the interner keeps its tables in.");
@@ -83,25 +84,4 @@ sealed class InternerOnAPooledDatabase : IDisposable
       TestInfrastructure.Container.Autofac => new AutofacContainerBuilder(),
       _ => throw new InvalidOperationException($"{EachDatabaseTheoryAttribute.Container} is no container the interner is registered in.")
    };
-
-   sealed class PooledMsSqlDatabase : IMsSqlTypeIdInternerDatabase
-   {
-      readonly IReservedDatabase<SqlConnection> _database;
-      internal PooledMsSqlDatabase(IReservedDatabase<SqlConnection> database) => _database = database;
-      public SqlConnection OpenConnection(Action<SqlConnectionStringBuilder> itsSettings) => _database.WithConnectionSettings(itsSettings).OpenConnection();
-   }
-
-   sealed class PooledMySqlDatabase : IMySqlTypeIdInternerDatabase
-   {
-      readonly IReservedDatabase<MySqlConnection> _database;
-      internal PooledMySqlDatabase(IReservedDatabase<MySqlConnection> database) => _database = database;
-      public MySqlConnection OpenConnection(Action<MySqlConnectionStringBuilder> itsSettings) => _database.WithConnectionSettings(itsSettings).OpenConnection();
-   }
-
-   sealed class PooledPgSqlDatabase : IPgSqlTypeIdInternerDatabase
-   {
-      readonly IReservedDatabase<NpgsqlConnection> _database;
-      internal PooledPgSqlDatabase(IReservedDatabase<NpgsqlConnection> database) => _database = database;
-      public NpgsqlConnection OpenConnection(Action<NpgsqlConnectionStringBuilder> itsSettings) => _database.WithConnectionSettings(itsSettings).OpenConnection();
-   }
 }

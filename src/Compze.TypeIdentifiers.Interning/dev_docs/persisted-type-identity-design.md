@@ -152,7 +152,7 @@ MySQL). The lock belongs to the database session that takes it, so each write ta
 which no connection pool keeps open: ending that session is the release, whether the write succeeded, failed, or
 lost its session to the server. A release command would have to run on the session, which a lost session can't
 do, and its failure would hide the write's
-([`SessionScopedLock`](../../Compze.Sql.Common/_internal/SessionScopedLock.cs)).
+(`SessionScopedLock<TConnection>` of Compze.Internals.Sql.Common, in mlidbom/Compze.Internals).
 
 ## Indexing strategy
 

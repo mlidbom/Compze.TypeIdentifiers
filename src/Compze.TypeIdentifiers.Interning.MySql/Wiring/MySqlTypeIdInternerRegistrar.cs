@@ -1,31 +1,32 @@
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Sql.MySql.Connections;
+using Compze.Internals.Sql.MySql.Schema;
+using Compze.Internals.Sql.MySql.Wiring;
 using Compze.TypeIdentifiers.Interning.MySql._private;
-using Compze.TypeIdentifiers.Sql.Common._internal;
-using Compze.TypeIdentifiers.Sql.MySql._internal;
-using Compze.TypeIdentifiers.Sql.MySql.Wiring._internal;
-using MySqlConnector;
 
 namespace Compze.TypeIdentifiers.Interning.MySql.Wiring;
 
+///<summary>Registers the type-id interner on a container's MySQL domain database: <see cref="MySqlTypeIdInterner"/>.</summary>
 public static class MySqlTypeIdInternerRegistrar
 {
-   ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the MySQL database that the registered<br/>
-   /// <see cref="IMySqlTypeIdInternerDatabase"/> opens connections to, unless an interner is registered already. It creates its tables<br/>
-   /// there before it first uses them, where they don't exist yet.</summary>
-   public static IComponentRegistrar MySqlTypeIdInterner(this IComponentRegistrar registrar)
+   extension(IComponentRegistrar @this)
    {
-      if(registrar.IsRegistered<ITypeIdInterner>())
-         return registrar;
+      ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the container's MySQL domain database, unless an<br/>
+      /// interner is registered already: it keeps its tables there, created with the database's schema, and reads and writes them on<br/>
+      /// connections of its own. Called by each component that stores type ids, after the container has declared its domain database,<br/>
+      /// such as with <c>MySqlDomainDatabase(...)</c> of Compze.Sql.MySql, and registered an <see cref="ITypeMap"/> and a <see cref="TimeProvider"/>.</summary>
+      public IComponentRegistrar MySqlTypeIdInterner()
+      {
+         if(@this.IsRegistered<ITypeIdInterner>())
+            return @this;
 
-      return registrar.Register(Singleton.For<IMySqlConnectionPool>()
-                                         .CreatedBy((IMySqlTypeIdInternerDatabase database) => IMySqlConnectionPool.CreateInstance(new HostOpenedConnectionSource<MySqlConnection, MySqlConnectionStringBuilder>(database.OpenConnection, MySqlConnection.ClearPool))))
-                      .MySqlSchemaContribution(MySqlTypeIdInternerPersistence.SchemaCreationSql)
-                      .Register(
-         Singleton.For<ITypeIdInternerPersistence>()
-                  .CreatedBy((IMySqlConnectionPool connectionPool, MySqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
-                                => new MySqlTypeIdInternerPersistence(connectionPool, schemaManager, clock)),
-         Singleton.For<ITypeIdInterner>()
-                  .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+         return @this.MySqlSchemaContribution(MySqlTypeIdInternerPersistence.SchemaCreationSql)
+                     .Register(Singleton.For<ITypeIdInternerPersistence>()
+                                        .CreatedBy((IMySqlConnectionPool domainDatabase, MySqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
+                                                      => new MySqlTypeIdInternerPersistence(domainDatabase, schemaManager, clock)),
+                               Singleton.For<ITypeIdInterner>()
+                                        .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+      }
    }
 }

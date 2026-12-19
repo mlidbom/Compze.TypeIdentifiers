@@ -1,31 +1,32 @@
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Sql.PostgreSql.Connections;
+using Compze.Internals.Sql.PostgreSql.Schema;
+using Compze.Internals.Sql.PostgreSql.Wiring;
 using Compze.TypeIdentifiers.Interning.PostgreSql._private;
-using Compze.TypeIdentifiers.Sql.Common._internal;
-using Compze.TypeIdentifiers.Sql.PostgreSql._internal;
-using Compze.TypeIdentifiers.Sql.PostgreSql.Wiring._internal;
-using Npgsql;
 
 namespace Compze.TypeIdentifiers.Interning.PostgreSql.Wiring;
 
+///<summary>Registers the type-id interner on a container's PostgreSQL domain database: <see cref="PgSqlTypeIdInterner"/>.</summary>
 public static class PgSqlTypeIdInternerRegistrar
 {
-   ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the PostgreSQL database that the registered<br/>
-   /// <see cref="IPgSqlTypeIdInternerDatabase"/> opens connections to, unless an interner is registered already. It creates its tables<br/>
-   /// there before it first uses them, where they don't exist yet.</summary>
-   public static IComponentRegistrar PgSqlTypeIdInterner(this IComponentRegistrar registrar)
+   extension(IComponentRegistrar @this)
    {
-      if(registrar.IsRegistered<ITypeIdInterner>())
-         return registrar;
+      ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the container's PostgreSQL domain database, unless an<br/>
+      /// interner is registered already: it keeps its tables there, created with the database's schema, and reads and writes them on<br/>
+      /// connections of its own. Called by each component that stores type ids, after the container has declared its domain database,<br/>
+      /// such as with <c>PgSqlDomainDatabase(...)</c> of Compze.Sql.PostgreSql, and registered an <see cref="ITypeMap"/> and a <see cref="TimeProvider"/>.</summary>
+      public IComponentRegistrar PgSqlTypeIdInterner()
+      {
+         if(@this.IsRegistered<ITypeIdInterner>())
+            return @this;
 
-      return registrar.Register(Singleton.For<IPgSqlConnectionPool>()
-                                         .CreatedBy((IPgSqlTypeIdInternerDatabase database) => IPgSqlConnectionPool.CreateInstance(new HostOpenedConnectionSource<NpgsqlConnection, NpgsqlConnectionStringBuilder>(database.OpenConnection, NpgsqlConnection.ClearPool))))
-                      .PgSqlSchemaContribution(PgSqlTypeIdInternerPersistence.SchemaCreationStatements)
-                      .Register(
-         Singleton.For<ITypeIdInternerPersistence>()
-                  .CreatedBy((IPgSqlConnectionPool connectionPool, PgSqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
-                                => new PgSqlTypeIdInternerPersistence(connectionPool, schemaManager, clock)),
-         Singleton.For<ITypeIdInterner>()
-                  .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+         return @this.PgSqlSchemaContribution(PgSqlTypeIdInternerPersistence.SchemaCreationStatements)
+                     .Register(Singleton.For<ITypeIdInternerPersistence>()
+                                        .CreatedBy((IPgSqlConnectionPool domainDatabase, PgSqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
+                                                      => new PgSqlTypeIdInternerPersistence(domainDatabase, schemaManager, clock)),
+                               Singleton.For<ITypeIdInterner>()
+                                        .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+      }
    }
 }

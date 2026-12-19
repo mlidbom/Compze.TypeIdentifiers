@@ -8,10 +8,9 @@ survive renames and moves, and interned per database as small integers.
 | Compze.TypeIdentifiers | The type map and type ids, with the analyzer of a type that has no type id and its code fix. |
 | Compze.TypeIdentifiers.DependencyInjection | One type map composed from what each component of a Compze.DependencyInjection container requires. |
 | Compze.TypeIdentifiers.Interning | A type id interned per database as a small integer. Uses Compze.TypeIdentifiers' internals and requires the exact version it was built against. |
-| Compze.TypeIdentifiers.Interning.MicrosoftSql | The interner's tables in SQL Server. |
-| Compze.TypeIdentifiers.Interning.MySql | The interner's tables in MySQL. |
-| Compze.TypeIdentifiers.Interning.PostgreSql | The interner's tables in PostgreSQL. |
-| Compze.TypeIdentifiers.Sql.Common, .MicrosoftSql, .MySql and .PostgreSql | For the interner's own use only: the SQL its backends run on. Don't take a dependency on these. |
+| Compze.TypeIdentifiers.Interning.MicrosoftSql | The interner on a container's Compze SQL Server domain database. |
+| Compze.TypeIdentifiers.Interning.MySql | The interner on a container's Compze MySQL domain database. |
+| Compze.TypeIdentifiers.Interning.PostgreSql | The interner on a container's Compze PostgreSQL domain database. |
 
 Each package's own README.md, in `src/<package>`, says how to use it, and its CHANGELOG.md what changed in each version.
 

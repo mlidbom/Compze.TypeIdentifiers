@@ -1,31 +1,32 @@
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Sql.MicrosoftSql.Connections;
+using Compze.Internals.Sql.MicrosoftSql.Schema;
+using Compze.Internals.Sql.MicrosoftSql.Wiring;
 using Compze.TypeIdentifiers.Interning.MicrosoftSql._private;
-using Compze.TypeIdentifiers.Sql.Common._internal;
-using Compze.TypeIdentifiers.Sql.MicrosoftSql._internal;
-using Compze.TypeIdentifiers.Sql.MicrosoftSql.Wiring._internal;
-using Microsoft.Data.SqlClient;
 
 namespace Compze.TypeIdentifiers.Interning.MicrosoftSql.Wiring;
 
+///<summary>Registers the type-id interner on a container's SQL Server domain database: <see cref="MsSqlTypeIdInterner"/>.</summary>
 public static class MsSqlTypeIdInternerRegistrar
 {
-   ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the SQL Server database that the registered<br/>
-   /// <see cref="IMsSqlTypeIdInternerDatabase"/> opens connections to, unless an interner is registered already. It creates its tables<br/>
-   /// there before it first uses them, where they don't exist yet.</summary>
-   public static IComponentRegistrar MsSqlTypeIdInterner(this IComponentRegistrar registrar)
+   extension(IComponentRegistrar @this)
    {
-      if(registrar.IsRegistered<ITypeIdInterner>())
-         return registrar;
+      ///<summary>Registers the type-id interner, <see cref="ITypeIdInterner"/>, on the container's SQL Server domain database, unless an<br/>
+      /// interner is registered already: it keeps its tables there, created with the database's schema, and reads and writes them on<br/>
+      /// connections of its own. Called by each component that stores type ids, after the container has declared its domain database,<br/>
+      /// such as with <c>MsSqlDomainDatabase(...)</c> of Compze.Sql.MicrosoftSql, and registered an <see cref="ITypeMap"/> and a <see cref="TimeProvider"/>.</summary>
+      public IComponentRegistrar MsSqlTypeIdInterner()
+      {
+         if(@this.IsRegistered<ITypeIdInterner>())
+            return @this;
 
-      return registrar.Register(Singleton.For<IMsSqlConnectionPool>()
-                                         .CreatedBy((IMsSqlTypeIdInternerDatabase database) => IMsSqlConnectionPool.CreateInstance(new HostOpenedConnectionSource<SqlConnection, SqlConnectionStringBuilder>(database.OpenConnection, SqlConnection.ClearPool))))
-                      .MsSqlSchemaContribution(MsSqlTypeIdInternerPersistence.SchemaCreationSql)
-                      .Register(
-         Singleton.For<ITypeIdInternerPersistence>()
-                  .CreatedBy((IMsSqlConnectionPool connectionPool, MsSqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
-                                => new MsSqlTypeIdInternerPersistence(connectionPool, schemaManager, clock)),
-         Singleton.For<ITypeIdInterner>()
-                  .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+         return @this.MsSqlSchemaContribution(MsSqlTypeIdInternerPersistence.SchemaCreationSql)
+                     .Register(Singleton.For<ITypeIdInternerPersistence>()
+                                        .CreatedBy((IMsSqlConnectionPool domainDatabase, MsSqlSqlLayerSchemaManager schemaManager, TimeProvider clock)
+                                                      => new MsSqlTypeIdInternerPersistence(domainDatabase, schemaManager, clock)),
+                               Singleton.For<ITypeIdInterner>()
+                                        .CreatedBy((ITypeIdInternerPersistence persistence, ITypeMap typeMap) => TypeIdInterner.For(persistence, typeMap)));
+      }
    }
 }

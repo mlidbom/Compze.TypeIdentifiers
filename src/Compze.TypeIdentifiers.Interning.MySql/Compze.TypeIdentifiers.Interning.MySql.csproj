@@ -1,18 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.70.1-alpha</Version>
+      <Version>0.71.0-alpha</Version>
       <Nullable>enable</Nullable>
       <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
       <NoWarn>CS1591</NoWarn>
-      <Description>MySQL backend for Compze type-id interning: a MySQL ITypeIdInternerPersistence implementation for Compze.TypeIdentifiers.Interning.</Description>
+      <Description>MySQL backend for Compze type-id interning: keeps the interner of Compze.TypeIdentifiers.Interning in the container's MySQL domain database, which Compze.Sql.MySql's MySqlDomainDatabase(...) declares.</Description>
       <PackageTags>type-identity;interning;persistence;mysql</PackageTags>
    </PropertyGroup>
    <ItemGroup>
-      <PackageReference Include="MySqlConnector" Version="2.6.1" />
+      <PackageReference Include="Compze.Internals.Sql.MySql" Version="$(CompzeInternalsSqlVersion)" />
    </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Compze.TypeIdentifiers.Interning\Compze.TypeIdentifiers.Interning.csproj" />
-    <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.Common\Compze.TypeIdentifiers.Sql.Common.csproj" />
-    <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.MySql\Compze.TypeIdentifiers.Sql.MySql.csproj" />
   </ItemGroup>
 </Project>

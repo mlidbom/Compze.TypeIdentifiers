@@ -1,6 +1,13 @@
 # Compze.TypeIdentifiers.Interning.MicrosoftSql
 
-SQL Server backend for [Compze.TypeIdentifiers.Interning](https://www.nuget.org/packages/Compze.TypeIdentifiers.Interning) — a SQL Server `ITypeIdInternerPersistence` implementation that stores the database-local `TypeId` → `int` mapping in SQL Server.
+SQL Server backend for [Compze.TypeIdentifiers.Interning](https://www.nuget.org/packages/Compze.TypeIdentifiers.Interning): keeps the database-local `TypeId` → `int` mapping in a container's Compze SQL Server domain database, which [Compze.Sql.MicrosoftSql](https://www.nuget.org/packages/Compze.Sql.MicrosoftSql) declares.
+
+```csharp
+registrar.MsSqlDomainDatabase("Accounts")
+         .MsSqlTypeIdInterner();
+```
+
+The interner's tables are created with the database's schema. It reads and writes them on connections of its own, outside any transaction, and serializes its writes across processes with a lock of the database server's. The container also needs an `ITypeMap` and a `TimeProvider`.
 
 ## What is Compze?
 

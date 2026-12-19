@@ -1,6 +1,13 @@
 # Compze.TypeIdentifiers.Interning.MySql
 
-MySQL backend for [Compze.TypeIdentifiers.Interning](https://www.nuget.org/packages/Compze.TypeIdentifiers.Interning) — a MySQL `ITypeIdInternerPersistence` implementation that stores the database-local `TypeId` → `int` mapping in MySQL.
+MySQL backend for [Compze.TypeIdentifiers.Interning](https://www.nuget.org/packages/Compze.TypeIdentifiers.Interning): keeps the database-local `TypeId` → `int` mapping in a container's Compze MySQL domain database, which [Compze.Sql.MySql](https://www.nuget.org/packages/Compze.Sql.MySql) declares.
+
+```csharp
+registrar.MySqlDomainDatabase("Accounts")
+         .MySqlTypeIdInterner();
+```
+
+The interner's tables are created with the database's schema. It reads and writes them on connections of its own, outside any transaction, and serializes its writes across processes with a lock of the database server's. The container also needs an `ITypeMap` and a `TimeProvider`.
 
 ## What is Compze?
 

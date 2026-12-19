@@ -4,6 +4,17 @@ All notable changes to Compze.TypeIdentifiers.Interning.MySql will be documented
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.71.0-alpha
+
+- **Breaking: the interner runs on the container's Compze MySQL domain database.** `MySqlTypeIdInterner()` registers it on
+  the database that `MySqlDomainDatabase(...)` of Compze.Sql.MySql declares, or a test root's test database of
+  Compze.Sql.MySql.Testing, and adds its tables to that database's schema. Declare the domain database before calling it. It
+  replaces Compze.Internals.Sql.MySql's `MySqlTypeIdInternerOnTheDomainDatabase()`, which Compze.Internals.Sql no longer has.
+- **Breaking, removed:** `IMySqlTypeIdInternerDatabase`, with its `At(connectionString)`, and `MySqlTypeIdInternerTables.CreationSql`.
+- **Builds on Compze.Internals.Sql.MySql of mlidbom/Compze.Internals,** no longer on Compze.TypeIdentifiers.Sql.Common and
+  Compze.TypeIdentifiers.Sql.MySql, our copies of it, which are no longer released. It requires Compze.DependencyInjection
+  0.69.2-alpha at a minimum, as Compze.Internals.Sql does.
+
 ## 0.70.1-alpha
 
 - **No code changes: the first release from the type identifiers' own repository,**

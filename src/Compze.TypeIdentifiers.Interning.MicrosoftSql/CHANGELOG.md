@@ -4,6 +4,17 @@ All notable changes to Compze.TypeIdentifiers.Interning.MicrosoftSql will be doc
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.71.0-alpha
+
+- **Breaking: the interner runs on the container's Compze SQL Server domain database.** `MsSqlTypeIdInterner()` registers it on
+  the database that `MsSqlDomainDatabase(...)` of Compze.Sql.MicrosoftSql declares, or a test root's test database of
+  Compze.Sql.MicrosoftSql.Testing, and adds its tables to that database's schema. Declare the domain database before calling it. It
+  replaces Compze.Internals.Sql.MicrosoftSql's `MsSqlTypeIdInternerOnTheDomainDatabase()`, which Compze.Internals.Sql no longer has.
+- **Breaking, removed:** `IMsSqlTypeIdInternerDatabase`, with its `At(connectionString)`, and `MsSqlTypeIdInternerTables.CreationSql`.
+- **Builds on Compze.Internals.Sql.MicrosoftSql of mlidbom/Compze.Internals,** no longer on Compze.TypeIdentifiers.Sql.Common and
+  Compze.TypeIdentifiers.Sql.MicrosoftSql, our copies of it, which are no longer released. It requires Compze.DependencyInjection
+  0.69.2-alpha at a minimum, as Compze.Internals.Sql does.
+
 ## 0.70.1-alpha
 
 - **No code changes: the first release from the type identifiers' own repository,**

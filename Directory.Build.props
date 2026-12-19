@@ -20,10 +20,14 @@
     <!-- mlidbom/Compze.Threading -->
     <CompzeThreadingVersion>0.30.0</CompzeThreadingVersion>
     <CompzeThreadingTestingVersion>0.29.0-alpha</CompzeThreadingTestingVersion>
-    <!-- mlidbom/Compze.DependencyInjection: one version for all its packages, which they were last released at together. -->
-    <CompzeDependencyInjectionVersion>0.69.1-alpha</CompzeDependencyInjectionVersion>
+    <!-- mlidbom/Compze.DependencyInjection: one version for all its packages, which they were last released at together. At least
+         the version Compze.Internals.Sql requires, which the interning backends build on. -->
+    <CompzeDependencyInjectionVersion>0.69.2-alpha</CompzeDependencyInjectionVersion>
     <!-- mlidbom/Compze.DbPool, in the interning specifications alone: one version for all its packages. -->
     <CompzeDbPoolVersion>0.37.0-alpha</CompzeDbPoolVersion>
+    <!-- mlidbom/Compze.Internals: its Sql line, which the interning backends build on, and whose domain databases and test databases
+         the interning specifications use. One version for all the line's packages. -->
+    <CompzeInternalsSqlVersion>0.75.0-alpha.dev.20261219210209</CompzeInternalsSqlVersion>
   </PropertyGroup>
   <PropertyGroup>
     <AnalysisLevel>latest-all</AnalysisLevel>

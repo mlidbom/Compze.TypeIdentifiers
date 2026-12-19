@@ -1,8 +1,10 @@
 using System.Globalization;
 using System.Transactions;
-using Compze.TypeIdentifiers.Sql.Common._internal;
-using Compze.TypeIdentifiers.Sql.PostgreSql._internal;
-using Compze.TypeIdentifiers.Sql.Common._internal.SystemBX.TransactionsBX;
+using Compze.Internals.Sql.Common.Commands;
+using Compze.Internals.Sql.Common.ProcessLocks;
+using Compze.Internals.Sql.PostgreSql.Commands;
+using Compze.Internals.Sql.PostgreSql.Connections;
+using Compze.Internals.Sql.PostgreSql.Schema;
 using Types = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Types;
 using Strings = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Strings;
 using Names = Compze.TypeIdentifiers.Interning.TypeIdsTableSchema.Names;
@@ -14,7 +16,7 @@ partial class PgSqlTypeIdInternerPersistence(IPgSqlConnectionPool databasesConne
    ///<summary>The interner's pool of its own on the database, of at most <see cref="MaxConnectionsOfItsPool"/> connections: its probes<br/>
    /// and loads run outside any ambient transaction, and inside units of work, when a unit of work stores a type new to the database.<br/>
    /// From the pool of the units of work, a unit of work that holds a taggregate's lock and probes would wait for a connection while the<br/>
-   /// units of work waiting for that lock hold every one: see <see cref="Compze.TypeIdentifiers.Sql.Common._internal.ConnectionSource{TConnection,TSettings}.ForAPoolOfItsOwn"/>.</summary>
+   /// units of work waiting for that lock hold every one: see <see cref="IPgSqlConnectionPool.APoolOfItsOwn"/>.</summary>
    readonly IPgSqlConnectionPool _connectionPool = databasesConnectionPool.APoolOfItsOwn(ApplicationNameOfItsConnections, MaxConnectionsOfItsPool);
 
    ///<summary>The lock serializing the interner's writes across every process using the database: an advisory lock, held by a session<br/>
@@ -39,7 +41,7 @@ partial class PgSqlTypeIdInternerPersistence(IPgSqlConnectionPool databasesConne
 
    public void EnsureInitialized() => _schemaManager.EnsureSchemaInitialized();
 
-   public InternerSnapshot LoadAll() => TransactionScopeBX.Execute(() => _connectionPool.UseConnection(LoadAll), TransactionScopeOption.Suppress);
+   public InternerSnapshot LoadAll() => OutsideAnyTransaction(() => _connectionPool.UseConnection(LoadAll));
 
    static InternerSnapshot LoadAll(ICompzeNpgsqlConnection connection)
    {
@@ -54,14 +56,24 @@ partial class PgSqlTypeIdInternerPersistence(IPgSqlConnectionPool databasesConne
       return new InternerSnapshot(types, spellings);
    }
 
-   public int? FindIdBySpelling(string spelling) => TransactionScopeBX.Execute(() =>
+   public int? FindIdBySpelling(string spelling) => OutsideAnyTransaction(() =>
       _connectionPool.UseCommand(command =>
          NullableInt(command.SetCommandText($"SELECT {Strings.TypeId} FROM {Strings.TableName} WHERE {Strings.TypeString} = @{Strings.TypeString} LIMIT 1")
                             .AddMediumTextParameter(Strings.TypeString, spelling)
-                            .ExecuteScalar())), TransactionScopeOption.Suppress);
+                            .ExecuteScalar())));
 
    static int? NullableInt(object? scalar) => scalar is null or DBNull ? null : Convert.ToInt32(scalar, CultureInfo.InvariantCulture);
    static int NonNullInt(object? scalar) => Convert.ToInt32(scalar, CultureInfo.InvariantCulture);
+
+   ///<summary>Runs <paramref name="read"/> with the ambient transaction suppressed, so that what the interner reads takes no part in<br/>
+   /// the unit of work it is read in.</summary>
+   static TResult OutsideAnyTransaction<TResult>(Func<TResult> read)
+   {
+      using var outsideAnyTransaction = new TransactionScope(TransactionScopeOption.Suppress, TransactionScopeAsyncFlowOption.Enabled);
+      var result = read();
+      outsideAnyTransaction.Complete();
+      return result;
+   }
 
    public T MutateUnderWriteLock<T>(Func<IInternerWriteSession, T> work) => _writeLock.Holding(session => work(new WriteSession(session, _clock)));
 

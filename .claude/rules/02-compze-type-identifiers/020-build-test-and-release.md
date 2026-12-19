@@ -45,11 +45,8 @@ consumers' heads before it and once the shared feed serves it.
 
 1. **Prepare on the work branch,** after its last merge of main: `C-Prepare-Release -Package <package>` raises the
    package's version, minor by default, `-Patch` for fixes alone, and gives its CHANGELOG.md a heading `## <version>`.
-   It does the same for each package that uses its internals, and for those that use theirs:
-   - Compze.TypeIdentifiers.Interning with Compze.TypeIdentifiers;
-   - the three Sql copies and the three backends with Compze.TypeIdentifiers.Sql.Common;
-   - each backend with its server's Sql copy, such as Compze.TypeIdentifiers.Interning.MySql with
-     Compze.TypeIdentifiers.Sql.MySql.
+   It does the same for each package that uses its internals: Compze.TypeIdentifiers.Interning with
+   Compze.TypeIdentifiers.
 
    A change to the analyzer or the code fix is a change to Compze.TypeIdentifiers' package, which carries them. Under each
    heading, write what changed for a consumer of that package. Commit.

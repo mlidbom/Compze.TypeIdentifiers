@@ -1,18 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.70.1-alpha</Version>
+      <Version>0.71.0-alpha</Version>
       <Nullable>enable</Nullable>
       <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
       <NoWarn>CS1591</NoWarn>
-      <Description>PostgreSQL backend for Compze type-id interning: a PostgreSQL ITypeIdInternerPersistence implementation for Compze.TypeIdentifiers.Interning.</Description>
+      <Description>PostgreSQL backend for Compze type-id interning: keeps the interner of Compze.TypeIdentifiers.Interning in the container's PostgreSQL domain database, which Compze.Sql.PostgreSql's PgSqlDomainDatabase(...) declares.</Description>
       <PackageTags>type-identity;interning;persistence;postgresql</PackageTags>
    </PropertyGroup>
    <ItemGroup>
-      <PackageReference Include="Npgsql" Version="9.0.4" />
+      <PackageReference Include="Compze.Internals.Sql.PostgreSql" Version="$(CompzeInternalsSqlVersion)" />
    </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Compze.TypeIdentifiers.Interning\Compze.TypeIdentifiers.Interning.csproj" />
-    <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.Common\Compze.TypeIdentifiers.Sql.Common.csproj" />
-    <ProjectReference Include="..\Compze.TypeIdentifiers.Sql.PostgreSql\Compze.TypeIdentifiers.Sql.PostgreSql.csproj" />
   </ItemGroup>
 </Project>

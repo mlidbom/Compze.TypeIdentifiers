@@ -34,6 +34,15 @@
       <PackageReference Include="Compze.DbPool.MySql" Version="$(CompzeDbPoolVersion)" />
       <PackageReference Include="Compze.DbPool.PostgreSql" Version="$(CompzeDbPoolVersion)" />
    </ItemGroup>
+   <!-- The domain databases the interner is registered on, and the test databases a DbPool lends them. -->
+   <ItemGroup>
+      <PackageReference Include="Compze.Sql.MicrosoftSql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MicrosoftSql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MySql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.MySql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.PostgreSql" Version="$(CompzeInternalsSqlVersion)" />
+      <PackageReference Include="Compze.Sql.PostgreSql.Testing" Version="$(CompzeInternalsSqlVersion)" />
+   </ItemGroup>
    <ItemGroup>
       <PackageReference Include="Compze.DependencyInjection" Version="$(CompzeDependencyInjectionVersion)" />
       <PackageReference Include="Compze.DependencyInjection.Autofac" Version="$(CompzeDependencyInjectionVersion)" />

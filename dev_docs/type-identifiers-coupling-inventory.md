@@ -39,6 +39,14 @@ Magnus's decisions so far, on that topic, 2026-12-19:
     `IMsSqlTypeIdInternerDatabase`, which it implements and registers: topic
     [Type identifiers blocker: how Compze hands the interner its database](cloyt:topic?id=952f722d8f554e40a09cab27915ccf73).
   - Done in `f1a71cfc8`, `815317990` and `648d4ea5e`.
+  - **Superseded, later on 2026-12-19:** once Compze.Sql had moved to mlidbom/Compze.Internals as Compze.Internals.Sql,
+    the backends dropped the copies and build on its public API, on topic
+    [Adopting Compze.Internals.Sql](cloyt:topic?id=f56a84f3d9474c28917780f1d74ab811), in pow
+    [adopting-internals-sql](pow:26c97808b9464a44b51a1ebfea94ed1d). Compze.Internals.Sql knows nothing of the type
+    identifiers: Compze.Internals.Sql.<server>'s `…TypeIdInternerOnTheDomainDatabase()` became our backends'
+    `MsSqlTypeIdInterner()` and its counterparts, which take the container's domain database, and the
+    `I…TypeIdInternerDatabase` interfaces are gone. Compze.Internals.Sql made `SessionScopedLock<TConnection>` public for
+    the interner's write lock, whose SQL stays in the backends.
 
 Terms used here:
 

@@ -22,13 +22,11 @@ raised, under the tag `<package>/v<version>`.
 - **Compze.TypeIdentifiers.Interning:** a type id interned per database as a small integer. It uses
   Compze.TypeIdentifiers' internals and requires the exact version it was built against, so each release of
   Compze.TypeIdentifiers releases it.
-- **Compze.TypeIdentifiers.Interning.MicrosoftSql**, **.MySql** and **.PostgreSql:** the interner's tables in each
-  database server. The host gives each its database through `IMsSqlTypeIdInternerDatabase`,
-  `IMySqlTypeIdInternerDatabase` or `IPgSqlTypeIdInternerDatabase`, which Compze implements.
-- **Compze.TypeIdentifiers.Sql.Common**, **.MicrosoftSql**, **.MySql** and **.PostgreSql:** for the interner's own use
-  only, copies of Compze.Sql's four sprojs, which the backends run on, to be made clean here. Each backend uses the
-  internals of Sql.Common and of its server's copy, so each release of those releases it, and each release of
-  Sql.Common releases the three copies too.
+- **Compze.TypeIdentifiers.Interning.MicrosoftSql**, **.MySql** and **.PostgreSql:** the interner on a container's
+  Compze domain database, in each database server: its tables, created with the database's schema, and its own
+  connections and write lock. They build on the public API of Compze.Internals.Sql.MicrosoftSql, .MySql and
+  .PostgreSql, of mlidbom/Compze.Internals, whose Compze.Sql.MicrosoftSql, .MySql and .PostgreSql declare the domain
+  database. Compze.Internals.Sql knows nothing of the type identifiers: it deals in SQL alone (Magnus, 2026-12-19).
 
 ## Layout
 
@@ -44,8 +42,9 @@ raised, under the tag `<package>/v<version>`.
   decisions on it.
 - No FlexRef: projects reference each other as projects, and the other Compze fprojs' packages as packages at the
   versions `Directory.Build.props` names: Compze.Contracts, Compze.Underscore and Compze.SystemBX of Compze.Utilities,
-  Compze.Threading and Compze.DependencyInjection, in the libraries; Compze.Must, Compze.xUnitBDD, Compze.xUnitMatrix,
-  Compze.Threading.Testing, Compze.DependencyInjection's containers and Compze.DbPool's in the specifications.
+  Compze.Threading, Compze.DependencyInjection and Compze.Internals' Sql line, in the libraries; Compze.Must,
+  Compze.xUnitBDD, Compze.xUnitMatrix, Compze.Threading.Testing, Compze.DependencyInjection's containers, Compze.DbPool's,
+  and Compze.Sql.MicrosoftSql, .MySql and .PostgreSql with their .Testing packages, in the specifications.
 
 ## Who owns it
 

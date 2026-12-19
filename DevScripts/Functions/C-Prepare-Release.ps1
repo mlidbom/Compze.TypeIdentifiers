@@ -38,7 +38,7 @@ function C-Prepare-Release {
     C-Prepare-Release -Package Compze.TypeIdentifiers
 
     .EXAMPLE
-    C-Prepare-Release -Package Compze.TypeIdentifiers.Sql.Common -Patch
+    C-Prepare-Release -Package Compze.TypeIdentifiers.Interning.MySql -Patch
     #>
     [CmdletBinding()]
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseApprovedVerbs', '')]
