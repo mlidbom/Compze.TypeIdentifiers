@@ -27,7 +27,7 @@
     <CompzeDbPoolVersion>0.37.0-alpha</CompzeDbPoolVersion>
     <!-- mlidbom/Compze.Internals: its Sql line, which the interning backends build on, and whose domain databases and test databases
          the interning specifications use. One version for all the line's packages. -->
-    <CompzeInternalsSqlVersion>0.75.0-alpha.dev.20261219210209</CompzeInternalsSqlVersion>
+    <CompzeInternalsSqlVersion>0.76.0-alpha</CompzeInternalsSqlVersion>
   </PropertyGroup>
   <PropertyGroup>
     <AnalysisLevel>latest-all</AnalysisLevel>

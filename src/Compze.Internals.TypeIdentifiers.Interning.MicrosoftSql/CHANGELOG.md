@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   Compze.Sql.MicrosoftSql.Testing, and adds its tables to that database's schema. Declare the domain database before calling it. It
   replaces Compze.Internals.Sql.MicrosoftSql's `MsSqlTypeIdInternerOnTheDomainDatabase()`, which Compze.Internals.Sql no longer has.
 - **Breaking, removed:** `IMsSqlTypeIdInternerDatabase`, with its `At(connectionString)`, and `MsSqlTypeIdInternerTables.CreationSql`.
-- **Builds on Compze.Internals.Sql.MicrosoftSql of mlidbom/Compze.Internals,** no longer on Compze.TypeIdentifiers.Sql.Common and
+- **Builds on Compze.Internals.Sql.MicrosoftSql 0.76.0-alpha of mlidbom/Compze.Internals, at a minimum,** no longer on Compze.TypeIdentifiers.Sql.Common and
   Compze.TypeIdentifiers.Sql.MicrosoftSql, our copies of it, which are no longer released. It requires Compze.DependencyInjection
   0.69.2-alpha at a minimum, as Compze.Internals.Sql does.
 
