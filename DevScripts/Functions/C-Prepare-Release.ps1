@@ -53,6 +53,7 @@ function C-Prepare-Release {
     function Add-Preparation([string]$Name, [string]$ToVersion) {
         $projectFile = Join-Path (Join-Path (Join-Path $script:RepositoryRoot 'src') $Name) "$Name.csproj"
         if (-not (Test-Path -LiteralPath $projectFile)) { throw "C-Prepare-Release refuses, and changed nothing: there is no package $Name, no src/$Name/$Name.csproj." }
+        if (-not (Test-IsOnMain -Package $Name)) { throw "C-Prepare-Release refuses, and changed nothing: main has no package $Name. A new package's first release is the version its project file states, and its CHANGELOG.md needs a section for it." }
         $mainVersion = Get-StatedVersion -ProjectText ((git -C $script:RepositoryRoot show "origin/main:src/$Name/$Name.csproj") -join "`n") -Of "main's $Name"
         $newVersion = if ($ToVersion) { $ToVersion } else { Get-RaisedVersion $mainVersion }
         $parsedNewVersion = $null
@@ -72,6 +73,10 @@ function C-Prepare-Release {
             if ($preparations.Package -ccontains $userOfItsInternals) { continue }
             $userProjectFile = Join-Path (Join-Path (Join-Path $script:RepositoryRoot 'src') $userOfItsInternals) "$userOfItsInternals.csproj"
             $stated = Get-StatedVersion -ProjectText (Get-TextFileContent -Path $userProjectFile) -Of $userOfItsInternals
+            if (-not (Test-IsOnMain -Package $userOfItsInternals)) {
+                Write-Host "$userOfItsInternals uses the internals of $Name, and is new on this branch, at $stated, its first release: left as it is."
+                continue
+            }
             $onMain = Get-StatedVersion -ProjectText ((git -C $script:RepositoryRoot show "origin/main:src/$userOfItsInternals/$userOfItsInternals.csproj") -join "`n") -Of "main's $userOfItsInternals"
             if ([semver]$stated -gt [semver]$onMain) {
                 Write-Host "$userOfItsInternals uses the internals of $Name, and is at $stated, above main's $onMain, already: left as it is."
@@ -79,6 +84,11 @@ function C-Prepare-Release {
             }
             Add-Preparation -Name $userOfItsInternals
         }
+    }
+
+    function Test-IsOnMain([string]$Package) {
+        git -C $script:RepositoryRoot cat-file -e "origin/main:src/$Package/$Package.csproj" 2>$null
+        $LASTEXITCODE -eq 0
     }
 
     function Get-StatedVersion([string]$ProjectText, [string]$Of) {
