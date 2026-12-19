@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: d681e208-c276-4a55-80d6-e3647c6fc291
-  modified: 2026-12-19T15:10:04.781Z
+  modified: 2026-12-19T15:58:45.992Z
 ---
 
 Agreed with compze-head (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd) on 2026-12-19. Its handover note is
@@ -25,6 +25,8 @@ Agreed with compze-head (aigent:82c3c1ed5fbb463ea7d9e649e9e9c8bd) on 2026-12-19.
   compze-head. Compze.Sql.MicrosoftSql has the same hack.
 
 **Why:** Compze's packages require the family at a minimum version, as they do every package from another
-repository.
+repository. That holds from Compze 0.70.1-alpha on (on the feed 2026-12-19 15:31Z); Compze 0.70.0-alpha, the last
+release with the family still in its repository, required it exactly at [0.70.0-alpha]. So a consumer on Compze
+0.70.1-alpha or later can take a new TI release without waiting for Compze.
 
 **How to apply:** follow this at every release. See also [[release-order-and-notice-from-upstream]].
