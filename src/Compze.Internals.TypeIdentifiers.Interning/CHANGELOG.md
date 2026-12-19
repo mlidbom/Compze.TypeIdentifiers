@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - **Breaking: renamed from Compze.TypeIdentifiers.Interning,** as are its namespaces: `Compze.TypeIdentifiers.Interning` becomes `Compze.Internals.TypeIdentifiers.Interning`,
   and the same for each namespace below it. "Internals" says what it is built for: Compze's components, such as its
   stores, which register it themselves. The type ids it stores, and its tables, are unchanged.
-- No other changes.
+- **Requires Compze.TypeIdentifiers 0.70.2-alpha exactly,** which grants its internals to the new name. No other changes.
 
 ## 0.70.1-alpha
 

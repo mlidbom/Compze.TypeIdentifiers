@@ -4,6 +4,12 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.70.2-alpha
+
+- **No changes a consumer sees.** It grants its internals to Compze.Internals.TypeIdentifiers.Interning, the new name of
+  Compze.TypeIdentifiers.Interning, which requires exactly this version: 0.70.1-alpha grants them to the old name only, so
+  the renamed package can't use them with it.
+
 ## 0.70.1-alpha
 
 - **The first release from the type identifiers' own repository,**
