@@ -14,6 +14,17 @@ C-Test -NoBuild             # every specification; -Filter, -Iterations and the 
 `C-Get-Commands` lists them. In Bash: `pwsh -NoProfile -Command '. ./load-development-commands.ps1; C-Test'`, whose exit
 code is 1 when the command failed.
 
+## CI
+
+`.github/workflows/ci.yml` runs C-Build and C-Test on pushes to main and pull requests: on Linux in Release, with SQL Server,
+MySQL and PostgreSQL in service containers, and on Windows in Debug, with PostgreSQL and SQL Server LocalDB, which GitHub's
+image has installed, and no MySQL. Each job writes the combinations of the servers it has into `TestUsingDatabasesAndContainers`,
+and starts a DbPool service that owns them with `.github/scripts/start-dbpool-service.sh`: the tool Compze.DbPool.Service, at the
+version `.config/dotnet-tools.json` pins. dbpool-head tells ti-head of each release that changes the service, to raise the pin.
+
+A push to another branch starts none: `gh workflow run ci.yml --ref <branch>` does. A push to main that changes only
+`.aigents/` starts none either.
+
 ## The interning specifications' databases
 
 `test/Compze.TypeIdentifiers.Interning.Specifications` runs each `[EachDatabaseTheory]` once for each line of
