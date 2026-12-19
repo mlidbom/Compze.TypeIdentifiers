@@ -1,0 +1,12 @@
+# The combinations the interning specifications run on, read by EachDatabaseTheoryAttribute: each fact runs once for each line.
+# A line is Database:Container. Database: MsSql, MySql or PgSql, a database the DbPool service lends. Container: Microsoft or Autofac.
+# The first build copies this example to TestUsingDatabasesAndContainers beside it, which git ignores: change that copy to run fewer.
+# Lines starting with # and blank lines are ignored.
+
+MsSql:Microsoft
+MySql:Microsoft
+PgSql:Microsoft
+
+MsSql:Autofac
+MySql:Autofac
+PgSql:Autofac

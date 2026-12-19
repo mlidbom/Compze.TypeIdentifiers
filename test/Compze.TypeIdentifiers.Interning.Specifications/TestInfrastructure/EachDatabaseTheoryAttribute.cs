@@ -7,19 +7,17 @@ namespace Compze.TypeIdentifiers.Interning.Specifications.TestInfrastructure;
 
 ///<summary>Runs a fact once for each combination that the combinations file lists: the database the type-id interner keeps its tables in,<br/>
 /// and the dependency injection container it is registered in.</summary>
-///<remarks>The file is <c>TestUsingPluggableComponentCombinations</c>, whose lines are <c>Database:Container:Transport</c>, such as<br/>
-/// <c>MySql:Microsoft:NamedPipes</c>. The transport means nothing to the interner: a fact runs once for each transport the file lists.</remarks>
+///<remarks>The file is <c>TestUsingDatabasesAndContainers</c>, beside this project's file, whose lines are <c>Database:Container</c>, such as<br/>
+/// <c>MySql:Microsoft</c>. Git ignores it, so that each checkout chooses its own; the first build makes it from<br/>
+/// <c>TestUsingDatabasesAndContainers.example</c>, which lists every combination, and copies it to the output folder, where it is read.</remarks>
 public sealed class EachDatabaseTheoryAttribute(
    [CallerFilePath] string? sourceFilePath = null,
    [CallerLineNumber] int sourceLineNumber = -1)
-   : MatrixTheoryAttribute<Database, Container, Transport>(
-      configurationFileName: "TestUsingPluggableComponentCombinations",
+   : MatrixTheoryAttribute<Database, Container>(
+      configurationFileName: "TestUsingDatabasesAndContainers",
       sourceFilePath: sourceFilePath,
       sourceLineNumber: sourceLineNumber)
 {
-   //wip: the file is Compze's, which every test project of Compze's repository gets, while the type identifiers live there. In a
-   //   repository of their own, a file of their own can list the databases and the containers alone.
-
    ///<summary>The database of the combination the running fact runs on.</summary>
    public static Database Database => CurrentDimensionValue1;
 
@@ -40,13 +38,4 @@ public enum Container
 {
    Microsoft = 1,
    Autofac = 2
-}
-
-///<summary>The combinations file's third column, which means nothing to the interner.</summary>
-public enum Transport
-{
-   // ReSharper disable UnusedMember.Global values are referenced by name when the combinations file is parsed
-   NamedPipes = 1,
-   Tcp = 2
-   // ReSharper restore UnusedMember.Global
 }

@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
+      <Version>0.70.0-alpha</Version>
       <Nullable>enable</Nullable>
       <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
       <NoWarn>CS1591</NoWarn>

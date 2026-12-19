@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Judge the actual NuGet dependency graph, including framework references omitted from the runtime deps file. -->
+    <None Include="$(MSBuildProjectExtensionsPath)/project.assets.json" Link="CodePolicyRestoreGraph.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Compze.Contracts" Version="$(CompzeContractsVersion)" />
+    <PackageReference Include="Compze.Must" Version="$(CompzeMustVersion)" />
+    <PackageReference Include="Compze.xUnitBDD" Version="$(CompzeXUnitVersion)" />
+  </ItemGroup>
+  <!-- Every other project of the solution, so that the build puts its assembly beside this one, where the code policies load
+       and judge it. AssemblyScanCoveragePolicy fails on a project of the solution that is missing here. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers\Compze.TypeIdentifiers.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Analyzers\Compze.TypeIdentifiers.Analyzers.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.CodeFixes\Compze.TypeIdentifiers.CodeFixes.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.DependencyInjection\Compze.TypeIdentifiers.DependencyInjection.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning\Compze.TypeIdentifiers.Interning.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.MicrosoftSql\Compze.TypeIdentifiers.Interning.MicrosoftSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.MySql\Compze.TypeIdentifiers.Interning.MySql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Interning.PostgreSql\Compze.TypeIdentifiers.Interning.PostgreSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Sql.Common\Compze.TypeIdentifiers.Sql.Common.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Sql.MicrosoftSql\Compze.TypeIdentifiers.Sql.MicrosoftSql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Sql.MySql\Compze.TypeIdentifiers.Sql.MySql.csproj" />
+    <ProjectReference Include="..\..\src\Compze.TypeIdentifiers.Sql.PostgreSql\Compze.TypeIdentifiers.Sql.PostgreSql.csproj" />
+    <ProjectReference Include="..\Compze.Tests.Infrastructure.ConsumerProjects\Compze.Tests.Infrastructure.ConsumerProjects.csproj" />
+    <ProjectReference Include="..\Compze.TypeIdentifiers.InternalSpecifications\Compze.TypeIdentifiers.InternalSpecifications.csproj" />
+    <ProjectReference Include="..\Compze.TypeIdentifiers.Interning.Specifications\Compze.TypeIdentifiers.Interning.Specifications.csproj" />
+    <ProjectReference Include="..\Compze.TypeIdentifiers.Specifications\Compze.TypeIdentifiers.Specifications.csproj" />
+  </ItemGroup>
+</Project>
