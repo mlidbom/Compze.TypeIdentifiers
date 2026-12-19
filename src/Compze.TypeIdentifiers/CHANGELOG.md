@@ -4,6 +4,14 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.70.1-alpha
+
+- **The first release from the type identifiers' own repository,**
+  [mlidbom/Compze.TypeIdentifiers](https://github.com/mlidbom/Compze.TypeIdentifiers). The package's links and
+  its source link point there; those of 0.70.0-alpha point to Compze's repository.
+- **The analyzer's warnings link to the page on type ids at its new address,** https://compze.net/docs/type-ids.html: the
+  page stayed on Compze's website when the type identifiers left Compze's repository.
+
 ## 0.70.0-alpha
 
 - Depends on nothing of Compze.Internals: it takes Compze.SystemBX and Compze.Threading from the utilities directly, where it had them
