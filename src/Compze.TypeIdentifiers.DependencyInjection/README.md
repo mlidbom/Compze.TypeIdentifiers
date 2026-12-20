@@ -1,6 +1,8 @@
 # Compze.TypeIdentifiers.DependencyInjection
 
-Dependency-injection composition for [Compze.TypeIdentifiers](https://www.nuget.org/packages/Compze.TypeIdentifiers/): each component declares which assemblies' type mappings it requires, and the container composes one immutable `ITypeMap` from every declaration.
+Each component declares which assemblies' types it needs. The container combines those declarations into one immutable
+`TypeIdentifiers.ITypeMap`. With Compze.TypeIdentifiers 0.72.0-alpha or later, `ITypeMap.Assemblies` lists all the
+assemblies the components declared, plus Compze.SystemBX.
 
 ## What is Compze?
 
@@ -8,13 +10,13 @@ Compze is a .NET framework for building expressive domains through **Teventive p
 
 ## What's in this package?
 
-- **`RequireMappedTypesFromAssemblyContaining<T>()`** — a component states that it persists or transmits types from `T`'s assembly, and that those types must therefore be mapped to the GUIDs the assembly declares.
-- **`RequireStableTypeNamesFromAssemblyContaining<T>()`** — the same declaration for an assembly whose type names are persisted unchanged instead of being replaced by GUIDs.
-- **`RegisterTypeMap()`** — installs the container's one `ITypeMap`, composed from the whole finished requirement set when the container is built, so declaration order never decides what a type is persisted as.
+- **`TypeMappingRegistrar.RequireMappedTypesFromAssemblyContaining<T>()`** declares that the component needs the GUID mappings from the assembly containing `T`.
+- **`TypeMappingRegistrar.RequireStableTypeNamesFromAssemblyContaining<T>()`** declares that the map should use the .NET names of that assembly's types as their ids.
+- **`TypeMappingRegistrar.RegisterTypeMap()`** registers the container's `TypeIdentifiers.ITypeMap`. The container composes it from all the declarations when first resolved, in any declaration order.
 
 "Which assemblies must be mapped" is a dependency like any other, and belongs to the component that has it. Threading a mutable mapper through composition roots put the knowledge in the wrong place: every composition root had to know, and repeat, what its components needed.
 
-Keeping this in its own package leaves the type-identity core dependency-free — a domain's tapi, the assembly of the tessages it converses through, can identify its types without taking a dependency on a container.
+Keeping composition in this package lets a domain's tapi identify its types without taking a dependency on a container.
 
 ## Installation
 
@@ -26,7 +28,7 @@ dotnet add package Compze.TypeIdentifiers.DependencyInjection
 
 | Package | Description |
 |---------|-------------|
-| [Compze.TypeIdentifiers](https://www.nuget.org/packages/Compze.TypeIdentifiers/) | The dependency-free type-identity core these declarations compose |
+| [Compze.TypeIdentifiers](https://www.nuget.org/packages/Compze.TypeIdentifiers/) | The type map these declarations compose |
 | [Compze.DependencyInjection](https://www.nuget.org/packages/Compze.DependencyInjection/) | The container the declarations are made against |
 
 ## License

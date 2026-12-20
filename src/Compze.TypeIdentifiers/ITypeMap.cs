@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 
 namespace Compze.TypeIdentifiers;
 
@@ -40,6 +41,12 @@ public interface ITypeMap
 
    /// <summary>Throws if any of the given types lack a mapping.</summary>
    void AssertMappingsExistFor(IEnumerable<Type> types);
+
+   ///<summary>The assemblies this map was built from. This includes every assembly given to<br/>
+   /// <see cref="TypeMapBuilder.MapTypesFromAssembly"/>, <see cref="TypeMapBuilder.MapTypesFromAssemblyContaining{T}"/> or<br/>
+   /// <see cref="TypeMapBuilder.UseStableNameStrategyForAssemblyContaining{T}"/>, even if its mapper maps no types.<br/>
+   /// Every map includes <c>Compze.SystemBX</c>. Framework assemblies appear only when explicitly declared.</summary>
+   IReadOnlySet<Assembly> Assemblies { get; }
 
    ///<summary>The types mapped to GUIDs with <see cref="IAssemblyTypeMappingRegistrar.Map{T}"/>.<br/>
    /// A serializer that needs to know possible value types in advance, such as one using <c>System.Text.Json</c><br/>

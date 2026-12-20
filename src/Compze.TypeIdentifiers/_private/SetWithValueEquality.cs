@@ -1,4 +1,4 @@
-using System.Collections;
+using System.Collections.ObjectModel;
 
 namespace Compze.TypeIdentifiers._private;
 
@@ -6,25 +6,16 @@ namespace Compze.TypeIdentifiers._private;
 /// of a <see cref="TypeMapContent"/> is.</summary>
 ///<remarks>Its hash code is computed once, from every item, so two sets of different items are almost always told apart by their hash codes<br/>
 /// alone.</remarks>
-sealed class SetWithValueEquality<T> : IReadOnlyCollection<T>, IEquatable<SetWithValueEquality<T>> where T : notnull
+sealed class SetWithValueEquality<T> : ReadOnlySet<T>, IEquatable<SetWithValueEquality<T>> where T : notnull
 {
-   readonly HashSet<T> _items;
    readonly int _hashCode;
 
-   internal SetWithValueEquality(IEnumerable<T> items)
-   {
-      _items = [..items];
-      _hashCode = HashCodeOfTheItemsInAnyOrder(_items);
-   }
+   internal SetWithValueEquality(IEnumerable<T> items) : base(items.ToHashSet()) => _hashCode = HashCodeOfTheItemsInAnyOrder(Set);
 
-   public int Count => _items.Count;
-   public IEnumerator<T> GetEnumerator() => _items.GetEnumerator();
-   IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
-
-   public bool Equals(SetWithValueEquality<T>? other) => other is not null && _hashCode == other._hashCode && _items.SetEquals(other._items);
+   public bool Equals(SetWithValueEquality<T>? other) => other is not null && _hashCode == other._hashCode && SetEquals(other.Set);
    public override bool Equals(object? obj) => Equals(obj as SetWithValueEquality<T>);
    public override int GetHashCode() => _hashCode;
 
    ///<summary>The sum of the items' hash codes, which the order they come in doesn't change.</summary>
-   static int HashCodeOfTheItemsInAnyOrder(HashSet<T> items) => items.Aggregate(items.Count, (sum, item) => unchecked(sum + items.Comparer.GetHashCode(item)));
+   static int HashCodeOfTheItemsInAnyOrder(ISet<T> items) => items.Aggregate(items.Count, (sum, item) => unchecked(sum + item.GetHashCode()));
 }

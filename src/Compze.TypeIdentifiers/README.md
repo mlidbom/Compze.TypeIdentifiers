@@ -15,6 +15,10 @@ dotnet add package Compze.TypeIdentifiers
 
 ## What a type map lists
 
+`ITypeMap.Assemblies` gives you the set of assemblies the map was built from, including Compze.SystemBX.
+It includes assemblies declared stable-named and assemblies whose mapper maps no types.
+Framework assemblies appear only when explicitly declared.
+
 - `ITypeMap.MappedTypes` lists the types mapped to GUIDs with `IAssemblyTypeMappingRegistrar.Map<T>`.
 - `ITypeMap.MappedOpenGenericTypes` lists the generic type definitions mapped with
   `IAssemblyTypeMappingRegistrar.MapOpenGeneric`. The map composes ids for constructed types on demand.

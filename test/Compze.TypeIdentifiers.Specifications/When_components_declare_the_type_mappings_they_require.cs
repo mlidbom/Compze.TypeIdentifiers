@@ -2,6 +2,7 @@ using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
 using Compze.Must;
+using Compze.SystemBX.CollectionsBX.GenericBX;
 using Compze.TypeIdentifiers.DependencyInjection;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
@@ -104,6 +105,11 @@ public class When_components_declare_the_type_mappings_they_require
 
       [XF] public void covers_the_requirement_the_clone_itself_declared()
          => IsStableTypeString(_cloneTypeMap.GetId(typeof(ContainerOptions)).CanonicalString).Must().BeTrue();
+
+      [XF] public void lists_the_inherited_and_added_assemblies_alongside_Compze_SystemBX()
+         => _cloneTypeMap.Assemblies.SetEquals([typeof(RegistrationTestEntity).Assembly,
+                                               typeof(ContainerOptions).Assembly,
+                                               typeof(ImmutableValueEqualityList<>).Assembly]).Must().BeTrue();
 
       [XF] public void still_covers_the_requirements_inherited_from_the_source()
          => _cloneTypeMap.GetId(typeof(RegistrationTestEntity)).CanonicalString.Must().Contain(", 0");

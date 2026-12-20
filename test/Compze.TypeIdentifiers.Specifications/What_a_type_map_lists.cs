@@ -1,20 +1,49 @@
 using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
+using Compze.SystemBX.CollectionsBX.GenericBX;
+using Compze.Tests.Infrastructure.ConsumerProjects;
+using Compze.TypeIdentifiers.Specifications.TestInfrastructure;
 using Compze.xUnitBDD;
 
 namespace Compze.TypeIdentifiers.Specifications;
 
 /// <summary>
-/// The types a serializer can discover in advance through <see cref="ITypeMap.MappedTypes"/>,<br/>
+/// The assemblies a map was built from and the types a serializer can discover through <see cref="ITypeMap.MappedTypes"/>,<br/>
 /// <see cref="ITypeMap.StableNamedAssemblyTypes"/> and <see cref="ITypeMap.MappedOpenGenericTypes"/>,<br/>
 /// and which types satisfy <see cref="ITypeMap.IsStableNamed"/>.
 /// </summary>
 /// <remarks>The assembly of <see cref="ContainerOptions"/> declares no mappings of its own, so it is the one declared stable-named.</remarks>
 public class What_a_type_map_lists
 {
-   readonly ITypeMap _map = new TypeMapBuilder().MapTypesFromAssemblyContaining<RegistrationTestEntity>()
+   readonly ITypeMap _map = new TypeMapBuilder().MapTypesFromAssembly(typeof(RegistrationTestEntity).Assembly)
                                                 .UseStableNameStrategyForAssemblyContaining<ContainerOptions>()
                                                 .Build();
+
+   [XF] public void assemblies_include_the_mapped_assembly() =>
+      _map.Assemblies.Must().Contain(typeof(RegistrationTestEntity).Assembly);
+
+   [XF] public void assemblies_include_the_stable_named_assembly() =>
+      _map.Assemblies.Must().Contain(typeof(ContainerOptions).Assembly);
+
+   [XF] public void with_no_declarations_the_only_assembly_is_Compze_SystemBX() =>
+      new TypeMapBuilder().Build().Assemblies.SetEquals([typeof(ImmutableValueEqualityList<>).Assembly]).Must().BeTrue();
+
+   [XF] public void assemblies_exclude_framework_assemblies_by_default() =>
+      _map.Assemblies.Contains(typeof(string).Assembly).Must().BeFalse();
+
+   [XF] public void assemblies_include_an_explicitly_declared_framework_assembly() =>
+      new TypeMapBuilder().UseStableNameStrategyForAssemblyContaining<string>().Build().Assemblies.Must().Contain(typeof(string).Assembly);
+
+   [XF] public async Task declaring_an_assembly_that_maps_no_types_adds_it_only_to_subsequent_maps()
+   {
+      var assembly = await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("{}"), types: "").Loaded();
+      var builder = new TypeMapBuilder();
+      var before = builder.Build();
+      var after = builder.MapTypesFromAssembly(assembly).Build();
+
+      after.Assemblies.Must().Contain(assembly);
+      before.Assemblies.Contains(assembly).Must().BeFalse();
+   }
 
    [XF] public void mapped_types_include_a_type_mapped_by_its_assembly() =>
       _map.MappedTypes.Must().Contain(typeof(RegistrationTestEntity));
