@@ -14,14 +14,14 @@
     <CompzeContractsVersion>0.8.0</CompzeContractsVersion>
     <CompzeUnderscoreVersion>0.8.0</CompzeUnderscoreVersion>
     <CompzeSystemBXVersion>0.6.0-beta</CompzeSystemBXVersion>
-    <CompzeMustVersion>0.20.0</CompzeMustVersion>
+    <CompzeMustVersion>0.21.0</CompzeMustVersion>
     <CompzeXUnitVersion>0.18.0-beta</CompzeXUnitVersion>
     <!-- mlidbom/Compze.Threading -->
-    <CompzeThreadingVersion>0.30.0</CompzeThreadingVersion>
-    <CompzeThreadingTestingVersion>0.29.0-alpha</CompzeThreadingTestingVersion>
+    <CompzeThreadingVersion>0.32.0</CompzeThreadingVersion>
+    <CompzeThreadingTestingVersion>0.30.0-alpha</CompzeThreadingTestingVersion>
     <!-- mlidbom/Compze.DependencyInjection: one version for all its packages, which they were last released at together. At least
          the version Compze.Internals.Sql requires, which the interning backends build on. -->
-    <CompzeDependencyInjectionVersion>0.72.0-alpha</CompzeDependencyInjectionVersion>
+    <CompzeDependencyInjectionVersion>0.73.0-alpha</CompzeDependencyInjectionVersion>
     <!-- mlidbom/Compze.DbPool, in the interning specifications alone: one version for all its packages. -->
     <CompzeDbPoolVersion>0.41.0-alpha</CompzeDbPoolVersion>
     <!-- mlidbom/Compze.Infrastructure: its Compze.Internals.Sql line, which the interning backends build on, and whose
