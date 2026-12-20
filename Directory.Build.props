@@ -27,7 +27,7 @@
     <!-- mlidbom/Compze.Infrastructure: its Compze.Internals.Sql line, which the interning backends build on, and whose
          domain databases and test databases the interning specifications use. One version for all the line's
          packages. -->
-    <CompzeInternalsSqlVersion>0.79.0-alpha</CompzeInternalsSqlVersion>
+    <CompzeInternalsSqlVersion>0.80.1-alpha</CompzeInternalsSqlVersion>
   </PropertyGroup>
   <PropertyGroup>
     <AnalysisLevel>latest-all</AnalysisLevel>
