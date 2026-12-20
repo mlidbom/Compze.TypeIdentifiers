@@ -285,8 +285,8 @@ public class TypeNameParser_specification
       [XF] public void parses_as_mapped_generic()
          => (Parse(MappedGenericString) is MappedGenericTypeIdentifier).Must().Be(true);
 
-      [XF] public void guid_is_correct()
-         => ParseMappedGeneric(MappedGenericString).GuidValue.Must().Be(Guid.Parse("a1b2c3d4-e5f6-7890-abcd-ef1234567890"));
+      [XF] public void identifies_the_generic_type_definition_by_its_GUID()
+         => ParseMappedGeneric(MappedGenericString).GenericTypeDefinitionGuid.Must().Be(Guid.Parse("a1b2c3d4-e5f6-7890-abcd-ef1234567890"));
 
       [XF] public void has_one_type_argument()
          => ParseMappedGeneric(MappedGenericString).TypeArguments.Length.Must().Be(1);

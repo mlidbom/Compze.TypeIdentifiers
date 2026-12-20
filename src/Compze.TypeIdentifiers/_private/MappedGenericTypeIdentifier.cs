@@ -1,12 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
-using Compze.TypeIdentifiers._private;
 
 namespace Compze.TypeIdentifiers._private;
 
-/// <summary>A mapped generic type identified by GUID: <c>Guid[[ arg1 ],[ arg2 ]], 0</c>.</summary>
-sealed class MappedGenericTypeIdentifier(Guid guidValue, TypeIdentifier[] typeArguments) : TypeIdentifier
+/// <summary>A constructed generic type identified by its generic type definition's GUID and its type arguments' ids.</summary>
+sealed class MappedGenericTypeIdentifier(Guid genericTypeDefinitionGuid, TypeIdentifier[] typeArguments) : TypeIdentifier
 {
-   public Guid GuidValue { get; } = guidValue;
+   public Guid GenericTypeDefinitionGuid { get; } = genericTypeDefinitionGuid;
    public TypeIdentifier[] TypeArguments { get; } = typeArguments;
 
    internal override string TypePart
@@ -14,7 +13,7 @@ sealed class MappedGenericTypeIdentifier(Guid guidValue, TypeIdentifier[] typeAr
       get
       {
          var argsString = string.Join(",", TypeArguments.Select(arg => $"[{arg.StringRepresentation}]"));
-         return $"{GuidValue}[{argsString}]";
+         return $"{GenericTypeDefinitionGuid}[{argsString}]";
       }
    }
 
@@ -24,7 +23,7 @@ sealed class MappedGenericTypeIdentifier(Guid guidValue, TypeIdentifier[] typeAr
 
    internal override bool TryResolveToType(ITypeMappingLookup lookup, [NotNullWhen(true)] out Type? type)
    {
-      type = lookup.TryGetOpenGenericType(GuidValue, out var openGenericType) && TryResolveEach(TypeArguments, lookup, out var typeArguments)
+      type = lookup.TryGetOpenGenericType(GenericTypeDefinitionGuid, out var openGenericType) && TryResolveEach(TypeArguments, lookup, out var typeArguments)
                 ? openGenericType.MakeGenericType(typeArguments)
                 : null;
       return type != null;
