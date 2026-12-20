@@ -16,12 +16,12 @@ partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool databasesConne
    ///<summary>The interner's pool of its own on the database, of at most <see cref="MaxConnectionsOfItsPool"/> connections: its probes<br/>
    /// and loads run outside any ambient transaction, and inside units of work, when a unit of work stores a type new to the database.<br/>
    /// From the pool of the units of work, a unit of work that holds a taggregate's lock and probes would wait for a connection while the<br/>
-   /// units of work waiting for that lock hold every one: see <see cref="IMsSqlConnectionPool.APoolOfItsOwn"/>.</summary>
-   readonly IMsSqlConnectionPool _connectionPool = databasesConnectionPool.APoolOfItsOwn(ApplicationNameOfItsConnections, MaxConnectionsOfItsPool);
+   /// units of work waiting for that lock hold every one: see <see cref="IMsSqlConnectionPool.CreateDedicatedPool"/>.</summary>
+   readonly IMsSqlConnectionPool _connectionPool = databasesConnectionPool.CreateDedicatedPool(ApplicationNameOfItsConnections, MaxConnectionsOfItsPool);
 
    ///<summary>The lock serializing the interner's writes across every process using the database: an application lock, held by a<br/>
    /// session from a driver pool of the lock's own, which releases it before the session goes back: see <see cref="SessionScopedLock{TConnection}"/>.</summary>
-   readonly SessionScopedLock<ICompzeMsSqlConnection> _writeLock = databasesConnectionPool.ASessionScopedLock(ApplicationNameOfTheWriteLocksSessions, TakeTheWriteLock, ReleaseTheWriteLock);
+   readonly SessionScopedLock<ICompzeMsSqlConnection> _writeLock = databasesConnectionPool.CreateSessionScopedLock(ApplicationNameOfTheWriteLocksSessions, TakeTheWriteLock, ReleaseTheWriteLock);
 
    ///<summary>The name the database server shows for the connections of the interner's pool.</summary>
    const string ApplicationNameOfItsConnections = "Compze type id interner";
@@ -83,7 +83,7 @@ partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool databasesConne
       return result;
    }
 
-   public T MutateUnderWriteLock<T>(Func<IInternerWriteSession, T> work) => _writeLock.Holding(session => work(new WriteSession(session, _clock)));
+   public T MutateUnderWriteLock<T>(Func<IInternerWriteSession, T> work) => _writeLock.RunWithLockHeld(session => work(new WriteSession(session, _clock)));
 
    static void TakeTheWriteLock(ICompzeMsSqlConnection session) => session.UseCommand(command =>
       command.SetCommandText("""
