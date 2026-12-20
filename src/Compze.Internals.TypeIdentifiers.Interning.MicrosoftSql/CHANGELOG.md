@@ -4,6 +4,12 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.72.0-alpha
+
+- **Requires Compze.Internals.Sql.MicrosoftSql 0.81.0-alpha at a minimum,** whose renamed connection pool and session-scoped
+  lock members it calls. Its behavior and public API are unchanged. Raise both together: the previous release fails on
+  Compze.Internals.Sql 0.81.0-alpha with a `MissingMethodException`, and NuGet doesn't warn of it.
+
 ## 0.71.0-alpha
 
 - **Breaking: renamed from Compze.TypeIdentifiers.Interning.MicrosoftSql,** as are its namespaces: `Compze.TypeIdentifiers.Interning.MicrosoftSql` becomes `Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql`,

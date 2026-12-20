@@ -4,6 +4,12 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MySql, named C
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.72.0-alpha
+
+- **Requires Compze.Internals.Sql.MySql 0.81.0-alpha at a minimum,** whose renamed connection pool and session-scoped
+  lock members it calls. Its behavior and public API are unchanged. Raise both together: the previous release fails on
+  Compze.Internals.Sql 0.81.0-alpha with a `MissingMethodException`, and NuGet doesn't warn of it.
+
 ## 0.71.0-alpha
 
 - **Breaking: renamed from Compze.TypeIdentifiers.Interning.MySql,** as are its namespaces: `Compze.TypeIdentifiers.Interning.MySql` becomes `Compze.Internals.TypeIdentifiers.Interning.MySql`,
