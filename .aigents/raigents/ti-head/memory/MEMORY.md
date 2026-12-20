@@ -5,3 +5,4 @@
 - [Keep main still while a release starts](keep-main-still-while-a-release-starts.md) — no push to main between the go and publish.yml's approved-commit check
 - [Build tooling stays a copy per fproj](build-tooling-stays-a-copy-per-fproj.md) — Magnus declined sharing it: coupling costs more than drift
 - [A go is an imperative and covers only what was asked](a-go-is-an-imperative-and-covers-only-what-was-asked.md) — no pow or restructuring without Magnus seeing its calls; "OK" is no go
+- [A breaking release goes through a trial pack](a-breaking-release-goes-through-a-trial-pack.md) — trial outside the checkout, heads' ready, then go; Codex haigents leave gh/C-Release to me
