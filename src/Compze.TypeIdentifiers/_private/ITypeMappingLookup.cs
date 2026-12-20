@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Compze.TypeIdentifiers._private;
 
 namespace Compze.TypeIdentifiers._private;
 
@@ -13,5 +12,5 @@ interface ITypeMappingLookup
    bool TryGetOpenGenericType(Guid guid, [NotNullWhen(true)] out Type? openGenericType);
    bool TryGetLeafTypeGuid(Type type, out Guid guid);
    bool TryGetOpenGenericGuid(Type type, out Guid guid);
-   bool IsStableType(Type type);
+   bool IsStableNamed(Type type);
 }

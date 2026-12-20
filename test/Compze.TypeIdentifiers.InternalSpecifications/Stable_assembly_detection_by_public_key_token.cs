@@ -25,7 +25,7 @@ public class Stable_assembly_detection_by_public_key_token
       readonly TypeNameMapper _mapper = MapperWith();
 
       [XF] public void does_not_consider_a_signed_framework_type_stable()
-         => _mapper.IsStableType(typeof(string)).Must().BeFalse();
+         => _mapper.IsStableNamed(typeof(string)).Must().BeFalse();
    }
 
    public class After_trusting_the_assemblys_public_key_token : Stable_assembly_detection_by_public_key_token
@@ -33,14 +33,14 @@ public class Stable_assembly_detection_by_public_key_token
       readonly TypeNameMapper _mapper = MapperWith(stablePublicKeyTokens: [CoreLibToken]);
 
       [XF] public void every_type_signed_with_that_token_is_stable()
-         => _mapper.IsStableType(typeof(string)).Must().BeTrue();
+         => _mapper.IsStableNamed(typeof(string)).Must().BeTrue();
    }
 
    public class After_declaring_the_assembly_stable_by_name : Stable_assembly_detection_by_public_key_token
    {
-      readonly TypeNameMapper _mapper = MapperWith(stableAssemblies: [typeof(string).Assembly]);
+      readonly TypeNameMapper _mapper = MapperWith(stableNamedAssemblies: [typeof(string).Assembly]);
 
       [XF] public void a_type_from_that_assembly_is_stable()
-         => _mapper.IsStableType(typeof(string)).Must().BeTrue();
+         => _mapper.IsStableNamed(typeof(string)).Must().BeTrue();
    }
 }

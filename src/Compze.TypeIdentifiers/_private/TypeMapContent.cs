@@ -18,27 +18,27 @@ sealed class TypeMapContent : IEquatable<TypeMapContent>
    internal TypeMapContent(IEnumerable<(Type Type, Guid Guid)> leafTypeMappings,
                            IEnumerable<(Guid RetiredGuid, Type ReadAs)> retiredGuids,
                            IEnumerable<(Type OpenGenericType, Guid Guid)> openGenericTypeMappings,
-                           IEnumerable<Assembly> assembliesDeclaredStableNamed,
+                           IEnumerable<Assembly> stableNamedAssemblies,
                            IEnumerable<string> stablePublicKeyTokens)
    {
       LeafTypeMappings = new SetWithValueEquality<(Type Type, Guid Guid)>(leafTypeMappings);
       RetiredGuids = new SetWithValueEquality<(Guid RetiredGuid, Type ReadAs)>(retiredGuids);
       OpenGenericTypeMappings = new SetWithValueEquality<(Type OpenGenericType, Guid Guid)>(openGenericTypeMappings);
-      AssembliesDeclaredStableNamed = new SetWithValueEquality<Assembly>(assembliesDeclaredStableNamed);
+      StableNamedAssemblies = new SetWithValueEquality<Assembly>(stableNamedAssemblies);
       StablePublicKeyTokens = new SetWithValueEquality<string>(stablePublicKeyTokens);
    }
 
-   ///<summary>Each leaf type mapped to a GUID of its own, with that GUID.</summary>
+   ///<summary>Each mapped leaf type and its GUID.</summary>
    internal SetWithValueEquality<(Type Type, Guid Guid)> LeafTypeMappings { get; }
 
    ///<summary>Each retired GUID, with the type a persisted type string holding it is read as.</summary>
    internal SetWithValueEquality<(Guid RetiredGuid, Type ReadAs)> RetiredGuids { get; }
 
-   ///<summary>Each generic type definition mapped to a GUID of its own, with that GUID.</summary>
+   ///<summary>Each mapped generic type definition and its GUID.</summary>
    internal SetWithValueEquality<(Type OpenGenericType, Guid Guid)> OpenGenericTypeMappings { get; }
 
    ///<summary>The assemblies declared stable-named: the ids of their types are the types' .NET names.</summary>
-   internal SetWithValueEquality<Assembly> AssembliesDeclaredStableNamed { get; }
+   internal SetWithValueEquality<Assembly> StableNamedAssemblies { get; }
 
    ///<summary>The public key tokens of the assemblies whose types keep their .NET names as their ids, such as .NET's own.</summary>
    internal SetWithValueEquality<string> StablePublicKeyTokens { get; }

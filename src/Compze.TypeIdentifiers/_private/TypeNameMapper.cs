@@ -40,21 +40,19 @@ sealed class TypeNameMapper : ITypeMappingLookup
       _leafTypeToGuid = content.LeafTypeMappings.ToDictionary(it => it.Type, it => it.Guid);
       _guidToOpenGeneric = content.OpenGenericTypeMappings.ToDictionary(it => it.Guid, it => it.OpenGenericType);
       _openGenericToGuid = content.OpenGenericTypeMappings.ToDictionary(it => it.OpenGenericType, it => it.Guid);
-      _stableAssemblyNames = [..content.AssembliesDeclaredStableNamed.Select(it => it.GetName().Name).OfType<string>()];
+      _stableAssemblyNames = [..content.StableNamedAssemblies.Select(it => it.GetName().Name).OfType<string>()];
       _stablePublicKeyTokens = [..content.StablePublicKeyTokens];
    }
 
-   ///<summary>Every leaf type mapped to a GUID of its own.</summary>
-   internal IReadOnlyCollection<Type> LeafTypes => _leafTypeToGuid.Keys;
+   ///<summary>Every leaf type mapped to a GUID.</summary>
+   internal IReadOnlyCollection<Type> MappedTypes => _leafTypeToGuid.Keys;
 
-   ///<summary>Every generic type definition mapped to a GUID of its own.</summary>
-   internal IReadOnlyCollection<Type> OpenGenericTypes => _openGenericToGuid.Keys;
+   ///<summary>Every generic type definition mapped to a GUID.</summary>
+   internal IReadOnlyCollection<Type> MappedOpenGenericTypes => _openGenericToGuid.Keys;
 
-   // A type is rename-safe ("stable") when its assembly is signed with a public key token we trust to keep its
-   // type names (the framework tokens, plus any the composition declares), or when the assembly was declared stable
-   // by name. Both are read from the live type at lookup time, so an assembly loaded after construction is still
-   // recognised — there is no construction-time snapshot of loaded assemblies to go stale.
-   internal bool IsStableType(Type type) =>
+   ///<summary>Checks the assembly of <paramref name="type"/> against the trusted public key tokens and the declared<br/>
+   /// stable-named assemblies. Looking at the assembly on demand also covers framework assemblies loaded after the map was built.</summary>
+   internal bool IsStableNamed(Type type) =>
       _stablePublicKeyTokens.Contains(type.Assembly.PublicKeyTokenString)
    || _stableAssemblyNames.Contains(type.Assembly.SimpleName ?? "");
 
@@ -117,5 +115,5 @@ sealed class TypeNameMapper : ITypeMappingLookup
 
    bool ITypeMappingLookup.TryGetLeafTypeGuid(Type type, out Guid guid) => _leafTypeToGuid.TryGetValue(type, out guid);
    bool ITypeMappingLookup.TryGetOpenGenericGuid(Type type, out Guid guid) => _openGenericToGuid.TryGetValue(type, out guid);
-   bool ITypeMappingLookup.IsStableType(Type type) => IsStableType(type);
+   bool ITypeMappingLookup.IsStableNamed(Type type) => IsStableNamed(type);
 }

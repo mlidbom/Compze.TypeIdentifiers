@@ -117,8 +117,8 @@ public sealed class TypeMapBuilder
       TypeMap.WithContent(new TypeMapContent(leafTypeMappings: _leafTypeToGuid.Select(it => (it.Key, it.Value)),
                                              retiredGuids: _retiredGuidToReadAsType.Select(it => (it.Key, it.Value)),
                                              openGenericTypeMappings: _openGenericToGuid.Select(it => (it.Key, it.Value)),
-                                             assembliesDeclaredStableNamed: _declaredStrategies.Where(it => it.Value == AssemblyTypeIdentityStrategy.StableTypeNames)
-                                                                                               .Select(it => it.Key),
+                                             stableNamedAssemblies: _declaredStrategies.Where(it => it.Value == AssemblyTypeIdentityStrategy.StableTypeNames)
+                                                                                       .Select(it => it.Key),
                                              stablePublicKeyTokens: _stablePublicKeyTokens));
 
    /// <summary>Records <paramref name="strategy"/> as this assembly's, and reports whether it is new — a repeat of the

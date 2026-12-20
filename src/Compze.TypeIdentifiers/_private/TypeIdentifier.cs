@@ -127,7 +127,7 @@ abstract class TypeIdentifier : IEquatable<TypeIdentifier>
 
       var definition = constructedType.GetGenericTypeDefinition();
       if(lookup.TryGetOpenGenericGuid(definition, out var guid)) return Built(new MappedGenericTypeIdentifier(guid, [..arguments]), out identifier, out whyNone);
-      if(lookup.IsStableType(definition)) return Built(new StableGenericTypeIdentifier(definition.FullName!, ShortAssemblyNameOf(definition), [..arguments]), out identifier, out whyNone);
+      if(lookup.IsStableNamed(definition)) return Built(new StableGenericTypeIdentifier(definition.FullName!, ShortAssemblyNameOf(definition), [..arguments]), out identifier, out whyNone);
 
       return None($"Open generic type '{definition.FullName}' from assembly '{definition.Assembly.GetName().Name}' is not mapped and its assembly is not registered as stable.",
                   out identifier,
@@ -137,7 +137,7 @@ abstract class TypeIdentifier : IEquatable<TypeIdentifier>
    static bool TryBuildFromALeafType(Type leafType, ITypeMappingLookup lookup, [NotNullWhen(true)] out TypeIdentifier? identifier, [NotNullWhen(false)] out string? whyNone)
    {
       if(lookup.TryGetLeafTypeGuid(leafType, out var guid)) return Built(new MappedTypeIdentifier(guid), out identifier, out whyNone);
-      if(lookup.IsStableType(leafType)) return Built(new StableLeafTypeIdentifier(leafType.FullName!, ShortAssemblyNameOf(leafType)), out identifier, out whyNone);
+      if(lookup.IsStableNamed(leafType)) return Built(new StableLeafTypeIdentifier(leafType.FullName!, ShortAssemblyNameOf(leafType)), out identifier, out whyNone);
 
       return None($"Type '{leafType.FullName}' from assembly '{leafType.Assembly.GetName().Name}' is not mapped and its assembly is not registered as stable.",
                   out identifier,

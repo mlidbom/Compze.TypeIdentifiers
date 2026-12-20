@@ -41,24 +41,24 @@ public interface ITypeMap
    /// <summary>Throws if any of the given types lack a mapping.</summary>
    void AssertMappingsExistFor(IEnumerable<Type> types);
 
-   ///<summary>Every type an assembly's <see cref="IAssemblyTypeMapper"/> mapped to a GUID of its own, with<br/>
-   /// <see cref="IAssemblyTypeMappingRegistrar.Map{T}"/>. With <see cref="TypesOfTheAssembliesDeclaredStableNamed"/>, the types this map<br/>
-   /// can list in advance: what a serializer needs that must know beforehand every type a value may have, such as one built on<br/>
-   /// System.Text.Json's polymorphism.</summary>
-   ///<remarks>An array, or a type constructed from a generic type definition, gets an id composed of its parts' ids when asked, so none<br/>
-   /// is listed: see <see cref="OpenGenericTypesMappedToAGuidOfTheirOwn"/>.</remarks>
-   IReadOnlyCollection<Type> TypesMappedToAGuidOfTheirOwn { get; }
+   ///<summary>The types mapped to GUIDs with <see cref="IAssemblyTypeMappingRegistrar.Map{T}"/>.<br/>
+   /// A serializer that needs to know possible value types in advance, such as one using <c>System.Text.Json</c><br/>
+   /// polymorphism, can read this listing together with <see cref="StableNamedAssemblyTypes"/>.</summary>
+   ///<remarks>The map composes ids for arrays and constructed generic types from their parts on demand.<br/>
+   /// It doesn't list those combinations. See <see cref="MappedOpenGenericTypes"/> for the generic type definitions.</remarks>
+   IReadOnlyCollection<Type> MappedTypes { get; }
 
-   ///<summary>Every type of the assemblies declared stable-named, with <see cref="TypeMapBuilder.UseStableNameStrategyForAssemblyContaining{T}"/>,<br/>
-   /// whose ids are their .NET names. The framework's types, whose names this map keeps too, aren't among them: see <see cref="KeepsTheNameOf"/>.</summary>
-   IReadOnlyCollection<Type> TypesOfTheAssembliesDeclaredStableNamed { get; }
+   ///<summary>All types of the assemblies declared stable-named with<br/>
+   /// <see cref="TypeMapBuilder.UseStableNameStrategyForAssemblyContaining{T}"/>. Their ids are their .NET names.<br/>
+   /// Framework types satisfy <see cref="IsStableNamed"/> but appear here only if their assembly was explicitly declared.</summary>
+   IReadOnlyCollection<Type> StableNamedAssemblyTypes { get; }
 
-   ///<summary>Every generic type definition an assembly's <see cref="IAssemblyTypeMapper"/> mapped to a GUID of its own, with<br/>
-   /// <see cref="IAssemblyTypeMappingRegistrar.MapOpenGeneric"/>. Each type constructed from one gets an id composed of that GUID and its<br/>
-   /// type arguments' ids, so these are the types whose values can't be listed in advance.</summary>
-   IReadOnlyCollection<Type> OpenGenericTypesMappedToAGuidOfTheirOwn { get; }
+   ///<summary>The generic type definitions mapped to GUIDs with <see cref="IAssemblyTypeMappingRegistrar.MapOpenGeneric"/>.<br/>
+   /// The map can't list every type constructed from a definition in advance. It composes each id from the definition's GUID<br/>
+   /// and the ids of the type arguments.</summary>
+   IReadOnlyCollection<Type> MappedOpenGenericTypes { get; }
 
-   ///<summary>Whether this map writes <paramref name="type"/>'s .NET name as its id, rather than a GUID: as it does for the framework's<br/>
-   /// types, and for the types of an assembly declared stable-named.</summary>
-   bool KeepsTheNameOf(Type type);
+   ///<summary>Whether the map uses the .NET name of <paramref name="type"/> for its identity.<br/>
+   /// This holds for framework types and for types of assemblies declared stable-named.</summary>
+   bool IsStableNamed(Type type);
 }

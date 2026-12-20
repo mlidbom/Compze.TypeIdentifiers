@@ -13,6 +13,14 @@ Compze is a .NET framework for building expressive domains through **Teventive p
 dotnet add package Compze.TypeIdentifiers
 ```
 
+## What a type map lists
+
+- `ITypeMap.MappedTypes` lists the types mapped to GUIDs with `IAssemblyTypeMappingRegistrar.Map<T>`.
+- `ITypeMap.MappedOpenGenericTypes` lists the generic type definitions mapped with
+  `IAssemblyTypeMappingRegistrar.MapOpenGeneric`. The map composes ids for constructed types on demand.
+- `ITypeMap.StableNamedAssemblyTypes` lists all types of assemblies explicitly declared stable-named.
+- `ITypeMap.IsStableNamed(type)` also returns true for framework types, even when their assemblies were never declared.
+
 ## License
 
 Apache-2.0
