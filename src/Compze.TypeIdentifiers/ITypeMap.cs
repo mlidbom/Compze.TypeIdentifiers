@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 
 namespace Compze.TypeIdentifiers;
 
@@ -41,6 +42,12 @@ public interface ITypeMap
    /// <summary>Throws if any of the given types lack a mapping.</summary>
    void AssertMappingsExistFor(IEnumerable<Type> types);
 
+   ///<summary>The assemblies this map was built from. This includes every assembly given to<br/>
+   /// <see cref="TypeMapBuilder.MapTypesFromAssembly"/>, <see cref="TypeMapBuilder.MapTypesFromAssemblyContaining{T}"/> or<br/>
+   /// <see cref="TypeMapBuilder.UseStableNameStrategyForAssemblyContaining{T}"/>, even if its mapper maps no types.<br/>
+   /// Every map includes <c>Compze.SystemBX</c> and excludes framework assemblies.</summary>
+   IReadOnlySet<Assembly> Assemblies { get; }
+
    ///<summary>The types mapped to GUIDs with <see cref="IAssemblyTypeMappingRegistrar.Map{T}"/>.<br/>
    /// A serializer that needs to know possible value types in advance, such as one using <c>System.Text.Json</c><br/>
    /// polymorphism, can read this listing together with <see cref="StableNamedAssemblyTypes"/>.</summary>
@@ -50,7 +57,7 @@ public interface ITypeMap
 
    ///<summary>All types of the assemblies declared stable-named with<br/>
    /// <see cref="TypeMapBuilder.UseStableNameStrategyForAssemblyContaining{T}"/>. Their ids are their .NET names.<br/>
-   /// Framework types satisfy <see cref="IsStableNamed"/> but appear here only if their assembly was explicitly declared.</summary>
+   /// Framework types satisfy <see cref="IsStableNamed"/> but are excluded from this listing.</summary>
    IReadOnlyCollection<Type> StableNamedAssemblyTypes { get; }
 
    ///<summary>The generic type definitions mapped to GUIDs with <see cref="IAssemblyTypeMappingRegistrar.MapOpenGeneric"/>.<br/>

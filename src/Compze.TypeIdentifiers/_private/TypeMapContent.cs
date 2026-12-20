@@ -2,8 +2,8 @@ using System.Reflection;
 
 namespace Compze.TypeIdentifiers._private;
 
-///<summary>Everything a <see cref="TypeMap"/> answers from: the GUID of each type mapped to one, the type each retired GUID is read as, the<br/>
-/// assemblies declared stable-named, and the public key tokens whose assemblies' types keep their .NET names.</summary>
+///<summary>The declarations a <see cref="TypeMap"/> answers from. These include every assembly the builder received,<br/>
+/// even one whose mapper maps no types, because callers can ask for <see cref="ITypeMap.Assemblies"/>.</summary>
 ///<remarks>Two type maps of equal content answer every question alike in each contextual reflection context, so<br/>
 /// <see cref="TypeMap.WithContent"/> hands out one map for equal content, and what is built for a map, such as a serializer's options, is<br/>
 /// built once for every container that declares the same.</remarks>
@@ -18,12 +18,14 @@ sealed class TypeMapContent : IEquatable<TypeMapContent>
    internal TypeMapContent(IEnumerable<(Type Type, Guid Guid)> leafTypeMappings,
                            IEnumerable<(Guid RetiredGuid, Type ReadAs)> retiredGuids,
                            IEnumerable<(Type OpenGenericType, Guid Guid)> openGenericTypeMappings,
+                           IEnumerable<Assembly> assemblies,
                            IEnumerable<Assembly> stableNamedAssemblies,
                            IEnumerable<string> stablePublicKeyTokens)
    {
       LeafTypeMappings = new SetWithValueEquality<(Type Type, Guid Guid)>(leafTypeMappings);
       RetiredGuids = new SetWithValueEquality<(Guid RetiredGuid, Type ReadAs)>(retiredGuids);
       OpenGenericTypeMappings = new SetWithValueEquality<(Type OpenGenericType, Guid Guid)>(openGenericTypeMappings);
+      Assemblies = new SetWithValueEquality<Assembly>(assemblies);
       StableNamedAssemblies = new SetWithValueEquality<Assembly>(stableNamedAssemblies);
       StablePublicKeyTokens = new SetWithValueEquality<string>(stablePublicKeyTokens);
    }
@@ -37,7 +39,9 @@ sealed class TypeMapContent : IEquatable<TypeMapContent>
    ///<summary>Each mapped generic type definition and its GUID.</summary>
    internal SetWithValueEquality<(Type OpenGenericType, Guid Guid)> OpenGenericTypeMappings { get; }
 
-   ///<summary>The assemblies declared stable-named: the ids of their types are the types' .NET names.</summary>
+   internal SetWithValueEquality<Assembly> Assemblies { get; }
+
+   ///<summary>The subset of <see cref="Assemblies"/> declared stable-named.</summary>
    internal SetWithValueEquality<Assembly> StableNamedAssemblies { get; }
 
    ///<summary>The public key tokens of the assemblies whose types keep their .NET names as their ids, such as .NET's own.</summary>

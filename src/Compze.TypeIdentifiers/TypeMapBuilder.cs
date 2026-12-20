@@ -1,6 +1,7 @@
 using System.Reflection;
 using Compze.SystemBX.CollectionsBX.GenericBX;
 using Compze.TypeIdentifiers._private;
+using Compze.TypeIdentifiers._private.SystemBX.ReflectionBX;
 
 namespace Compze.TypeIdentifiers;
 
@@ -8,7 +9,7 @@ namespace Compze.TypeIdentifiers;
 /// Collects the assembly-level declarations a <see cref="ITypeMap"/> is built from, and builds it. Each declaration
 /// names one assembly and says how that assembly's types get their identity: mapped to the GUIDs the assembly itself
 /// declares (<see cref="MapTypesFromAssembly"/>), or kept as stable type names that pass through unchanged
-/// (<see cref="UseStableNameStrategyForAssembly"/>).
+/// (<see cref="UseStableNameStrategyForAssemblyContaining{T}"/>).
 /// </summary>
 /// <remarks>
 /// The map is built in its entirety, once, from the complete set of declarations — it is never registered into
@@ -86,27 +87,26 @@ public sealed class TypeMapBuilder
          AddRetiredTypeReadAs(retiredGuid, type);
    }
 
-   /// <summary>Declares the assembly containing <typeparamref name="T"/> stable — see <see cref="UseStableNameStrategyForAssembly"/>.</summary>
-   public TypeMapBuilder UseStableNameStrategyForAssemblyContaining<T>() => UseStableNameStrategyForAssembly(typeof(T).Assembly);
-
-   /// <summary>
-   /// Declares <paramref name="assembly"/> stable: its type names are persisted unchanged rather than being replaced by
-   /// GUIDs. Suitable only for assemblies whose type names will not be renamed or moved, because a persisted name that
-   /// later changes no longer resolves.
-   /// </summary>
-   TypeMapBuilder UseStableNameStrategyForAssembly(Assembly assembly)
+   /// <summary>Declares the assembly containing <typeparamref name="T"/> stable-named. The map uses the .NET names of its types<br/>
+   /// as their ids. Renaming or moving one of those types can make its persisted id unreadable.</summary>
+   /// <exception cref="InvalidOperationException">The assembly is a framework assembly, whose types are already stable-named,<br/>
+   /// or the builder has already mapped its types to GUIDs.</exception>
+   public TypeMapBuilder UseStableNameStrategyForAssemblyContaining<T>()
    {
+      var assembly = typeof(T).Assembly;
+      if(_stablePublicKeyTokens.Contains(assembly.PublicKeyTokenString))
+         throw new InvalidOperationException(
+            $"'{assembly.SimpleName}' is a framework assembly. Its types already use their .NET names. Remove this declaration.");
+
       DeclareStrategyFor(assembly, AssemblyTypeIdentityStrategy.StableTypeNames);
       return this;
    }
 
    /// <summary>Builds the finished, immutable <see cref="ITypeMap"/> from everything declared so far.</summary>
    /// <remarks>
-   /// Equal declarations give one map: where a map whose mappings, retired GUIDs and stable-named assemblies all equal
-   /// these is in use in the process, it is the one returned. A map answers every question alike for all who use it in the
-   /// same contextual reflection context, and what is built for a map, such as a serializer's options, is built once for
-   /// every container that declares the same.
-   /// A map nothing uses any longer is collected, and with it its hold on the types it maps.
+   /// Builders declaring the same assemblies, strategies, mappings and retired GUIDs share one map while it is in use.<br/>
+   /// In the same contextual reflection context the map gives each caller the same answers, so containers can share<br/>
+   /// what they build for that map, such as a serializer's options. When the map is collected it releases its assemblies and types.
    /// </remarks>
    /// <remarks>
    /// The declarations are copied, not handed over: a builder used again after building must not reach into a map that
@@ -117,6 +117,7 @@ public sealed class TypeMapBuilder
       TypeMap.WithContent(new TypeMapContent(leafTypeMappings: _leafTypeToGuid.Select(it => (it.Key, it.Value)),
                                              retiredGuids: _retiredGuidToReadAsType.Select(it => (it.Key, it.Value)),
                                              openGenericTypeMappings: _openGenericToGuid.Select(it => (it.Key, it.Value)),
+                                             assemblies: _declaredStrategies.Keys,
                                              stableNamedAssemblies: _declaredStrategies.Where(it => it.Value == AssemblyTypeIdentityStrategy.StableTypeNames)
                                                                                        .Select(it => it.Key),
                                              stablePublicKeyTokens: _stablePublicKeyTokens));

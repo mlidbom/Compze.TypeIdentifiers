@@ -12,11 +12,12 @@ static class TypeNameMapperFixture
 {
    internal static TypeNameMapper MapperWith(Dictionary<Type, Guid>? leafMappings = null,
                                              Dictionary<Type, Guid>? openGenericMappings = null,
-                                             IEnumerable<Assembly>? stableNamedAssemblies = null,
+                                             IReadOnlyCollection<Assembly>? stableNamedAssemblies = null,
                                              IEnumerable<string>? stablePublicKeyTokens = null) =>
       new(new TypeMapContent(leafTypeMappings: (leafMappings ?? []).Select(it => (it.Key, it.Value)),
                              retiredGuids: [],
                              openGenericTypeMappings: (openGenericMappings ?? []).Select(it => (it.Key, it.Value)),
+                             assemblies: stableNamedAssemblies ?? [],
                              stableNamedAssemblies: stableNamedAssemblies ?? [],
                              stablePublicKeyTokens: stablePublicKeyTokens ?? []));
 }

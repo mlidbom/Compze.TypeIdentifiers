@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using Compze.Threading.ResourceAccess;
 
 namespace Compze.TypeIdentifiers._private;
@@ -49,6 +50,9 @@ sealed class TypeMap : ITypeMap
 
    /// <summary>Everything this map answers from.</summary>
    internal TypeMapContent Content { get; }
+
+   /// <inheritdoc />
+   public IReadOnlySet<Assembly> Assemblies => Content.Assemblies;
 
    /// <inheritdoc />
    public IReadOnlyCollection<Type> MappedTypes => _typeNameMapper.MappedTypes;
