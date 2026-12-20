@@ -4,6 +4,11 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning, named Compze.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.72.0-alpha
+
+- **Requires Compze.TypeIdentifiers 0.71.0-alpha exactly.** You can now read the mapped GUID from
+  `TypeId.Guid` after calling `ITypeIdInterner.GetTypeId`. Stored ids and tables are unchanged.
+
 ## 0.71.0-alpha
 
 - **Breaking: renamed from Compze.TypeIdentifiers.Interning,** as are its namespaces: `Compze.TypeIdentifiers.Interning` becomes `Compze.Internals.TypeIdentifiers.Interning`,

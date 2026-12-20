@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.70.2-alpha</Version>
+      <Version>0.71.0-alpha</Version>
       <Nullable>enable</Nullable>
       <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
       <Description>Give .NET types stable identifiers that survive renames and moves. Each assembly maps its types to GUIDs. Arrays and constructed generic types get identifiers composed from the identifiers of their parts.</Description>

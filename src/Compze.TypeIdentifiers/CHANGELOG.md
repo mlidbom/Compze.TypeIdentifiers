@@ -4,6 +4,13 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.71.0-alpha
+
+- **`TypeId.Guid` gives you the GUID assigned by `IAssemblyTypeMappingRegistrar.Map<T>`** without parsing
+  `TypeId.CanonicalString`. Both overloads of `ITypeMap.GetId` give you the current mapping, even when reading
+  a retired GUID. The property is `null` for framework and stable-named types and for ids composed from other
+  ids, including those of arrays and constructed generic types.
+
 ## 0.70.2-alpha
 
 - **No changes a consumer sees.** It grants its internals to Compze.Internals.TypeIdentifiers.Interning, the new name of
