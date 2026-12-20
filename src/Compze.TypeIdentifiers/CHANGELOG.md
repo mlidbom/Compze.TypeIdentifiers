@@ -4,6 +4,19 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.72.0-alpha
+
+- **Breaking renames.** Update these calls and recompile consumers.
+  - `ITypeMap.TypesMappedToAGuidOfTheirOwn` → `ITypeMap.MappedTypes`
+  - `ITypeMap.OpenGenericTypesMappedToAGuidOfTheirOwn` → `ITypeMap.MappedOpenGenericTypes`
+  - `ITypeMap.TypesOfTheAssembliesDeclaredStableNamed` → `ITypeMap.StableNamedAssemblyTypes`
+  - `ITypeMap.KeepsTheNameOf(type)` → `ITypeMap.IsStableNamed(type)`
+- **New `ITypeMap.Assemblies`** gives you the read-only set of assemblies the map was built from, including
+  Compze.SystemBX, stable-named assemblies and assemblies whose mapper maps no types. Framework assemblies
+  appear only when explicitly declared. Custom implementations must provide this property.
+- **Stored data is unchanged.** Type ids, their persisted strings and the interner's tables stay the same.
+  If you use Compze.Internals.TypeIdentifiers.Interning, upgrade it to 0.73.0-alpha with this package.
+
 ## 0.71.0-alpha
 
 - **`TypeId.Guid` gives you the GUID assigned by `IAssemblyTypeMappingRegistrar.Map<T>`** without parsing
