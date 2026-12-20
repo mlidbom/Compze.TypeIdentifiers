@@ -4,6 +4,19 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning, named Compze.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.73.0-alpha
+
+- **Requires Compze.TypeIdentifiers 0.72.0-alpha exactly.** It adds `ITypeMap.Assemblies`, the set of assemblies
+  the map was built from. If you also use the type map directly, update these **breaking renames** and recompile.
+  - `ITypeMap.TypesMappedToAGuidOfTheirOwn` → `ITypeMap.MappedTypes`
+  - `ITypeMap.OpenGenericTypesMappedToAGuidOfTheirOwn` → `ITypeMap.MappedOpenGenericTypes`
+  - `ITypeMap.TypesOfTheAssembliesDeclaredStableNamed` → `ITypeMap.StableNamedAssemblyTypes`
+  - `ITypeMap.KeepsTheNameOf(type)` → `ITypeMap.IsStableNamed(type)`
+- **Breaking change in the type map.** Remove calls to `TypeMapBuilder.UseStableNameStrategyForAssemblyContaining<T>()`
+  for framework assemblies. Their types are already stable-named and those calls now throw.
+- **No migration is needed.** Type ids, their persisted strings, the integers assigned to them and the interner's
+  tables are unchanged.
+
 ## 0.72.0-alpha
 
 - **Requires Compze.TypeIdentifiers 0.71.0-alpha exactly.** You can now read the mapped GUID from
