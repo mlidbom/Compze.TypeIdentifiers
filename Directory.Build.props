@@ -7,9 +7,8 @@
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
-  <!-- The versions this repository takes of the other Compze fprojs' packages: the versions Compze released the type identifiers
-       with last, 0.70.0-alpha. A package requires each at a minimum, the version named here. Each project's PackageReference
-       names its version by one of these properties, so that a new release is taken in one place. -->
+  <!-- The minimum versions this repository requires of the other Compze fprojs' packages.
+       Each PackageReference uses one of these properties so that a new release is taken in one place. -->
   <PropertyGroup>
     <!-- mlidbom/Compze.Utilities -->
     <CompzeContractsVersion>0.8.0</CompzeContractsVersion>
@@ -28,7 +27,7 @@
     <!-- mlidbom/Compze.Infrastructure: its Compze.Internals.Sql line, which the interning backends build on, and whose
          domain databases and test databases the interning specifications use. One version for all the line's
          packages. -->
-    <CompzeInternalsSqlVersion>0.78.0-alpha</CompzeInternalsSqlVersion>
+    <CompzeInternalsSqlVersion>0.79.0-alpha</CompzeInternalsSqlVersion>
   </PropertyGroup>
   <PropertyGroup>
     <AnalysisLevel>latest-all</AnalysisLevel>
