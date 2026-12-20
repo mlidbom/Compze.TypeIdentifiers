@@ -1,6 +1,7 @@
 # Compze.TypeIdentifiers
 
-Stable, structural type identity for .NET: maps types to GUIDs via assembly-level declarations, produces persistence-safe identifiers that survive renames and moves, and handles generics, arrays, and mixed composite types. Zero-dependency core with pluggable assembly registration.
+Give .NET types stable identifiers that survive renames and moves. Each assembly maps its types to GUIDs.
+Arrays and constructed generic types get identifiers composed from the identifiers of their parts.
 
 ## What is Compze?
 
