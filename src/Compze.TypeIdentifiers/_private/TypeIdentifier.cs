@@ -19,6 +19,9 @@ namespace Compze.TypeIdentifiers._private;
 /// </summary>
 abstract class TypeIdentifier : IEquatable<TypeIdentifier>
 {
+   /// <summary>The GUID assigned to this type. GUIDs of its parts belong to their own identifiers.</summary>
+   internal virtual Guid? Guid => null;
+
    /// <summary>The type portion of the assembly-qualified name, before ", AssemblyName".</summary>
    internal abstract string TypePart { get; }
 
@@ -293,7 +296,7 @@ abstract class TypeIdentifier : IEquatable<TypeIdentifier>
    // 8-4-4-4-12 dashed form, so a real type name or a dash-less 'N'-format GUID is rejected rather than silently
    // accepted — the canonical mapped string is the only thing that classifies as mapped.
    static Guid ParseMappedGuid(string typeName) =>
-      Guid.TryParseExact(typeName, "D", out var guid)
+      System.Guid.TryParseExact(typeName, "D", out var guid)
          ? guid
          : throw new FormatException($"The reserved assembly \"0\" requires a dashed RFC-4122 GUID type name, but got: \"{typeName}\".");
 

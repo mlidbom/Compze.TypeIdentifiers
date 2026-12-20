@@ -22,6 +22,9 @@ public class A_persisted_type_string_holding_a_retired_types_GUID
 
       [XF] public void resolves_to_the_type_it_is_read_as() => _resolved.Type.Must().Be(typeof(RegistrationTestEntity));
 
+      [XF] public void resolves_to_the_current_GUID_of_that_type() =>
+         _resolved.Guid.Must().Be(Guid.Parse(EndToEndTestMappings.RegistrationTestEntityId));
+
       [XF] public void resolves_to_the_persisted_string_of_that_type_s_own_mapping() =>
          _resolved.CanonicalString.Must().Be(_typeMap.GetId(typeof(RegistrationTestEntity)).CanonicalString);
    }

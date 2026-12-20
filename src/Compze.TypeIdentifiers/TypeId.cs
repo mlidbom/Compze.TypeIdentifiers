@@ -1,3 +1,5 @@
+using Compze.TypeIdentifiers._private;
+
 namespace Compze.TypeIdentifiers;
 
 /// <summary>
@@ -11,14 +13,24 @@ namespace Compze.TypeIdentifiers;
 /// </summary>
 public sealed class TypeId : IEquatable<TypeId>
 {
-   internal TypeId(Type type, string canonicalString)
+   internal TypeId(Type type, TypeIdentifier identifier)
    {
       Type = type;
-      CanonicalString = canonicalString;
+      Guid = identifier.Guid;
+      CanonicalString = identifier.StringRepresentation;
    }
 
    /// <summary>The resolved .NET type.</summary>
    public Type Type { get; }
+
+   /// <summary>
+   /// The GUID assigned to <see cref="Type"/> by <see cref="IAssemblyTypeMappingRegistrar.Map{T}"/>.<br/>
+   /// Returns <c>null</c> for framework and stable-named types and for ids composed from other ids,<br/>
+   /// such as those of arrays and constructed generic types.
+   /// </summary>
+#pragma warning disable CA1720 // A GUID is the identity assigned to the type by IAssemblyTypeMappingRegistrar.Map<T>.
+   public Guid? Guid { get; }
+#pragma warning restore CA1720
 
    /// <summary>
    /// The canonical string used in serialized <c>$type</c> fields. Mapped components appear as

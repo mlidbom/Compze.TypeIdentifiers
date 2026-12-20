@@ -69,13 +69,11 @@ sealed class TypeMap : ITypeMap
    public TypeId GetId(Type type) => _idCache.TryGetValue(type, out var id) ? id : CachedId(type, _typeNameMapper.GetId(type));
 
    ///<summary>The id of <paramref name="type"/>, whose identifier is <paramref name="identifier"/>, as cached: the one another thread cached first, if one did.</summary>
-   TypeId CachedId(Type type, TypeIdentifier identifier) => _idCache.GetOrAdd(type, static (it, persisted) => new TypeId(it, persisted), identifier.StringRepresentation);
+   TypeId CachedId(Type type, TypeIdentifier identifier) => _idCache.GetOrAdd(type, static (it, id) => new TypeId(it, id), identifier);
 
-   // Resolve the string to its .NET type first, then route through GetId(Type) so the same mapped-or-stable rule
-   // applies: a string that resolves to a runtime type with no registered identity is rejected, not silently
-   // handed back a type that could never be re-serialized. The resulting TypeId carries both the Type and the
-   // canonical string.
    /// <inheritdoc />
+   /// <remarks>Looking up the resolved type gives its current mapping even for a retired GUID,<br/>
+   /// and rejects a type this map could read but could never write.</remarks>
    public TypeId GetId(string persistedTypeString) => GetId(_typeNameMapper.GetTypeFromPersistedString(persistedTypeString));
 
    /// <inheritdoc />

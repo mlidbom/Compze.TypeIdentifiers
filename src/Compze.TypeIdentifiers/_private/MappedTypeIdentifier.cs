@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using Compze.TypeIdentifiers._private;
 
 namespace Compze.TypeIdentifiers._private;
 
@@ -11,6 +10,7 @@ sealed class MappedTypeIdentifier(Guid guidValue) : TypeIdentifier
 {
    public Guid GuidValue { get; } = guidValue;
 
+   internal override Guid? Guid => GuidValue;
    internal override string TypePart => GuidValue.ToString();
    internal override string AssemblyPart => "0";
 
