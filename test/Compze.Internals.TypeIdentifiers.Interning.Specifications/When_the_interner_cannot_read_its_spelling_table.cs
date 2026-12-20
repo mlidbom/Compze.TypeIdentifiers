@@ -19,13 +19,13 @@ public class When_the_interner_cannot_read_its_spelling_table
       MoveTheSpellingTableAwayFromItsName(theInterner.Database);
 
       var cold = TypeIdInterner.For(theInterner.Persistence, map);
-      cold.LoadedInternedIdsOf(known).Count.Must().Be(0);
-      interner.LoadedInternedIdsOf(map.GetId(typeof(Version))).Count.Must().Be(0);
-      interner.LoadedInternedIdsOf(known).Single().Must().Be(stored);
-      interner.InternedIdsOf(known).Single().Must().Be(stored);
+      cold.GetLoadedInternedIds(known).Count.Must().Be(0);
+      interner.GetLoadedInternedIds(map.GetId(typeof(Version))).Count.Must().Be(0);
+      interner.GetLoadedInternedIds(known).Single().Must().Be(stored);
+      interner.GetInternedIds(known).Single().Must().Be(stored);
       interner.GetOrInternId(known).Must().Be(stored);
       interner.GetTypeId(stored).Must().Be(known);
-      Invoking(() => interner.InternedIdsOf(map.GetId(typeof(DateOnly)))).Must().Throw<DbException>()
+      Invoking(() => interner.GetInternedIds(map.GetId(typeof(DateOnly)))).Must().Throw<DbException>()
               .Which.Message.Must().Satisfy(it => it.Contains(TypeIdsTableSchema.Strings.TableName, StringComparison.OrdinalIgnoreCase));
    }
 

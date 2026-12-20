@@ -13,10 +13,10 @@ public sealed class AssemblyTypeMapperAttribute(Type mapper) : Attribute
 #pragma warning restore CA1019
 
    /// <summary>
-   /// Says that the mapper maps every type of the assembly that can be a value, so that Compze.TypeIdentifiers' analyzer warns,<br/>
-   /// as the code is written, of each such type it doesn't map, and its code fix maps it to a new GUID. For an assembly of values,<br/>
-   /// such as a tapi, the assembly of a subsystem's tessages and the values they carry; not for one that also holds services,<br/>
-   /// which never need a type id.
+   /// Set to <see langword="true"/> when the mapper must map every type in the assembly that can be a value,<br/>
+   /// including interfaces and abstract types. The analyzer warns about each missing mapping and the code fix<br/>
+   /// assigns a new GUID. Use this for an assembly of values, such as a tapi. Leave it off for assemblies<br/>
+   /// that also contain services, which need no type id.
    /// </summary>
    /// <remarks>
    /// Compze writes a value with the type id of its type wherever the type it is declared as isn't the type it is: a value held<br/>
@@ -29,10 +29,5 @@ public sealed class AssemblyTypeMapperAttribute(Type mapper) : Attribute
    /// Read only by the analyzer, when it compiles the assembly: nothing at run time reads it, so it costs nothing when the<br/>
    /// <see cref="ITypeMap"/> is built.
    /// </remarks>
-   public bool MapsEveryTypeThatCanBeAValue
-   {
-      //review-naming: MapsEveryTypeThatCanBeAValue, a public member of an alpha package, chosen without asking (2026-12-10).
-      get;
-      set;
-   }
+   public bool IsExhaustive { get; set; }
 }

@@ -5,8 +5,8 @@ using Microsoft.CodeAnalysis;
 namespace Compze.TypeIdentifiers.CodeFixes._private;
 
 /// <summary>
-/// The type mapper of a project's assembly, as the code fix adds mappings to it: the mapper that says it maps every type of the<br/>
-/// assembly that can be a value, read, with its <c>Map</c> method in the project's source.
+/// The assembly's type mapper declared exhaustive, with the source of its <c>IAssemblyTypeMapper.Map</c> method<br/>
+/// ready for the code fix to add mappings.
 /// </summary>
 sealed class TheMapperToAddTo
 {
@@ -24,14 +24,13 @@ sealed class TheMapperToAddTo
    }
 
    /// <summary>
-   /// The type mapper of <paramref name="project"/>'s assembly, or null where the code fix can add nothing to it: the assembly declares<br/>
-   /// none that maps every type that can be a value, the mapper has a part that can't be read, so that which types it maps is unknown,<br/>
-   /// or its <c>Map</c> method is an expression that is no calls on the registrar, which no call can be added to.
+   /// Returns the mapper that <paramref name="project"/>'s assembly declares exhaustive, or <see langword="null"/><br/>
+   /// if there is none, the code fix cannot read every mapping, or it cannot append a call to the registrar.
    /// </summary>
    internal static async Task<TheMapperToAddTo?> ReadAsync(Project project, CancellationToken cancellation)
    {
       if(await project.GetCompilationAsync(cancellation).ConfigureAwait(false) is not {} compilation) return null;
-      if(TheAssemblysTypeMapper.ThatMapsEveryTypeThatCanBeAValueOf(compilation) is not {} mapper) return null;
+      if(TheAssemblysTypeMapper.FindExhaustiveMapper(compilation) is not {} mapper) return null;
       var mappings = TheMappersMappings.Of(mapper, tree => compilation.GetSemanticModel(tree), cancellation);
       return mappings is { CanAllBeRead: true, MapMethod: {} mapMethod, Registrar: {} registrar } && MappingInsertion.CanAddTo(mapMethod, registrar.Name)
                 ? new TheMapperToAddTo(project, compilation, mapper, mappings)

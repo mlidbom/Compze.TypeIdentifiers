@@ -31,6 +31,6 @@ sealed class InternedTypeWriter(IInternerWriteSession session, ITypeMap typeMap)
 
    internal void RecordNameIfChanged(int id, string name)
    {
-      if(_session.CurrentNameOf(id) != name) _session.RecordName(id, name);
+      if(_session.FindCurrentName(id) != name) _session.RecordName(id, name);
    }
 }

@@ -3,9 +3,9 @@ using Microsoft.CodeAnalysis;
 namespace Compze.TypeIdentifiers.Analyzers._private;
 
 /// <summary>
-/// Which types of a compilation can be a value, and so need a type id where the assembly's type mapper maps every type that can be:<br/>
-/// classes, structs, interfaces and enums, abstract and generic ones included, as Compze writes the type id of an array's or a<br/>
-/// generic type's items too, such as an array of an interface held as an <c>IReadOnlyList&lt;T&gt;</c>.
+/// Determines which types can be values and therefore need a type id when the mapper is declared exhaustive.<br/>
+/// These include classes, structs, interfaces and enums, even abstract and generic types. Compze also writes the type id<br/>
+/// of the items in a collection, such as an array of an interface held as an <c>IReadOnlyList&lt;T&gt;</c>.
 /// </summary>
 /// <remarks>
 /// What can never be a value needs none: a static class, a delegate, a ref struct, which can't be held behind another type, an<br/>

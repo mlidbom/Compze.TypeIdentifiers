@@ -19,12 +19,12 @@ public interface ITypeIdInterner
    /// <remarks>A known type is answered from memory. If another deployment subsequently interns a retired
    /// type for the first time, its id joins the collection at the next reload, such as a lookup of an
    /// unknown type or stored id.</remarks>
-   IReadOnlyCollection<int> InternedIdsOf(TypeId typeId);
+   IReadOnlyCollection<int> GetInternedIds(TypeId typeId);
 
    /// <summary>Returns the ids already loaded for <paramref name="typeId"/> without querying storage, even before first use.
    /// The collection can be incomplete or empty for a stored type. Resolve the ids you find in rows with
    /// <see cref="TryGetTypeId"/> to discover whether those rows also hold the requested type.</summary>
-   IReadOnlyCollection<int> LoadedInternedIdsOf(TypeId typeId);
+   IReadOnlyCollection<int> GetLoadedInternedIds(TypeId typeId);
 
    /// <summary>Resolves an interned id back to its canonical <see cref="TypeId"/>.</summary>
    TypeId GetTypeId(int internedId);

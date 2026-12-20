@@ -4,6 +4,17 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MySql, named C
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.73.0-alpha
+
+- **Upgrade this backend together with Compze.Internals.TypeIdentifiers.Interning 0.74.0-alpha.**
+  This backend requires the new interner. Older backends fail at run time with the new interner
+  because they implement `IInternerWriteSession.CurrentNameOf` instead of `IInternerWriteSession.FindCurrentName`.
+- **Breaking renames.** Update direct calls to `ITypeIdInterner.InternedIdsOf` and
+  `ITypeIdInterner.LoadedInternedIdsOf` to `ITypeIdInterner.GetInternedIds` and
+  `ITypeIdInterner.GetLoadedInternedIds`, respectively. In assembly attributes, replace
+  `MapsEveryTypeThatCanBeAValue = true` with `IsExhaustive = true`. Recompile consumers.
+  Stored ids and database tables are unchanged.
+
 ## 0.72.0-alpha
 
 - **Requires Compze.Internals.Sql.MySql 0.81.0-alpha at a minimum,** whose renamed connection pool and session-scoped

@@ -110,7 +110,7 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool databasesConne
 
       public int? FindBySpelling(string spelling) => MySqlTypeIdInternerPersistence.FindBySpelling(_connection, spelling);
 
-      public string? CurrentNameOf(int typeId) => _connection.UseCommand(command =>
+      public string? FindCurrentName(int typeId) => _connection.UseCommand(command =>
          command.SetCommandText($"SELECT {Types.CurrentName} FROM {Types.TableName} WHERE {Types.Id} = @{Types.Id}")
                 .AddParameter(Types.Id, typeId)
                 .ExecuteScalar() as string);

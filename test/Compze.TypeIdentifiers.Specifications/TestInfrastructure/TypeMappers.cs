@@ -6,14 +6,14 @@ namespace Compze.TypeIdentifiers.Specifications.TestInfrastructure;
 static class TypeMappers
 {
    /// <summary>
-   /// A type mapper, <c>TypeIds</c>, that says it maps every type of its assembly that can be a value, and maps with each of<br/>
-   /// <paramref name="calls"/>, such as <c>.Map&lt;Registered&gt;("…")</c>, one after the other, each on a line of its own.
+   /// Declares <c>Consumer.TypeIds</c> exhaustive and chains the mapping <paramref name="calls"/>,<br/>
+   /// such as <c>.Map&lt;Registered&gt;("…")</c>, each on its own line.
    /// </summary>
-   internal static string MappingEveryTypeThatCanBeAValueWith(params string[] calls) =>
+   internal static string CreateExhaustiveMapper(params string[] calls) =>
       $$"""
         using Compze.TypeIdentifiers;
 
-        [assembly: AssemblyTypeMapper(typeof(Consumer.TypeIds), MapsEveryTypeThatCanBeAValue = true)]
+        [assembly: AssemblyTypeMapper(typeof(Consumer.TypeIds), IsExhaustive = true)]
 
         namespace Consumer;
 
@@ -25,15 +25,14 @@ static class TypeMappers
         """;
 
    /// <summary>
-   /// A type mapper, <c>TypeIds</c>, whose <c>Map</c> method's parameter is <c>map</c> and whose body is <paramref name="mapMethodsBody"/>,<br/>
-   /// a block or an expression body, from its opening brace or its arrow; with <paramref name="sayingItMapsEveryTypeThatCanBeAValue"/> in<br/>
-   /// its <c>AssemblyTypeMapper</c> attribute.
+   /// Gives <c>Consumer.TypeIds.Map</c> the parameter <c>map</c> and the block or expression body <paramref name="mapMethodsBody"/>.<br/>
+   /// Pass an empty string for <paramref name="isExhaustiveArgument"/> to omit <c>AssemblyTypeMapperAttribute.IsExhaustive</c>.
    /// </summary>
-   internal static string WithTheMapMethodsBody(string mapMethodsBody, string sayingItMapsEveryTypeThatCanBeAValue = ", MapsEveryTypeThatCanBeAValue = true") =>
+   internal static string WithTheMapMethodsBody(string mapMethodsBody, string isExhaustiveArgument = ", IsExhaustive = true") =>
       $$"""
         using Compze.TypeIdentifiers;
 
-        [assembly: AssemblyTypeMapper(typeof(Consumer.TypeIds){{sayingItMapsEveryTypeThatCanBeAValue}})]
+        [assembly: AssemblyTypeMapper(typeof(Consumer.TypeIds){{isExhaustiveArgument}})]
 
         namespace Consumer;
 

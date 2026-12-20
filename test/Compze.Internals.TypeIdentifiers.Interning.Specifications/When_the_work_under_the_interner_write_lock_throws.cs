@@ -22,7 +22,7 @@ public class When_the_work_under_the_interner_write_lock_throws : IDisposable
    }
 
    ///<summary>Work under the write lock that takes the lock again: it waits for the lock only if a failed work left it held.</summary>
-   string? TheNextWork() => Persistence.MutateUnderWriteLock(session => session.CurrentNameOf(0));
+   string? TheNextWork() => Persistence.MutateUnderWriteLock(session => session.FindCurrentName(0));
 
    sealed class TheWorkFailed : Exception;
 
@@ -45,7 +45,7 @@ public class When_the_work_under_the_interner_write_lock_throws : IDisposable
          _failure = Invoking(() => Persistence.MutateUnderWriteLock<int>(session =>
          {
             ServerDatabaseSessions.EndEverySessionOn(_theInterner.Database);
-            Invoking(() => session.CurrentNameOf(0)).Must().Throw<Exception>();
+            Invoking(() => session.FindCurrentName(0)).Must().Throw<Exception>();
             throw new TheWorkFailed();
          })).Must().Throw<Exception>().Which;
 

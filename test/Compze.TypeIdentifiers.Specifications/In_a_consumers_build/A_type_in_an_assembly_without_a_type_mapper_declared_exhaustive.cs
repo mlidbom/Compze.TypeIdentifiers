@@ -5,16 +5,16 @@ using Compze.xUnitBDD;
 
 namespace Compze.TypeIdentifiers.Specifications.In_a_consumers_build;
 
-public class A_type_of_an_assembly_whose_type_mapper_does_not_say_it_maps_every_type_that_can_be_a_value
+public class A_type_in_an_assembly_without_a_type_mapper_declared_exhaustive
 {
-   [XF] public async Task that_the_mapper_does_not_map_gets_no_warning_where_the_mapper_does_not_say_it() =>
-      (await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("{ }", sayingItMapsEveryTypeThatCanBeAValue: ""),
+   [XF] public async Task that_is_unmapped_gets_no_warning_when_IsExhaustive_is_omitted() =>
+      (await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("{ }", isExhaustiveArgument: ""),
                                   "namespace Consumer; public class Registered;")
                             .Warnings())
      .Must().BeEmpty();
 
-   [XF] public async Task that_the_mapper_does_not_map_gets_no_warning_where_the_mapper_says_it_is_false() =>
-      (await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("{ }", sayingItMapsEveryTypeThatCanBeAValue: ", MapsEveryTypeThatCanBeAValue = false"),
+   [XF] public async Task that_is_unmapped_gets_no_warning_when_IsExhaustive_is_false() =>
+      (await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("{ }", isExhaustiveArgument: ", IsExhaustive = false"),
                                   "namespace Consumer; public class Registered;")
                             .Warnings())
      .Must().BeEmpty();

@@ -68,10 +68,10 @@ At runtime, interning and resolution are normally cache hits. Only a **durably r
 answer a subsequent write from memory. Reading a type by an older spelling does not establish that its current
 spelling has been linked.
 
-On a type-filtered read, `InternedIdsOf` returns the known set of ids from memory. A miss reloads the
+On a type-filtered read, `ITypeIdInterner.GetInternedIds` returns the known set of ids from memory. A miss reloads the
 ids and spellings for all types. A lookup by an unknown stored id also refreshes this cache. If an older
 deployment first stores a retired class under a new id, a cached bulk filter can miss it until a reload
-or restart. A never-stored type misses on every bulk lookup. `LoadedInternedIdsOf` returns only what is
+or restart. A never-stored type misses on every bulk lookup. `ITypeIdInterner.GetLoadedInternedIds` returns only what is
 already in memory, even on first use. A document lookup by key reads the actual type ids at that key and
 only the payloads of known matches. If it discovers a match, it rereads the key for that payload.
 Document mutations check

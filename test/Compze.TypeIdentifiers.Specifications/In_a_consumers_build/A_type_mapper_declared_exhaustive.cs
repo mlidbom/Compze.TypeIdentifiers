@@ -5,7 +5,7 @@ using Compze.xUnitBDD;
 
 namespace Compze.TypeIdentifiers.Specifications.In_a_consumers_build;
 
-public class A_type_mapper_that_says_it_maps_every_type_that_can_be_a_value
+public class A_type_mapper_declared_exhaustive
 {
    const string TwoTypes = "namespace Consumer; public class Registered; public class Renamed;";
 
@@ -82,7 +82,7 @@ public class A_type_mapper_that_says_it_maps_every_type_that_can_be_a_value
       (await ConsumerProject.With("""
                                   using Compze.TypeIdentifiers;
 
-                                  [assembly: AssemblyTypeMapper(typeof(Elsewhere.TypeIds), MapsEveryTypeThatCanBeAValue = true)]
+                                  [assembly: AssemblyTypeMapper(typeof(Elsewhere.TypeIds), IsExhaustive = true)]
                                   """,
                                   "namespace Consumer; public class Registered;",
                                   otherAssembly: """
@@ -96,7 +96,7 @@ public class A_type_mapper_that_says_it_maps_every_type_that_can_be_a_value
                                                  }
                                                  """)
                             .Warnings())
-     .Must().SequenceEqual(["CompzeTypeIdentifiers0002 at AssemblyTypeMapper(typeof(Elsewhere.TypeIds), MapsEveryTypeThatCanBeAValue = true)"]);
+     .Must().SequenceEqual(["CompzeTypeIdentifiers0002 at AssemblyTypeMapper(typeof(Elsewhere.TypeIds), IsExhaustive = true)"]);
 
    [XF] public async Task that_can_not_be_read_gets_a_warning_that_says_what_it_can_not_tell_and_how_to_write_the_mappings() =>
       (await ConsumerProject.With(TypeMappers.WithTheMapMethodsBody("""

@@ -4,6 +4,17 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning, named Compze.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.74.0-alpha
+
+- **Breaking renames.** Update calls and implementations, then recompile.
+  - `ITypeIdInterner.InternedIdsOf(typeId)` → `ITypeIdInterner.GetInternedIds(typeId)`
+  - `ITypeIdInterner.LoadedInternedIdsOf(typeId)` → `ITypeIdInterner.GetLoadedInternedIds(typeId)`
+  - `IInternerWriteSession.CurrentNameOf(typeId)` → `IInternerWriteSession.FindCurrentName(typeId)`
+- **Upgrade every database backend to 0.73.0-alpha at the same time.** Older backends fail at run time
+  because they lack `IInternerWriteSession.FindCurrentName`. Stored ids and database tables are unchanged.
+- **Requires Compze.TypeIdentifiers 0.73.0-alpha exactly.** In your assembly attributes, replace
+  `MapsEveryTypeThatCanBeAValue = true` with `IsExhaustive = true`.
+
 ## 0.73.0-alpha
 
 - **Requires Compze.TypeIdentifiers 0.72.0-alpha exactly.** It adds `ITypeMap.Assemblies`, the set of assemblies

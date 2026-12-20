@@ -4,9 +4,8 @@ using Microsoft.CodeAnalysis;
 namespace Compze.TypeIdentifiers.Analyzers._internal;
 
 /// <summary>
-/// The type mapper of the assembly a compilation compiles, as its <c>[assembly: AssemblyTypeMapper(typeof(TheMapper), MapsEveryTypeThatCanBeAValue = true)]</c><br/>
-/// declares it: the class whose <c>Map</c> method maps the assembly's types to their type ids, when it says that it maps every type<br/>
-/// of the assembly that can be a value.
+/// The type mapper declared with <c>[assembly: AssemblyTypeMapper(typeof(TheMapper), IsExhaustive = true)]</c>.<br/>
+/// Its <c>IAssemblyTypeMapper.Map</c> method must map every type of the assembly that can be a value.
 /// </summary>
 sealed class TheAssemblysTypeMapper
 {
@@ -34,15 +33,15 @@ sealed class TheAssemblysTypeMapper
    }
 
    /// <summary>
-   /// The type mapper of the assembly <paramref name="compilation"/> compiles, when the assembly declares one that maps every type of<br/>
-   /// the assembly that can be a value; null when it declares none, or one that doesn't say so.
+   /// Returns the mapper that <paramref name="compilation"/>'s assembly declares exhaustive,<br/>
+   /// or <see langword="null"/> if the assembly declares no such mapper.
    /// </summary>
-   internal static TheAssemblysTypeMapper? ThatMapsEveryTypeThatCanBeAValueOf(Compilation compilation)
+   internal static TheAssemblysTypeMapper? FindExhaustiveMapper(Compilation compilation)
    {
       if(CompzeTypeIdentifiersTypes.Of(compilation) is not {} types) return null;
       var declaration = compilation.Assembly.GetAttributes()
                                    .FirstOrDefault(it => SymbolEqualityComparer.Default.Equals(it.AttributeClass, types.AssemblyTypeMapperAttribute));
-      return declaration?.ConstructorArguments.FirstOrDefault().Value is INamedTypeSymbol mapper && SaysItMapsEveryTypeThatCanBeAValue(declaration)
+      return declaration?.ConstructorArguments.FirstOrDefault().Value is INamedTypeSymbol mapper && IsExhaustive(declaration)
                 ? new TheAssemblysTypeMapper(mapper, declaration, types, compilation.Assembly)
                 : null;
    }
@@ -54,6 +53,6 @@ sealed class TheAssemblysTypeMapper
    /// </summary>
    internal static bool IsMappedWithMapOpenGeneric(INamedTypeSymbol type) => type.IsGenericType;
 
-   static bool SaysItMapsEveryTypeThatCanBeAValue(AttributeData declaration) =>
-      declaration.NamedArguments.Any(it => it is { Key: "MapsEveryTypeThatCanBeAValue", Value.Value: true });
+   static bool IsExhaustive(AttributeData declaration) =>
+      declaration.NamedArguments.Any(it => it is { Key: "IsExhaustive", Value.Value: true });
 }

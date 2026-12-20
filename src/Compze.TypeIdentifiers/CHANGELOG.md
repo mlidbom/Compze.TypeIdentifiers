@@ -4,6 +4,15 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.73.0-alpha
+
+- **Breaking rename.** `AssemblyTypeMapperAttribute.MapsEveryTypeThatCanBeAValue` →
+  `AssemblyTypeMapperAttribute.IsExhaustive`. Update the argument in your source and recompile.
+  For example, write `[assembly: AssemblyTypeMapper(typeof(TheMapper), IsExhaustive = true)]`.
+  The analyzer and code fix still check every type that can be a value, including interfaces and abstract types.
+- If you use Compze.Internals.TypeIdentifiers.Interning, upgrade it to 0.74.0-alpha and each database
+  backend to 0.73.0-alpha at the same time. Stored type ids are unchanged.
+
 ## 0.72.0-alpha
 
 - **Breaking renames.** Update these calls and recompile consumers.

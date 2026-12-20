@@ -17,7 +17,7 @@ public interface IInternerWriteSession
    int? FindBySpelling(string spelling);
 
    /// <summary>The current name recorded for <paramref name="typeId"/>, or null if there is no such type.</summary>
-   string? CurrentNameOf(int typeId);
+   string? FindCurrentName(int typeId);
 
    /// <summary>
    /// Mints a brand-new conceptual type: inserts its identity row (with <paramref name="fullyQualifiedName"/>

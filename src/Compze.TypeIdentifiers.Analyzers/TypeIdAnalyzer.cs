@@ -7,9 +7,9 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace Compze.TypeIdentifiers.Analyzers;
 
 /// <summary>
-/// Warns of each type that can be a value and has no type id, in an assembly whose type mapper says it maps every such type, with<br/>
-/// <c>[assembly: AssemblyTypeMapper(typeof(TheMapper), MapsEveryTypeThatCanBeAValue = true)]</c>; and of each part of that mapper<br/>
-/// that it can't read, which leaves which types the mapper maps unknown.
+/// Checks assemblies that declare <c>[assembly: AssemblyTypeMapper(typeof(TheMapper), IsExhaustive = true)]</c>.<br/>
+/// Warns about each type that can be a value and has no type id. If the analyzer cannot read all the mappings,<br/>
+/// it warns about the parts it cannot read instead.
 /// </summary>
 /// <remarks>
 /// Compze writes a value with the type id of its type wherever the type it is declared as isn't the type it is, such as an item of<br/>
@@ -50,7 +50,7 @@ public sealed class TypeIdAnalyzer : DiagnosticAnalyzer
       context.EnableConcurrentExecution();
       context.RegisterCompilationStartAction(start =>
       {
-         if(TheAssemblysTypeMapper.ThatMapsEveryTypeThatCanBeAValueOf(start.Compilation) is not {} mapper) return;
+         if(TheAssemblysTypeMapper.FindExhaustiveMapper(start.Compilation) is not {} mapper) return;
          var compilation = start.Compilation;
          var cancellation = start.CancellationToken;
 #pragma warning disable RS1030 // Each type's warning depends on the mapper's Map method, in another file, which no action on the type gives the semantic model of: one model of that one file, made once for the compilation.
