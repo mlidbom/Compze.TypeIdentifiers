@@ -69,9 +69,9 @@ sealed class InternerOnAPooledDatabase : IDisposable
    ///<summary>The database the DbPool lent the interner.</summary>
    internal IReservedDatabase Database { get; }
 
-   internal ITypeIdInterner Interner => Container.Resolve<ITypeIdInterner>();
+   internal ITypeIdInterner Interner => Container.RootResolver.Resolve<ITypeIdInterner>();
 
-   internal ITypeIdInternerPersistence Persistence => Container.Resolve<ITypeIdInternerPersistence>();
+   internal ITypeIdInternerPersistence Persistence => Container.RootResolver.Resolve<ITypeIdInternerPersistence>();
 
    public void Dispose()
    {
