@@ -17,7 +17,7 @@
     <CompzeMustVersion>0.21.0</CompzeMustVersion>
     <CompzeXUnitVersion>0.18.0-beta</CompzeXUnitVersion>
     <!-- mlidbom/Compze.Threading -->
-    <CompzeThreadingVersion>0.32.0</CompzeThreadingVersion>
+    <CompzeThreadingVersion>0.32.1</CompzeThreadingVersion>
     <CompzeThreadingTestingVersion>0.30.0-alpha</CompzeThreadingTestingVersion>
     <!-- mlidbom/Compze.DependencyInjection: one version for all its packages, which they were last released at together. At least
          the version Compze.Internals.Sql requires, which the interning backends build on. -->
