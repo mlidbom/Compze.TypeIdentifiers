@@ -36,25 +36,25 @@ sealed class InternerOnAPooledDatabase : IDisposable
       switch(EachDatabaseTheoryAttribute.Database)
       {
          case TestInfrastructure.Database.MsSql:
-            var msSql = IDbPool.MsSql();
+            var msSql = IDbPool.NewMsSql();
             _pool = msSql;
-            var msSqlDatabase = msSql.DatabaseFor(reservationName);
+            var msSqlDatabase = msSql.GetDatabase(reservationName);
             Database = msSqlDatabase;
-            builder.Registrar.MsSqlTestDatabaseSharedByAnotherProcess(reservationName, msSqlDatabase.SharedWithAnotherProcess()).MsSqlDomainDatabase(reservationName).MsSqlTypeIdInterner();
+            builder.Registrar.MsSqlTestDatabaseSharedByAnotherProcess(reservationName, msSqlDatabase.ShareReservation()).MsSqlDomainDatabase(reservationName).MsSqlTypeIdInterner();
             break;
          case TestInfrastructure.Database.MySql:
-            var mySql = IDbPool.MySql();
+            var mySql = IDbPool.NewMySql();
             _pool = mySql;
-            var mySqlDatabase = mySql.DatabaseFor(reservationName);
+            var mySqlDatabase = mySql.GetDatabase(reservationName);
             Database = mySqlDatabase;
-            builder.Registrar.MySqlTestDatabaseSharedByAnotherProcess(reservationName, mySqlDatabase.SharedWithAnotherProcess()).MySqlDomainDatabase(reservationName).MySqlTypeIdInterner();
+            builder.Registrar.MySqlTestDatabaseSharedByAnotherProcess(reservationName, mySqlDatabase.ShareReservation()).MySqlDomainDatabase(reservationName).MySqlTypeIdInterner();
             break;
          case TestInfrastructure.Database.PgSql:
-            var pgSql = IDbPool.PgSql();
+            var pgSql = IDbPool.NewPgSql();
             _pool = pgSql;
-            var pgSqlDatabase = pgSql.DatabaseFor(reservationName);
+            var pgSqlDatabase = pgSql.GetDatabase(reservationName);
             Database = pgSqlDatabase;
-            builder.Registrar.PgSqlTestDatabaseSharedByAnotherProcess(reservationName, pgSqlDatabase.SharedWithAnotherProcess()).PgSqlDomainDatabase(reservationName).PgSqlTypeIdInterner();
+            builder.Registrar.PgSqlTestDatabaseSharedByAnotherProcess(reservationName, pgSqlDatabase.ShareReservation()).PgSqlDomainDatabase(reservationName).PgSqlTypeIdInterner();
             break;
          default:
             throw new InvalidOperationException($"{EachDatabaseTheoryAttribute.Database} is no database the interner keeps its tables in.");
