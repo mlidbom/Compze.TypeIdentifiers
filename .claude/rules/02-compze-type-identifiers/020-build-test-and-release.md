@@ -57,7 +57,7 @@ consumers' heads before it and once the shared feed serves it.
 4. **The go:** send `ti-head` the SHA, each package and version, and the evidence. On its go, ti-head fast-forwards main to
    the SHA and pushes it, and the release runs with `C-Release -Commit <SHA>`. It runs `.github/workflows/publish.yml` on
    main, which requires main at the SHA and a passed CI run of it, packs and checks the release, and publishes it to the
-   shared feed with this repository's deploy key, the Actions secret `NUGET_FEED_DEPLOY_KEY`. Once the shared feed serves
+   shared feed with the feed's key, the Actions secret `NUGET_FEED_KEY`. Once the shared feed serves
    the release, it creates each package's GitHub release and tag.
 5. **Follow it:** `C-Release` returns once the shared feed serves the release; then tell `ti-head`. When following
    is interrupted, `C-Wait-ForReleaseToFinishPublishing` takes it up again. Nothing waits for nuget.org: it has locked
