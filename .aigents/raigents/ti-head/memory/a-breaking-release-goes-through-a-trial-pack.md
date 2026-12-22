@@ -1,6 +1,6 @@
 ---
 name: a-breaking-release-goes-through-a-trial-pack
-description: "How a breaking TypeIdentifiers release ran on 2026-12-20: trial pack outside the checkout, both heads' ready, Codex haigents leave gh and C-Release to me"
+description: "How a breaking TypeIdentifiers release ran on 2026-12-20: trial pack outside the checkout, both heads' ready, then my go"
 metadata:
   node_type: memory
   type: project
@@ -18,9 +18,6 @@ How the breaking release of Compze.TypeIdentifiers 0.72.0-alpha ran on 2026-12-2
   (Compze.Infrastructure's, then Compze's against both trials). Then I fast-forward main and run `C-Release`.
 - **Order:** TypeIdentifiers, then Compze.Infrastructure (its Compze.Internals.Serialization reads `ITypeMap`), then
   Compze. cloyt-head, deskmancer-head and jastudio-head hold until compze-head's notice names what to raise together.
-- **A Codex haigent can't run `gh` or publish:** it sends the pushed SHA; I run `gh workflow run ci.yml --ref <branch>`
-  and send it the run id for `C-Verify-ReleaseCommit -RunId`; on the go I run `C-Release -Commit <SHA>` from the main
-  checkout and send it the publish run, and it checks the feed.
 - **A change after the trial that changes no member's shape** needs only a check that the heads don't hit it, not a new
   "ready".
 
