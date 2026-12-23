@@ -28,10 +28,7 @@ moved out of Compze at 0.70.0-alpha.
   moves.
 - **When the shared feed serves a release,** tell only the owners whose fproj uses a released package.
 
-## With haigents
 
-- **One thing per haigent,** begun with `--root-of Compze.TypeIdentifiers` and a full brief. Ask machine-manager for a
-  place before each start. Each brief says: don't archive your pow; Magnus decides that.
 
 ## Your records and your context
 
