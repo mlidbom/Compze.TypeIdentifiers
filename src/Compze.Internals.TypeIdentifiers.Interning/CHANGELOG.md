@@ -4,6 +4,18 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning, named Compze.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.75.0-alpha
+
+- **New: `ITypeIdInterner.FindLastKnownName(internedId)`** finds the .NET name last recorded for an interned id, also when
+  its type has since been deleted and `ITypeIdInterner.TryGetTypeId` returns false. Use it to tell someone which type
+  a stored row was of. It returns null for an id that was never interned.
+  - The name is the type's assembly-qualified name without versions, cultures and public key tokens, such as
+    `Sales.Order+Line, Sales`. To show it in another form, parse it with `System.Reflection.Metadata.TypeName`,
+    which loads no type.
+- **Breaking only if you implement `ITypeIdInterner` yourself:** implement the new method.
+- **Upgrade this package alone if you like.** The database backends' 0.73.1-alpha work with it, it still requires
+  Compze.TypeIdentifiers 0.73.0-alpha exactly, and stored ids and tables are unchanged.
+
 ## 0.74.0-alpha
 
 - **Breaking renames.** Update calls and implementations, then recompile.
