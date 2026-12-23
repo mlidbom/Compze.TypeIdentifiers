@@ -42,6 +42,10 @@ public class TypeId_interning_specification : IDisposable
 
    protected static TypeId IdOf(ITypeMap map) => map.GetId(typeof(UserRegistered));
 
+   //The assembly has the name of its root namespace.
+   const string Namespace = "Compze.Internals.TypeIdentifiers.Interning.Specifications";
+   const string NameOfUserRegistered = $"{Namespace}.{nameof(UserRegistered)}, {Namespace}";
+
    public class When_a_type_is_reclassified_from_stable_to_mapped : TypeId_interning_specification
    {
       [EachDatabaseTheory] public void its_interned_id_is_unchanged()
@@ -116,6 +120,55 @@ public class TypeId_interning_specification : IDisposable
          Invoking(() => current.GetTypeId(id)).Must().Throw<InvalidOperationException>();
          current.TryGetTypeId(id, out var unresolved).Must().BeFalse();
          unresolved.Must().BeNull();
+      }
+
+      [EachDatabaseTheory] public void its_last_known_name_is_found()
+      {
+         var mappedMap = MappedDeployment();
+         var id = InternerOver(mappedMap).GetOrInternId(IdOf(mappedMap));
+
+         InternerOver(StableDeployment()).FindLastKnownName(id).Must().Be(NameOfUserRegistered);
+      }
+
+      [EachDatabaseTheory] public void the_last_known_name_of_a_generic_type_names_its_type_arguments_with_their_assemblies()
+      {
+         var mappedMap = MappedDeployment();
+         var id = InternerOver(mappedMap).GetOrInternId(mappedMap.GetId(typeof(List<UserRegistered>)));
+
+         var current = InternerOver(StableDeployment());
+         current.TryGetTypeId(id, out _).Must().BeFalse();
+         current.FindLastKnownName(id).Must().Be($"System.Collections.Generic.List`1[[{NameOfUserRegistered}]], System.Private.CoreLib");
+      }
+
+      [EachDatabaseTheory] public void its_last_known_name_is_found_when_another_deployment_interned_it_after_this_one_loaded()
+      {
+         var current = InternerOver(StableDeployment());
+         current.FindLastKnownName(999999).Must().BeNull();
+
+         var mappedMap = MappedDeployment();
+         var id = InternerOver(mappedMap).GetOrInternId(IdOf(mappedMap));
+
+         current.FindLastKnownName(id).Must().Be(NameOfUserRegistered);
+      }
+   }
+
+   public class When_a_type_resolves : TypeId_interning_specification
+   {
+      interface INested;
+
+      [EachDatabaseTheory] public void its_last_known_name_is_its_assembly_qualified_name_without_the_versions()
+      {
+         var map = MappedDeployment();
+         var interner = InternerOver(map);
+         interner.FindLastKnownName(interner.GetOrInternId(IdOf(map))).Must().Be(NameOfUserRegistered);
+      }
+
+      [EachDatabaseTheory] public void the_last_known_name_of_a_nested_type_has_a_plus_sign_after_each_type_that_holds_it()
+      {
+         var map = StableDeployment();
+         var interner = InternerOver(map);
+         interner.FindLastKnownName(interner.GetOrInternId(map.GetId(typeof(INested))))
+                 .Must().Be($"{Namespace}.{nameof(TypeId_interning_specification)}+{nameof(When_a_type_resolves)}+{nameof(INested)}, {Namespace}");
       }
    }
 
@@ -229,6 +282,9 @@ public class TypeId_interning_specification : IDisposable
          InternerOver(StableDeployment()).TryGetTypeId(999999, out var missing).Must().BeFalse();
          missing.Must().BeNull();
       }
+
+      [EachDatabaseTheory] public void it_has_no_last_known_name() =>
+         InternerOver(StableDeployment()).FindLastKnownName(999999).Must().BeNull();
 
       [EachDatabaseTheory] public void resolving_it_throws() =>
          Invoking(() => InternerOver(StableDeployment()).GetTypeId(999999)).Must().Throw<InvalidOperationException>();

@@ -32,4 +32,17 @@ public interface ITypeIdInterner
    /// <summary>Resolves an interned id when one of its stored spellings maps to a type in this deployment.
    /// Returns false for an unknown id or when none of its spellings resolve.</summary>
    bool TryGetTypeId(int internedId, [NotNullWhen(true)] out TypeId? typeId);
+
+   /// <summary>Finds the .NET name last recorded for an interned id, also when its type has since been deleted, or its mapping removed,
+   /// so that <see cref="TryGetTypeId"/> finds no type. Returns null for an id that was never interned.</summary>
+   /// <remarks>
+   /// <para>The name is the type's <see cref="Type.AssemblyQualifiedName"/> without versions, cultures and public key tokens:</para>
+   /// <list type="bullet">
+   /// <item><description><c>Sales.Order, Sales</c></description></item>
+   /// <item><description><c>Sales.Order+Line, Sales</c> for a nested type.</description></item>
+   /// <item><description><c>System.Collections.Generic.List`1[[Sales.Order, Sales]], System.Private.CoreLib</c> for a generic one.</description></item>
+   /// </list>
+   /// <para>To show it in another form, parse it with <see cref="System.Reflection.Metadata.TypeName"/>, which loads no type.</para>
+   /// </remarks>
+   string? FindLastKnownName(int internedId);
 }

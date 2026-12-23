@@ -119,6 +119,17 @@ public sealed class TypeIdInterner : ITypeIdInterner
       return true;
    }
 
+   /// <inheritdoc />
+   public string? FindLastKnownName(int internedId)
+   {
+      EnsureLoaded();
+      if(_currentNameById.TryGetValue(internedId, out var name)) return name;
+
+      //Another process may have interned the type since our last load.
+      MergeSnapshot(_persistence.LoadAll(), reconcile: false);
+      return _currentNameById.GetValueOrDefault(internedId);
+   }
+
    int InternUnderWriteLock(TypeId typeId)
    {
       var id = _persistence.MutateUnderWriteLock(session => new InternedTypeWriter(session, _typeMap).GetOrInternId(typeId));
