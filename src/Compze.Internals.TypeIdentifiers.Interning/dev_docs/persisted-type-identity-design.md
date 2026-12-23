@@ -139,6 +139,9 @@ callers are read paths resolving a stored row (`Tevent.TeventType`, `Store.Value
 loud, naming the id and its last-known name (*"interned type id 7, last known as
 `MyApp.Sales.PurchaseOrder`, no longer resolves…"*), is the correct response.
 
+A caller that only has to tell a human which type a row was of, such as an inbox listing its failed tessages, asks
+`ITypeIdInterner.FindLastKnownName(id)` instead. It answers from `TypeIds.CurrentName`, whether or not the type resolves.
+
 This is why deleted types need no special handling: a genuinely dead type has no surviving rows pointing at
 its id, so it is never looked up; a type that is looked up has surviving rows, so it is not dead. There is no
 eager scan and no decommission flag to maintain.
