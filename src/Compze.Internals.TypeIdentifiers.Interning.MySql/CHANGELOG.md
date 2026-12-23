@@ -4,6 +4,22 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MySql, named C
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.73.1-alpha
+
+- **Fixed: a process killed while it stored a new type could leave that type refused for good.** The type's id, spelling
+  and name are now stored together or not at all, as are the two writes of a type's new name. Before, each write
+  committed by itself, so a kill, a lost connection or a failure between them could leave an id without a spelling.
+  Each later use of the type then threw "is already recorded under interned id(s) …, but none of their stored spellings
+  resolve in this deployment".
+- **A database that already has such an id isn't repaired by upgrading.** No caller was ever given the id, so it can be
+  deleted. With every application that uses the database stopped, run:
+
+  ```sql
+  DELETE FROM TypeNames WHERE TypeId NOT IN (SELECT TypeId FROM TypeStrings);
+  DELETE FROM TypeIds WHERE Id NOT IN (SELECT TypeId FROM TypeStrings);
+  ```
+- **Requires Compze.Internals.Sql.MySql 0.83.0-alpha at a minimum,** which requires Compze.Threading 0.32.0.
+
 ## 0.73.0-alpha
 
 - **Upgrade this backend together with Compze.Internals.TypeIdentifiers.Interning 0.74.0-alpha.**
