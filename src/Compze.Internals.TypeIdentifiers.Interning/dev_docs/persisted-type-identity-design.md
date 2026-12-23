@@ -119,7 +119,9 @@ this deployment's current view:
 
 The pass is idempotent and cheap, and a no-op once a deployment's spellings and names are recorded. A type
 seen for the very first time is minted on demand the first time it is interned — its `TypeIds` row, first
-spelling, and first name entry written together under the same lock.
+spelling, and first name entry written in one transaction, under the same lock. Written one by one, as they were
+before the backends' 0.73.1-alpha, a process killed between them left an id without a spelling, which nothing
+resolves, and the type was refused from then on.
 
 ## Deleted and unresolvable types
 

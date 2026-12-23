@@ -113,12 +113,16 @@ partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool databasesConne
                 .AddParameter(Types.Id, typeId)
                 .ExecuteScalar() as string);
 
+      ///<summary>One transaction, which <c>XACT_ABORT</c> has any failure roll back: a type left without its spelling would be refused from then on.</summary>
       public int InsertType(string fullyQualifiedName, string spelling) => _connection.UseCommand(command =>
          NonNullInt(command.SetCommandText($"""
+                                            SET XACT_ABORT ON;
+                                            BEGIN TRANSACTION;
                                             INSERT INTO {Types.TableName} ({Types.CurrentName}) VALUES (@{Types.CurrentName});
                                             DECLARE @newId int = CAST(SCOPE_IDENTITY() AS int);
                                             INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, @newId, @{Strings.FirstSeenUtc});
                                             INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) VALUES (@newId, 1, @{Types.CurrentName}, @{Strings.FirstSeenUtc});
+                                            COMMIT TRANSACTION;
                                             SELECT @newId;
                                             """)
                            .AddNVarcharMaxParameter(Types.CurrentName, fullyQualifiedName)
@@ -133,11 +137,15 @@ partial class MsSqlTypeIdInternerPersistence(IMsSqlConnectionPool databasesConne
                 .AddDateTime2Parameter(Strings.FirstSeenUtc, _clock.GetUtcNow().UtcDateTime)
                 .ExecuteNonQuery());
 
+      ///<summary>One transaction, as <see cref="InsertType"/>'s is.</summary>
       public void RecordName(int typeId, string fullyQualifiedName) => _connection.UseCommand(command =>
          command.SetCommandText($"""
+                                 SET XACT_ABORT ON;
+                                 BEGIN TRANSACTION;
                                  DECLARE @nextSeq int = (SELECT COALESCE(MAX({Names.Seq}), 0) + 1 FROM {Names.TableName} WHERE {Names.TypeId} = @{Names.TypeId});
                                  INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) VALUES (@{Names.TypeId}, @nextSeq, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc});
                                  UPDATE {Types.TableName} SET {Types.CurrentName} = @{Names.FullyQualifiedName} WHERE {Types.Id} = @{Names.TypeId};
+                                 COMMIT TRANSACTION;
                                  """)
                 .AddParameter(Names.TypeId, typeId)
                 .AddNVarcharMaxParameter(Names.FullyQualifiedName, fullyQualifiedName)

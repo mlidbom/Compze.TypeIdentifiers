@@ -115,33 +115,21 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool databasesConne
                 .AddParameter(Types.Id, typeId)
                 .ExecuteScalar() as string);
 
-      public int InsertType(string fullyQualifiedName, string spelling)
-      {
-         var now = _clock.GetUtcNow().UtcDateTime;
-         _connection.UseCommand(command =>
-            command.SetCommandText($"INSERT INTO {Types.TableName} ({Types.CurrentName}) VALUES (@{Types.CurrentName})")
-                   .AddMediumTextParameter(Types.CurrentName, fullyQualifiedName)
-                   .ExecuteNonQuery());
-
-         var id = _connection.UseCommand(command =>
-            NonNullInt(command.SetCommandText("SELECT LAST_INSERT_ID()").ExecuteScalar()));
-
-         _connection.UseCommand(command =>
-            command.SetCommandText($"INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, @{Strings.TypeId}, @{Strings.FirstSeenUtc})")
-                   .AddMediumTextParameter(Strings.TypeString, spelling)
-                   .AddParameter(Strings.TypeId, id)
-                   .AddDateTime2Parameter(Strings.FirstSeenUtc, now)
-                   .ExecuteNonQuery());
-
-         _connection.UseCommand(command =>
-            command.SetCommandText($"INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) VALUES (@{Names.TypeId}, 1, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc})")
-                   .AddParameter(Names.TypeId, id)
-                   .AddMediumTextParameter(Names.FullyQualifiedName, fullyQualifiedName)
-                   .AddDateTime2Parameter(Names.FirstSeenUtc, now)
-                   .ExecuteNonQuery());
-
-         return id;
-      }
+      ///<summary>One transaction: a type left without its spelling would be refused from then on. When one of its statements fails, MySQL<br/>
+      /// carries out none of those after it, and rolls the transaction back as <see cref="SessionScopedLock{TConnection}"/> discards the session.</summary>
+      public int InsertType(string fullyQualifiedName, string spelling) => _connection.UseCommand(command =>
+         NonNullInt(command.SetCommandText($"""
+                                            START TRANSACTION;
+                                            INSERT INTO {Types.TableName} ({Types.CurrentName}) VALUES (@{Types.CurrentName});
+                                            INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, LAST_INSERT_ID(), @{Strings.FirstSeenUtc});
+                                            INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) VALUES (LAST_INSERT_ID(), 1, @{Types.CurrentName}, @{Strings.FirstSeenUtc});
+                                            COMMIT;
+                                            SELECT LAST_INSERT_ID();
+                                            """)
+                           .AddMediumTextParameter(Types.CurrentName, fullyQualifiedName)
+                           .AddMediumTextParameter(Strings.TypeString, spelling)
+                           .AddDateTime2Parameter(Strings.FirstSeenUtc, _clock.GetUtcNow().UtcDateTime)
+                           .ExecuteScalar()));
 
       public void AddSpelling(int typeId, string spelling) => _connection.UseCommand(command =>
          command.SetCommandText($"INSERT INTO {Strings.TableName} ({Strings.TypeString}, {Strings.TypeId}, {Strings.FirstSeenUtc}) VALUES (@{Strings.TypeString}, @{Strings.TypeId}, @{Strings.FirstSeenUtc})")
@@ -150,21 +138,17 @@ partial class MySqlTypeIdInternerPersistence(IMySqlConnectionPool databasesConne
                 .AddDateTime2Parameter(Strings.FirstSeenUtc, _clock.GetUtcNow().UtcDateTime)
                 .ExecuteNonQuery());
 
-      public void RecordName(int typeId, string fullyQualifiedName)
-      {
-         var now = _clock.GetUtcNow().UtcDateTime;
-         _connection.UseCommand(command =>
-            command.SetCommandText($"INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) SELECT @{Names.TypeId}, COALESCE(MAX({Names.Seq}), 0) + 1, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc} FROM {Names.TableName} WHERE {Names.TypeId} = @{Names.TypeId}")
-                   .AddParameter(Names.TypeId, typeId)
-                   .AddMediumTextParameter(Names.FullyQualifiedName, fullyQualifiedName)
-                   .AddDateTime2Parameter(Names.FirstSeenUtc, now)
-                   .ExecuteNonQuery());
-
-         _connection.UseCommand(command =>
-            command.SetCommandText($"UPDATE {Types.TableName} SET {Types.CurrentName} = @{Types.CurrentName} WHERE {Types.Id} = @{Types.Id}")
-                   .AddMediumTextParameter(Types.CurrentName, fullyQualifiedName)
-                   .AddParameter(Types.Id, typeId)
-                   .ExecuteNonQuery());
-      }
+      ///<summary>One transaction, as <see cref="InsertType"/>'s is.</summary>
+      public void RecordName(int typeId, string fullyQualifiedName) => _connection.UseCommand(command =>
+         command.SetCommandText($"""
+                                 START TRANSACTION;
+                                 INSERT INTO {Names.TableName} ({Names.TypeId}, {Names.Seq}, {Names.FullyQualifiedName}, {Names.FirstSeenUtc}) SELECT @{Names.TypeId}, COALESCE(MAX({Names.Seq}), 0) + 1, @{Names.FullyQualifiedName}, @{Names.FirstSeenUtc} FROM {Names.TableName} WHERE {Names.TypeId} = @{Names.TypeId};
+                                 UPDATE {Types.TableName} SET {Types.CurrentName} = @{Names.FullyQualifiedName} WHERE {Types.Id} = @{Names.TypeId};
+                                 COMMIT;
+                                 """)
+                .AddParameter(Names.TypeId, typeId)
+                .AddMediumTextParameter(Names.FullyQualifiedName, fullyQualifiedName)
+                .AddDateTime2Parameter(Names.FirstSeenUtc, _clock.GetUtcNow().UtcDateTime)
+                .ExecuteNonQuery());
    }
 }

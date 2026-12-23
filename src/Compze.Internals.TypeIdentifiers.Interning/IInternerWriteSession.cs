@@ -21,7 +21,8 @@ public interface IInternerWriteSession
 
    /// <summary>
    /// Mints a brand-new conceptual type: inserts its identity row (with <paramref name="fullyQualifiedName"/>
-   /// as the current name), its first spelling, and its first name-history entry. Returns the new id.
+   /// as the current name), its first spelling, and its first name-history entry, all of them or none, whatever
+   /// ends the writing. Returns the new id.
    /// </summary>
    int InsertType(string fullyQualifiedName, string spelling);
 
@@ -29,7 +30,8 @@ public interface IInternerWriteSession
    void AddSpelling(int typeId, string spelling);
 
    /// <summary>
-   /// Appends the next name-history entry for an existing type and updates its current name (a rename observed).
+   /// Appends the next name-history entry for an existing type and updates its current name (a rename observed),
+   /// both or neither.
    /// </summary>
    void RecordName(int typeId, string fullyQualifiedName);
 }

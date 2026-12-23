@@ -30,7 +30,8 @@ public sealed class InternerSnapshot(
    {
       var name = TypeNameNormalization.NameOf(typeId.Type);
       var unresolved = Types.Where(it => it.CurrentName == name).Select(it => it.Id).ToHashSet();
-      // An unlocked read can see an identity before its first spelling. Its writer has yet to return that id.
+      // An unlocked read can see an identity before its first spelling, while a backend older than 0.73.1-alpha writes it by several
+      // transactions. Its writer has yet to return that id.
       if(!underWriteLock) unresolved.IntersectWith(Spellings.Select(it => it.TypeId));
       unresolved.ExceptWith(resolved.Select(it => it.Id));
       if(unresolved.Count > 0)
