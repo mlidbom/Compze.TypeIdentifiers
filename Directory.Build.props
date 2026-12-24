@@ -23,7 +23,7 @@
          the version Compze.Internals.Sql requires, which the interning backends build on. -->
     <CompzeDependencyInjectionVersion>0.74.0-alpha</CompzeDependencyInjectionVersion>
     <!-- mlidbom/Compze.DbPool, in the interning specifications alone: one version for all its packages. -->
-    <CompzeDbPoolVersion>0.43.0-alpha</CompzeDbPoolVersion>
+    <CompzeDbPoolVersion>0.44.0-alpha</CompzeDbPoolVersion>
     <!-- mlidbom/Compze.Infrastructure: its Compze.Internals.Sql line, which the interning backends build on, and whose
          domain databases and test databases the interning specifications use. One version for all the line's
          packages. -->

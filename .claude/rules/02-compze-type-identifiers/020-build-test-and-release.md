@@ -16,13 +16,13 @@ code is 1 when the command failed.
 
 ## CI
 
-`.github/workflows/ci.yml` runs C-Build and C-Test on pushes to main and pull requests: on Linux in Release, with SQL Server,
-MySQL and PostgreSQL in service containers, and on Windows in Debug, with PostgreSQL and SQL Server LocalDB, which GitHub's
-image has installed, and no MySQL. Each job writes the combinations of the servers it has into `TestUsingDatabasesAndContainers`,
-and starts a DbPool service that owns them with Compze.DbPool's GitHub action `start-dbpool-service`, which on Windows also
-starts the two servers. The tag at which `ci.yml` uses the action, in both jobs, is the service's version: raise it together
-with `CompzeDbPoolVersion` in `Directory.Build.props`. When the action lacks something, tell dbpool-head rather than work
-around it.
+`.github/workflows/ci.yml` runs C-Build and C-Test on pushes to main and pull requests: on Linux in Release, with SQL Server
+in a service container and the MySQL and PostgreSQL that GitHub's image has installed, and on Windows in Debug, with the image's
+PostgreSQL and SQL Server LocalDB, and no MySQL. Each job writes the combinations of the servers it has into
+`TestUsingDatabasesAndContainers`, and starts a DbPool service that owns them with Compze.DbPool's GitHub action
+`start-dbpool-service`, which also starts the image's servers. The tag at which `ci.yml` uses the action, in both jobs, is
+the service's version: raise it together with `CompzeDbPoolVersion` in `Directory.Build.props`. When the action lacks
+something, tell dbpool-head rather than work around it.
 
 A push to another branch starts none: `gh workflow run ci.yml --ref <branch>` does. A push to main that changes only
 `.aigents/` starts none either.

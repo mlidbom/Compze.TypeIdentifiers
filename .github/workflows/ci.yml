@@ -4,9 +4,10 @@
 # none either.
 #
 # The interning specifications run on each database server the job has, with databases a DbPool service lends, which
-# Compze.DbPool's action start-dbpool-service starts: on Linux SQL Server, MySQL and PostgreSQL in service containers, on Windows
-# PostgreSQL and SQL Server LocalDB, which GitHub's image has installed and the action starts. No MySQL on Windows, where the
-# action offers none. The action's tag is the service's version: raise it with CompzeDbPoolVersion in Directory.Build.props.
+# Compze.DbPool's action start-dbpool-service starts. The action also starts the servers that GitHub's image has installed: MySQL
+# and PostgreSQL on Linux, PostgreSQL and SQL Server LocalDB on Windows. SQL Server on Linux runs in a service container. No MySQL
+# on Windows, where the action offers none. The action's tag is the service's version: raise it with CompzeDbPoolVersion in
+# Directory.Build.props.
 name: CI
 
 on:
@@ -31,30 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
-    # The images Compze's CI uses, from the registries it uses.
+    # SQL Server alone: GitHub's Linux image has none, and the DbPool service's action starts the image's MySQL and PostgreSQL.
     services:
-      postgres:
-        image: public.ecr.aws/docker/library/postgres:17
-        env:
-          POSTGRES_PASSWORD: "Development!1"
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-      mysql:
-        image: public.ecr.aws/docker/library/mysql:8
-        env:
-          MYSQL_ROOT_PASSWORD: "Development!1"
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd "mysqladmin ping -h localhost"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
       mssql:
         image: mcr.microsoft.com/mssql/server:2022-latest
         env:
@@ -76,18 +55,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Each test process keeps its idle connections to the databases it returned last, as Compze.DbPool.PostgreSql's and
-      # Compze.DbPool.MySql's driver pools do: the servers' default limits, 100 and 151, leave no room for them. PostgreSQL takes a
-      # new max_connections at a restart, and a service container takes no command, so the setting goes in with ALTER SYSTEM, and
-      # the container restarts. MySQL takes it at once. As in DbPool's and Compze's CI.
-      - name: Raise PostgreSQL's and MySQL's limits of connections
-        shell: bash
-        run: |
-          docker exec "${{ job.services.postgres.id }}" psql -U postgres -c "ALTER SYSTEM SET max_connections = 2000"
-          docker restart "${{ job.services.postgres.id }}"
-          until docker exec "${{ job.services.postgres.id }}" pg_isready -U postgres; do sleep 1; done
-          docker exec "${{ job.services.mysql.id }}" mysql -uroot -p'Development!1' -e "SET PERSIST max_connections = 2000"
-
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '11.0.x'
@@ -104,7 +71,7 @@ jobs:
 
       - name: Start the DbPool service
         id: dbpool-service
-        uses: mlidbom/Compze.DbPool/.github/actions/start-dbpool-service@v0.43.0-alpha
+        uses: mlidbom/Compze.DbPool/.github/actions/start-dbpool-service@v0.44.0-alpha
         with:
           servers: MsSql MySql PgSql
 
@@ -156,7 +123,7 @@ jobs:
 
       - name: Start the DbPool service
         id: dbpool-service
-        uses: mlidbom/Compze.DbPool/.github/actions/start-dbpool-service@v0.43.0-alpha
+        uses: mlidbom/Compze.DbPool/.github/actions/start-dbpool-service@v0.44.0-alpha
         with:
           servers: MsSql PgSql
 
