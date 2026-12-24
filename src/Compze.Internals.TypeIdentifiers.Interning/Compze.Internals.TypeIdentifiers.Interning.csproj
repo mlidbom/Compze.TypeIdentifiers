@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.75.0-alpha</Version>
+      <Version>0.76.0-alpha</Version>
       <Nullable>enable</Nullable>
       <Description>For building Compze's components, such as its stores: database-local integer interning for stable type identity: maps a Compze TypeId to a small, per-database int and back for compact storage references, durably linking every spelling a type has been persisted as (reclassification and renames) behind a small, storage-agnostic provider interface. Depends only on Compze.TypeIdentifiers.</Description>
       <PackageTags>type-identity;type-mapping;interning;serialization;persistence</PackageTags>

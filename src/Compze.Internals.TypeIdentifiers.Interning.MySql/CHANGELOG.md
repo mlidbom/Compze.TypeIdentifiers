@@ -4,6 +4,22 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MySql, named C
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.74.0-alpha
+
+No code changes, and stored type ids are unchanged. What changed is what the package requires:
+
+- **Requires Compze.Internals.Sql.MySql 0.85.0-alpha (was 0.83.0-alpha), Compze.DependencyInjection 0.75.0-alpha and
+  Compze.Internals.TypeIdentifiers.Interning 0.76.0-alpha.** The changelogs of all three apply to this upgrade. If you use
+  Compze.Sql.MySql, upgrade it to 0.85.0-alpha too.
+- **Breaking for code that names the type of a failed assertion's exception:** those that Compze.Internals.Sql,
+  Compze.DependencyInjection and Compze.Threading throw are now the types in `Compze.Internals.Contracts.Exceptions`, no longer
+  those in `Compze.Contracts.Exceptions`. A `catch` or a test that names an old type may still compile, and no longer matches.
+  Name .NET's `ArgumentException` or `InvalidOperationException` instead, from which the old and the new derive alike.
+- **The package no longer brings in Compze.Contracts.** If your code uses Compze.Contracts and got it only through this
+  package, reference Compze.Contracts 0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The
+  two work side by side.
+
 ## 0.73.1-alpha
 
 - **Fixed: a process killed while it stored a new type could leave that type refused for good.** The type's id, spelling

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.73.1-alpha</Version>
+      <Version>0.74.0-alpha</Version>
       <Nullable>enable</Nullable>
       <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
       <NoWarn>CS1591</NoWarn>
@@ -8,6 +8,7 @@
       <PackageTags>type-identity;interning;persistence;mysql</PackageTags>
    </PropertyGroup>
    <ItemGroup>
+      <PackageReference Include="Compze.DependencyInjection" Version="$(CompzeDependencyInjectionVersion)" />
       <PackageReference Include="Compze.Internals.Sql.MySql" Version="$(CompzeInternalsSqlVersion)" />
    </ItemGroup>
   <ItemGroup>

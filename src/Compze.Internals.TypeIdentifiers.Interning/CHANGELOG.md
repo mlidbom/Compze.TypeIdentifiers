@@ -4,6 +4,19 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning, named Compze.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.76.0-alpha
+
+No code changes, and stored type ids are unchanged. What changed is what the package requires:
+
+- **Requires exactly Compze.TypeIdentifiers 0.74.0-alpha,** whose
+  [changelog](https://github.com/mlidbom/Compze.TypeIdentifiers/blob/main/src/Compze.TypeIdentifiers/CHANGELOG.md) applies: it
+  requires Compze.Threading 0.33.0 and Compze.SystemBX 0.8.0-beta.
+- **The package no longer brings in Compze.Contracts,** which came with Compze.TypeIdentifiers. If your code uses Compze.Contracts and got it only through this
+  package, reference Compze.Contracts 0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The
+  two work side by side.
+- The database backends' 0.73.1-alpha work with it, but still bring in Compze.Contracts. Their 0.74.0-alpha don't.
+
 ## 0.75.0-alpha
 
 - **New: `ITypeIdInterner.FindLastKnownName(internedId)`** finds the .NET name last recorded for an interned id, also when

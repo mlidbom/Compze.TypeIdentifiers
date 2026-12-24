@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
-      <Version>0.70.1-alpha</Version>
+      <Version>0.71.0-alpha</Version>
       <Nullable>enable</Nullable>
       <Description>Each component declares which assemblies' types it needs. The container composes one immutable Compze.TypeIdentifiers.ITypeMap from all the declarations. The type map itself has no dependency on a container.</Description>
       <PackageTags>type-identity;type-mapping;dependency-injection;composition</PackageTags>

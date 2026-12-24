@@ -4,6 +4,24 @@ All notable changes to Compze.TypeIdentifiers.DependencyInjection will be docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.71.0-alpha
+
+No code changes. What changed is what the package requires:
+
+- **Requires Compze.DependencyInjection 0.75.0-alpha (was 0.69.1-alpha).** Upgrade the container package you use,
+  Compze.DependencyInjection.Microsoft or Compze.DependencyInjection.Autofac, to that version too. If your code uses
+  Compze.DependencyInjection itself, this upgrade raises it past the breaking changes of 0.70.0-alpha to 0.75.0-alpha:
+  [its changelog](https://github.com/mlidbom/Compze.DependencyInjection/blob/main/src/Compze.DependencyInjection/CHANGELOG.md) says
+  what to change.
+- **The package no longer brings in Compze.Contracts,** which came with Compze.DependencyInjection and Compze.TypeIdentifiers.
+  If your code uses Compze.Contracts and got it only through this
+  package, reference Compze.Contracts 0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The
+  two work side by side.
+- **Requires Compze.TypeIdentifiers 0.74.0-alpha (was 0.70.1-alpha).** Its
+  [changelog](https://github.com/mlidbom/Compze.TypeIdentifiers/blob/main/src/Compze.TypeIdentifiers/CHANGELOG.md) from
+  0.71.0-alpha on applies.
+
 ## 0.70.1-alpha
 
 - **No code changes: the first release from the type identifiers' own repository,**

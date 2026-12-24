@@ -4,6 +4,24 @@ All notable changes to Compze.TypeIdentifiers will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.74.0-alpha
+
+No code changes, and stored type ids are unchanged. What changed is what the package requires:
+
+- **The package no longer brings in Compze.Contracts,** of which it used nothing. If your code uses Compze.Contracts and got it only through this
+  package, reference Compze.Contracts 0.8.0 yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how. The
+  two work side by side.
+- **Requires Compze.Threading 0.33.0 (was 0.30.0).** If you use Compze.Threading yourself, or Compze.Threading.Interprocess or
+  Compze.Threading.Testing, this upgrade raises it past the breaking changes of 0.32.0 and 0.33.0:
+  [its changelog](https://github.com/mlidbom/Compze.Threading/blob/main/src/Compze.Threading/CHANGELOG.md) says what to change, and
+  which versions of the other two to take with it. If you use Compze.Must, upgrade it to 0.21.0 or later at the same time.
+- **Requires Compze.SystemBX 0.8.0-beta (was 0.6.0-beta).** If you use it yourself,
+  [its changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.SystemBX/CHANGELOG.md) for 0.7.0-beta and
+  0.8.0-beta applies.
+- If you use Compze.Internals.TypeIdentifiers.Interning, upgrade it to 0.76.0-alpha at the same time: it requires exactly this
+  version.
+
 ## 0.73.0-alpha
 
 - **Breaking rename.** `AssemblyTypeMapperAttribute.MapsEveryTypeThatCanBeAValue` →
