@@ -14,12 +14,12 @@ moved out of Compze at 0.70.0-alpha.
 ## With the other fprojs
 
 - **What TypeIdentifiers uses:**
-  - Utilities' Contracts, SystemBX and Underscore;
+  - Utilities' SystemBX;
   - Threading's Compze.Threading;
   - DI's Compze.DependencyInjection;
   - Compze.Infrastructure's Compze.Internals.Sql line, under the interning backends;
-  - in its specifications: Utilities' Must, xUnitBDD and xUnitMatrix, Threading.Testing, DI's two containers, and
-    DbPool's three databases.
+  - in its specifications: Utilities' Contracts, Must, xUnitBDD and xUnitMatrix, Threading.Testing, DI's two containers,
+    and DbPool's three databases.
 
   utilities-head, threading-head, di-head, infra-head and dbpool-head tell you before a breaking release of those.
 - **Who uses TypeIdentifiers:** Compze (its stores and Tessaging), Compze.Infrastructure (its

@@ -47,12 +47,11 @@ their ids (Magnus, 2026-12-19, on topic
 - `test/Compze.TypeIdentifiers.Tests.CodePolicies`: the code policies, which judge the compiled assemblies.
 - `dev_docs/type-identifiers-coupling-inventory.md`: how the type identifiers moved out of Compze, and Magnus's
   decisions on it.
-- Projects reference each other as projects, and the other Compze fprojs' packages as packages at the
-  versions `Directory.Build.props` names: Compze.Contracts, Compze.Underscore and Compze.SystemBX of Compze.Utilities,
-  Compze.Threading, Compze.DependencyInjection and Compze.Infrastructure's Compze.Internals.Sql line, in the
-  libraries; Compze.Must, Compze.xUnitBDD, Compze.xUnitMatrix, Compze.Threading.Testing, Compze.DependencyInjection's
-  containers, Compze.DbPool's, and Compze.Sql.MicrosoftSql, .MySql and .PostgreSql with their .Testing packages, in the
-  specifications.
+- Projects reference each other as projects, and the other Compze fprojs' packages as packages at the versions
+  `Directory.Build.props` names: Compze.SystemBX of Compze.Utilities, Compze.Threading, Compze.DependencyInjection and
+  Compze.Infrastructure's Compze.Internals.Sql line, in the libraries; Compze.Contracts, Compze.Must, Compze.xUnitBDD,
+  Compze.xUnitMatrix, Compze.Threading.Testing, Compze.DependencyInjection's containers, Compze.DbPool's, and
+  Compze.Sql.MicrosoftSql, .MySql and .PostgreSql with their .Testing packages, in the specifications.
 
 ## Who owns it
 

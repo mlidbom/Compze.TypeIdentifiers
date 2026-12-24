@@ -12,7 +12,6 @@
   <PropertyGroup>
     <!-- mlidbom/Compze.Utilities -->
     <CompzeContractsVersion>0.8.0</CompzeContractsVersion>
-    <CompzeUnderscoreVersion>0.8.0</CompzeUnderscoreVersion>
     <CompzeSystemBXVersion>0.6.0-beta</CompzeSystemBXVersion>
     <CompzeMustVersion>0.21.0</CompzeMustVersion>
     <CompzeXUnitVersion>0.18.1-beta</CompzeXUnitVersion>

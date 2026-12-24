@@ -31,7 +31,6 @@
       </ItemGroup>
    </Target>
    <ItemGroup>
-      <PackageReference Include="Compze.Contracts" Version="$(CompzeContractsVersion)" />
       <PackageReference Include="Compze.SystemBX" Version="$(CompzeSystemBXVersion)" />
       <PackageReference Include="Compze.Threading" Version="$(CompzeThreadingVersion)" />
    </ItemGroup>
