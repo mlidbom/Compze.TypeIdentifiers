@@ -18,11 +18,11 @@ whatsoever to me or asking me about any of the many calls. **NOT OK**".
 
 **Why:** the collaboration rule's grant, "a clearly beneficial refactoring that you come across while working is yours
 to make without asking", covers small changes made along the way. It doesn't cover planned work. My role's list of what
-needs his word isn't complete; its backlog line, "each item with its topic and Magnus's go", is the real test.
+needs his word isn't complete: whether planned work has a topic with Magnus's go is the real test.
 
 **How to apply:**
 - **Before any pow or restructuring,** internal code included, put it to Magnus on a topic, with the calls it will
-  make listed. Start only on his go, and only then put it in backlog.md.
+  make listed. Start only on his go. Work that has to wait stays an open topic, never a list of my own.
 - **Brief a haigent on exactly what he agreed to.** When the work grows, or a call comes up that he hasn't seen,
   take it to him; my yes is not his.
 - **"OK", "Sounds good" or "fine" is agreement, not a go** (rule 002). Ask for the go, or wait for an imperative.
