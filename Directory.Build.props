@@ -13,7 +13,7 @@
     <!-- mlidbom/Compze.Utilities -->
     <CompzeInternalsContractsVersion>0.9.0</CompzeInternalsContractsVersion>
     <CompzeSystemBXVersion>0.8.0-beta</CompzeSystemBXVersion>
-    <CompzeMustVersion>0.22.0</CompzeMustVersion>
+    <CompzeMustVersion>0.23.0</CompzeMustVersion>
     <CompzeXUnitVersion>0.18.1-beta</CompzeXUnitVersion>
     <!-- mlidbom/Compze.Threading -->
     <CompzeThreadingVersion>0.33.0</CompzeThreadingVersion>
@@ -26,7 +26,7 @@
     <!-- mlidbom/Compze.Infrastructure: its Compze.Internals.Sql line, which the interning backends build on, and whose
          domain databases and test databases the interning specifications use. One version for all the line's
          packages. -->
-    <CompzeInternalsSqlVersion>0.84.0-alpha</CompzeInternalsSqlVersion>
+    <CompzeInternalsSqlVersion>0.85.0-alpha</CompzeInternalsSqlVersion>
   </PropertyGroup>
   <PropertyGroup>
     <AnalysisLevel>latest-all</AnalysisLevel>
