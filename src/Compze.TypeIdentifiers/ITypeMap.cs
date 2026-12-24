@@ -35,7 +35,8 @@ public interface ITypeMap
    /// Resolves <paramref name="persistedTypeString"/> as <see cref="GetId(string)"/> does, or returns <c>false</c> where that
    /// would throw because the string names a type this map can't resolve: a GUID it has no mapping for, or a type that
    /// isn't loaded, or is neither mapped nor from a stable assembly. A string that isn't a canonical <c>$type</c> string at
-   /// all still throws a <see cref="FormatException"/>.
+   /// all still throws a <see cref="FormatException"/>: <c>false</c> would tell a caller that reads stored data that the type
+   /// is gone, where the data is corrupt.
    /// </summary>
    bool TryGetId(string persistedTypeString, [NotNullWhen(true)] out TypeId? id);
 

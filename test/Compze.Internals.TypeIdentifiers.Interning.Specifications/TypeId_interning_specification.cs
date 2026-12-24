@@ -227,6 +227,22 @@ public class TypeId_interning_specification : IDisposable
       }
    }
 
+   public class When_the_only_stored_spelling_of_a_type_renamed_since_is_malformed : TypeId_interning_specification
+   {
+      [EachDatabaseTheory] public void interning_the_type_throws_and_mints_no_other_id()
+      {
+         var map = MappedDeployment();
+         var userRegistered = IdOf(map);
+         var withoutItsAssembly = userRegistered.CanonicalString.Split(',')[0];
+         InternerOver(map).GetInternedIds(userRegistered).Count.Must().Be(0);
+         Persistence.MutateUnderWriteLock(session => session.InsertType($"{Namespace}.TheFormerNameOfUserRegistered, {Namespace}", withoutItsAssembly));
+
+         Invoking(() => InternerOver(map).GetOrInternId(userRegistered)).Must().Throw<FormatException>()
+                 .Which.Message.Must().Contain(withoutItsAssembly);
+         Persistence.FindIdBySpelling(userRegistered.CanonicalString).Must().BeNull();
+      }
+   }
+
    public class When_two_existing_ids_have_spellings_that_resolve_to_the_same_type : TypeId_interning_specification
    {
       [EachDatabaseTheory] public void both_stored_ids_remain_readable()
