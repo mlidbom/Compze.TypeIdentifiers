@@ -5,36 +5,42 @@ paths:
 
 # C# code conventions for Compze.TypeIdentifiers
 
-Compze's own conventions, as its packages keep them here. The design principles — OO, everything-in-its-place, naming, comments — live in the universal rules
-(`01-universal-shared`). Formatting and idiom-level style — indentation, braces, `var`, expression bodies,
-casing, namespace = folder path, collection expressions, and the like — is enforced by the ReSharper/Rider
-profile and surfaces automatically through the code-intelligence MCPs as inspections (with quick-fixes), so
-it is not documented here. This file holds only what the tooling can't know: Compze's library conventions
-and design rules no inspection covers.
+These are Compze's conventions, as they apply in this repository. The design principles — OO, everything-in-its-place,
+naming, comments — are in the universal rules (`01-universal-shared`). Formatting and idiom-level style — indentation,
+braces, `var`, expression bodies, casing, namespace = folder path, collection expressions, and the like — is enforced by
+the ReSharper/Rider profile and reported automatically through the code-intelligence MCPs as inspections (with
+quick-fixes), so it is not documented here. This file contains only what the tooling can't know: Compze's library
+conventions and design rules no inspection covers.
 
 ## Contracts & null handling
 
-- **Nullable reference types enabled** in all projects.
+- **Nullable reference types are enabled** in all projects.
 - Use Compze.Internals.Contracts' asserters, `Contract.Argument`, `Contract.State` and `Contract.Invariant`:
-  - `Argument.Assert(condition)` and `Argument.NotNull(value)`: an `ArgumentAssertionFailedException`, which is an
+  - `Argument.Assert(condition)` and `Argument.NotNull(value)` throw an `ArgumentAssertionFailedException`, which is an
     `ArgumentException`, or an `ArgumentNullException` for a null.
-  - `State.Assert(condition)`, `State.NotNull(value)` and `State.NotDisposed(...)`: a `StateAssertionFailedException`,
-    which is an `InvalidOperationException`.
-  - `Invariant.Assert(condition)`: an `InvariantAssertionFailedException`.
-  - `Assert` takes a message as `$"…"`, which is formatted only when the assertion fails, or as `() => "…"`, where the
-    condition's source text, which it reports, isn't message enough. A plain string doesn't compile.
-- A project's `.GlobalUsings.cs` usually has `global using static Compze.Internals.Contracts.Contract;`, so that `Argument` and
-  `State` need no `Contract.` prefix; the assertion methods are extension methods, which need `using Compze.Internals.Contracts;`.
+  - `State.Assert(condition)` and `State.NotNull(value)` throw a `StateAssertionFailedException`, which is an
+    `InvalidOperationException`. `State.NotDisposed(...)` throws .NET's `ObjectDisposedException`.
+  - `Invariant.Assert(condition)` throws an `InvariantAssertionFailedException`.
+  - `Assert` reports the condition's source text. Where that isn't sufficient, pass a message: one interpolated string,
+    `$"…{value}"`, or `$"…"` when it has no values, formatted only if the assertion fails. A plain string doesn't
+    compile, nor does an interpolated string joined with a plain one. If creating the message requires real work, pass a
+    lambda, `() => …`.
+- A project's `.GlobalUsings.cs` usually has `global using static Compze.Internals.Contracts.Contract;`, so that `Argument`
+  and `State` need no `Contract.` prefix; the assertion methods are extension methods, which need
+  `using Compze.Internals.Contracts;`.
 - In an expression, `value._assert().NotNull()` asserts a value and returns it as not null.
-- Prefer these over manual if clauses and throwing.
+- Prefer these to manual if statements that throw.
 
 ## Extension methods
 
-- Cross-cutting helpers, and logic that operates on a type it doesn't own, become extension methods —
-  usually on that type or its interface — for discoverability.
-- **A bux's classes carry BX:** the extensions of another library's type, such as `AssemblyBX` and `DbCommandBX`. Our own
-  interface implemented over another library's type is no bux, and has no mark. Extension classes of our own types keep the
-  `{TypeName}CE` suffix until Magnus decides their mark, as Compze's `IDependencyInjectionContainerCE` does.
+- Write cross-cutting helpers, and logic that operates on a type it doesn't own, as extension methods — usually on that
+  type or its interface — for discoverability.
+- **A bux's classes end in BX:** the extensions of another library's type, `AssemblyBX`, `DiagnosticBX`. Our own
+  interface implemented over another library's type is not a bux, and has no suffix.
+- **A mixin's class ends in MI:** extension members that are part of the main API of one of our types, declared beside
+  the type in its own package, are in `{TypeName}MI`: Compze.DependencyInjection's `IScopeFactoryMI`.
+- **Extensions that another package adds to one of our types are in `{TypeName}{Feature}Extensions`,** .NET's suffix:
+  Compze.Tessaging's `EndpointBuilderTestingExtensions`, in a testing package. No extension class ends in `CE`.
 - **Use extension blocks, not the old `this T @this` syntax**, and always name the receiver `@this` —
   making it instantly recognizable:
   ```csharp
@@ -43,17 +49,17 @@ and design rules no inspection covers.
      public ContractAsserter NotNull<T>([NotNull] T? value, ...) { ... @this.ThrowNull(...); ... }
   }
   ```
-- "Language-like" functional helpers are lowercase: `caf()`, `then()`, `mutate()`, `tap()`.
+- "Language-like" functional helpers are lowercase: `caf()`, `_assert()`.
 
 ## Async
 
-- **`.caf()`** instead of `.ConfigureAwait(false)`, and `.caf(options)` instead of `.ConfigureAwait(options)` — apply to every
-  `await` in library code: every package here depends on Compze.Threading, where `caf()` lives. Besides not capturing the
-  synchronization context, it resumes on the thread pool, so that the code after an await never runs on a thread outside
-  the pool that completed the task (`ConfigureAwaitBX`'s documentation says why, and what it costs).
-  Compze.TypeIdentifiers.Tests.CodePolicies' AwaitThroughCafPolicy fails on each ConfigureAwait that caf replaces.
+- Use **`.caf()`** instead of `.ConfigureAwait(false)`, and `.caf(options)` instead of `.ConfigureAwait(options)`, on
+  every `await` in library code: every package here depends on Compze.Threading, which contains `caf()`. Besides not
+  capturing the synchronization context, it resumes on the thread pool, so the code after an await never runs on a
+  non-pool thread that completed the task (`ConfigureAwaitBX`'s documentation says why, and what it costs).
+  Compze.TypeIdentifiers.Tests.CodePolicies' AwaitThroughCafPolicy fails on each `ConfigureAwait` that `caf()` replaces.
 - **The analyzer and the code fix use `.ConfigureAwait(false)`:** Compze.TypeIdentifiers.Analyzers and .CodeFixes target
-  netstandard2.0 and are loaded by compilers and IDEs with Roslyn's assemblies alone, so caf can't reach them (Magnus,
+  netstandard2.0, and compilers and IDEs load them with only Roslyn's assemblies, so they can't use `caf()` (Magnus,
   2026-12-11: "If they literally cannot use caf they don't have to").
 
 ## No records
@@ -93,18 +99,18 @@ TReturn Read<TReturn>(Func<TReturn> func, TimeSpan? timeout = null)
 
 ## File organization
 
-- Generally one primary type per file; nested classes and related small types in the same file are fine.
-- Partial classes split across files using `ClassName.Aspect.cs` naming.
-- Underscore-prefix filenames for grouped/supporting types.
+- Generally, declare one primary type per file; nested classes and related small types in the same file are fine.
+- Partial classes are split across files named `ClassName.Aspect.cs`.
+- Prefix filenames with an underscore (`_ParserContractGlobalTypes.cs`) for grouped/supporting types.
 
-## Tagged comments never in a doc comment
+## Never put a tagged comment in a doc comment
 
-The catalog's rules on [tagged todo comments](../01-universal-shared/code-standards/062-tagged-todo-comments.md) and on
-[when to break the rules](../01-universal-shared/code-standards/020-when-to-break-the-rules.md) put a comment about a
-whole member or type in its doc comment. Not in Compze, nor here:
+The catalog's rule on [inline comments](../01-universal-shared/code-standards/061-inline-comments.md) puts a comment
+about a whole member in its doc comment. In Compze's repositories, including this one, that doesn't apply to a
+[tagged comment](../01-universal-shared/code-standards/062-tagged-todo-comments.md):
 
-- **Never in a doc comment.** Doc comments are published, in a package's documentation file and on the website, and
-  tagged comments are for us alone. Magnus, 2026-11-25: "We do NOT want our todo comments in published docs EVER."
-- When what a tagged comment concerns is the whole member or type, such as a type to be replaced, it goes first in that
-  member's or type's body; an expression-bodied member gets a block body for it. A `rationale:violation-approved:`
-  comment for an exception that is the whole member or type goes there too.
+- **Never put one in a doc comment.** Doc comments are published, in a package's documentation file and on the website,
+  and tagged comments are only for us. Magnus, 2026-11-25: "We do NOT want our todo comments in published docs EVER."
+- When a tagged comment concerns a whole member or type, such as a type to be replaced, put it first in that member's or
+  type's body; give an expression-bodied member a block body for it. Put a `rationale:violation-approved:` comment there
+  too when the exception is the whole member or type.
