@@ -19,8 +19,6 @@ namespace Compze.TypeIdentifiers.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public sealed class TypeIdAnalyzer : DiagnosticAnalyzer
 {
-   //review-naming: CompzeTypeIdentifiers0001 and CompzeTypeIdentifiers0002, new: the ids of the warnings, which a consumer sees in the
-   //   build's log, in the IDE, and in a #pragma or an .editorconfig line that turns one off. After CompzeTeventive0001's pattern.
    /// <summary>The id of the warning of a type that can be a value and has no type id, which the code fix fixes.</summary>
    internal const string HasNoTypeIdId = "CompzeTypeIdentifiers0001";
 

@@ -40,7 +40,6 @@ sealed class AssemblyTypeMappingRegistrar(Assembly declaringAssembly) : IAssembl
 
    public IAssemblyTypeMappingRegistrar ReadRetiredTypeAs<T>(string retiredTypeId)
    {
-      //review-naming: ReadRetiredTypeAs, chosen by the sealed-ids haigent (2026-11-30), for a public member of an alpha package.
       var type = typeof(T);
       AssertTypeIsFromDeclaringAssembly(type);
 
