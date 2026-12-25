@@ -25,9 +25,8 @@ conventions and design rules no inspection covers.
     `$"…{value}"`, or `$"…"` when it has no values, formatted only if the assertion fails. A plain string doesn't
     compile, nor does an interpolated string joined with a plain one. If creating the message requires real work, pass a
     lambda, `() => …`.
-- A project's `.GlobalUsings.cs` usually has `global using static Compze.Internals.Contracts.Contract;`, so that `Argument`
-  and `State` need no `Contract.` prefix; the assertion methods are extension methods, which need
-  `using Compze.Internals.Contracts;`.
+- A file that uses them has `using static Compze.Internals.Contracts.Contract;`, so that `Argument` and `State` need no
+  `Contract.` prefix, and `using Compze.Internals.Contracts;`, since the assertion methods are extension methods.
 - In an expression, `value._assert().NotNull()` asserts a value and returns it as not null.
 - Prefer these to manual if statements that throw.
 
