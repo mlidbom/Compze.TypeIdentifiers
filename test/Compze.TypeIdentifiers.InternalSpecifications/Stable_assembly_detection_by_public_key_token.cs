@@ -4,8 +4,6 @@ using Compze.xUnitBDD;
 using static Compze.TypeIdentifiers.InternalSpecifications.TypeNameMapperFixture;
 using Compze.TypeIdentifiers._private;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.InternalSpecifications;
 
 /// <summary>

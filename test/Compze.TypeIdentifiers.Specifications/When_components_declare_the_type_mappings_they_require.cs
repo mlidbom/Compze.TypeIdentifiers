@@ -7,8 +7,6 @@ using Compze.TypeIdentifiers.DependencyInjection;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.Specifications;
 
 /// <summary>

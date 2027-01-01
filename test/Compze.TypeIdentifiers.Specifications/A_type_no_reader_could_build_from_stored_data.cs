@@ -2,8 +2,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using static Compze.Must.MustActions;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.Specifications;
 
 ///<summary>The type map refuses an identity to a type that nothing reading stored data could build back from it, so that a value of it fails<br/>

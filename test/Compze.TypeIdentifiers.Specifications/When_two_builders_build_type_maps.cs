@@ -2,8 +2,6 @@ using Compze.DependencyInjection.Abstractions;
 using Compze.Must;
 using Compze.xUnitBDD;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.Specifications;
 
 /// <summary>

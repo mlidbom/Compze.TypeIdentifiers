@@ -3,8 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using Xunit;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.Specifications;
 
 /// <summary>

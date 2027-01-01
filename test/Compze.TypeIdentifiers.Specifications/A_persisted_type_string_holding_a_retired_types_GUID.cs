@@ -1,8 +1,6 @@
 using Compze.Must;
 using Compze.xUnitBDD;
 
-#pragma warning disable CA1052 //I should make an inherited class static? Really?
-
 namespace Compze.TypeIdentifiers.Specifications;
 
 ///<summary>A type mapped with <see cref="IAssemblyTypeMappingRegistrar.ReadRetiredTypeAs{T}"/>: <see cref="EndToEndTestMappings"/> has the<br/>

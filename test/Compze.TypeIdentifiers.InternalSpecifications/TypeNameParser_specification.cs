@@ -3,8 +3,6 @@ using Compze.Must;
 using Compze.xUnitBDD;
 using Compze.TypeIdentifiers._private;
 
-#pragma warning disable CA1052
-
 namespace Compze.TypeIdentifiers.InternalSpecifications;
 
 public class TypeNameParser_specification
