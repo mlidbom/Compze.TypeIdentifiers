@@ -4,6 +4,21 @@ All notable changes to Compze.Internals.TypeIdentifiers.Interning.MicrosoftSql, 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.75.0-alpha
+
+No code changes, and stored type ids are unchanged. What changed is what the package requires:
+
+- **Requires Compze.Internals.Sql.MicrosoftSql 0.87.0-alpha (was 0.85.0-alpha) and Compze.DependencyInjection 0.76.0-alpha (was
+  0.75.0-alpha).** The changelogs of both apply to this upgrade. If you use Compze.Sql.MicrosoftSql, upgrade it to 0.87.0-alpha
+  too, and the container package you use, Compze.DependencyInjection.Autofac or Compze.DependencyInjection.Microsoft, to
+  0.76.0-alpha.
+- **Upgrade this package and Compze.Internals.Sql.MicrosoftSql together.** Earlier versions of this package throw a
+  `TypeLoadException` with Compze.Internals.Sql.MicrosoftSql 0.87.0-alpha, which renames `Commands.SqlCommandParameterExtensions`,
+  a class they call, to `Commands.SqlCommandParameterBX`. NuGet doesn't warn of the combination, and it compiles: the interner
+  throws when it is used.
+- **Breaking for code that passes async work to `IScopeFactoryMI.ExecuteInIsolatedScope`:** since Compze.DependencyInjection
+  0.76.0-alpha, that is a compile error, CS0619. Use `IScopeFactoryMI.ExecuteInIsolatedScopeAsync` instead, and await it.
+
 ## 0.74.0-alpha
 
 No code changes, and stored type ids are unchanged. What changed is what the package requires:
